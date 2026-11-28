@@ -13,3 +13,4 @@ resources:
   - helix.yaml
   - cordata.yaml
   - trifolium.yaml
+  - terrarium.yaml

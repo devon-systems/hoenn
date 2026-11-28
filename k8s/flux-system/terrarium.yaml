@@ -1,0 +1,18 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: terrarium
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: tailscale-private-ingress
+    - name: trifolium
+  interval: 10m
+  retryInterval: 1m
+  path: ./k8s/terrarium
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  timeout: 10m
+  wait: true
