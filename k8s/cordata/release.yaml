@@ -37,6 +37,8 @@ spec:
       - at://did:plc:3qydk2zg25crp4yalkdvbzc4/app.bsky.feed.post/3n33ksyv5sk2x
       # https://parfait.social/did:plc:z26yzeduq24ma5ym7uer3i5w/post/3n3au24ia5k22
       - at://did:plc:z26yzeduq24ma5ym7uer3i5w/app.bsky.feed.post/3n3au24ia5k22
+      # scumbelievable.bsky.social
+      - at://did:plc:yv4g3qpmt6god5zaiqwsu3uq/app.bsky.feed.post/3n3cegc6t6k2m
     existingSecret: cordata
     image:
       tag: sha-d636f04cb983ce27351bfb683d92d37dfdc41609@sha256:ea05cc5dd84781906c513cc194ea80a3bdeb9aaabe8dcfbc652bc79431994181
