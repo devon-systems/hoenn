@@ -81,7 +81,7 @@ spec:
       - did:plc:koxkgro74hfkt2rba7fmphkp
     existingSecret: helix
     image:
-      tag: sha-3a4f2c075f2b26b49109dd0bf7353d26b76878bf@sha256:0acccf3a9b970a92c94461c088308256c9ea54c1ed1457ceb63428262c2de70b
+      tag: sha-d636f04cb983ce27351bfb683d92d37dfdc41609@sha256:f6f279dafdae16ab34802a1887891af68791e9f41461372d2fe6024684803e23
       pullPolicy: IfNotPresent
     persistence:
       size: 1Gi
