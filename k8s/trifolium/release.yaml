@@ -27,6 +27,8 @@ spec:
       enabled: true
     metrics:
       enabled: true
+    verificationWorkers: 24
+    verificationPageBurst: 4
     threshold: 2
     writeInterval: 6s
     identifier: aly.codes
@@ -81,17 +83,18 @@ spec:
       - did:plc:koxkgro74hfkt2rba7fmphkp
     existingSecret: helix
     image:
-      tag: sha-d636f04cb983ce27351bfb683d92d37dfdc41609@sha256:f6f279dafdae16ab34802a1887891af68791e9f41461372d2fe6024684803e23
+      tag: sha-e8c81681a37a10f8ebf8b0b413419e1d9350c9c7@sha256:75312d72816f0a3a4806a1e1b6a561f735b13685ffbd551ea41dc7fbc3895fac
       pullPolicy: IfNotPresent
     persistence:
       size: 1Gi
       storageClass: local-path
     resources:
       requests:
-        cpu: 25m
-        memory: 64Mi
+        cpu: 500m
+        memory: 256Mi
       limits:
-        memory: 512Mi
+        cpu: "2"
+        memory: 1Gi
     jetstream: wss://jetstream.waow.tech
     nodeSelector:
       kubernetes.io/hostname: mauville

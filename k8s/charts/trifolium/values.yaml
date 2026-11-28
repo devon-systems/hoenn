@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/alyraffauf/terrarium/trifolium
-  tag: sha-d636f04cb983ce27351bfb683d92d37dfdc41609@sha256:f6f279dafdae16ab34802a1887891af68791e9f41461372d2fe6024684803e23
+  tag: sha-e8c81681a37a10f8ebf8b0b413419e1d9350c9c7@sha256:75312d72816f0a3a4806a1e1b6a561f735b13685ffbd551ea41dc7fbc3895fac
   pullPolicy: Always
 identifier: ""
 accounts: []
@@ -32,6 +32,7 @@ metrics:
   enabled: false
   port: 9090
 verificationWorkers: 16
+verificationPageBurst: 4
 analytics:
   enabled: false
   port: 9091
