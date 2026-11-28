@@ -32,6 +32,16 @@ spec:
     threshold: 2
     writeInterval: 6s
     identifier: aly.codes
+    clusters:
+      grove:
+        threshold: 2
+        accounts:
+          # shawn.mu.social
+          - did:plc:hyv6ekysd6uqz2f7gs3idebx
+          # jess.selfhosted.social
+          - did:plc:ugs4qgsdg7parsaerszkrjia
+          # pcsiqueira.academics.blue
+          - did:plc:dxbzuze2o4qlhq7knl4lprch
     accounts:
       # bella.meangirls.online; the DID keeps tracking the same account after handle changes.
       - did:plc:bucg2dsfr66ecm7kc3bmepwv
