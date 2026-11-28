@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/alyraffauf/terrarium/cordata
-  tag: sha-3764dc8f391d4954179a54654c4515e7af6664a8@sha256:a1cd211a155324246583ebfc617fd2f73e49f145981c59a651a50dddcc21ba91
+  tag: sha-49513d7b7f5efd26013d5f39993c38e03d47baf6@sha256:fb9b1dbca0667bfc9ea80a3aeb1d39e0f6bdf5b2878c296f22dd49df04df4283
   pullPolicy: Always
 identifier: ""
 post: ""
