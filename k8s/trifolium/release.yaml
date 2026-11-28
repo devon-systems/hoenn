@@ -23,6 +23,8 @@ spec:
     remediation:
       retries: 3
   values:
+    analytics:
+      enabled: true
     metrics:
       enabled: true
     threshold: 2
@@ -79,7 +81,7 @@ spec:
       - did:plc:koxkgro74hfkt2rba7fmphkp
     existingSecret: helix
     image:
-      tag: sha-5fb74782fd687a6cee761a8017e19b1ec1f7fbcb@sha256:56d90d208ec6247371500838103dbfe58565c2dc3f9cfdd0a79aa010e2cf363b
+      tag: sha-3a4f2c075f2b26b49109dd0bf7353d26b76878bf@sha256:0acccf3a9b970a92c94461c088308256c9ea54c1ed1457ceb63428262c2de70b
       pullPolicy: IfNotPresent
     persistence:
       size: 1Gi

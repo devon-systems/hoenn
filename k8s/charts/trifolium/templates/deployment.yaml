@@ -7,6 +7,9 @@
 {{- if and .Values.accounts (hasKey .Values.clusters "default") }}
 {{- fail "accounts and clusters.default both configure the default cluster" }}
 {{- end }}
+{{- if and .Values.analytics.enabled (or (eq (int .Values.analytics.port) (int .Values.health.port)) (and .Values.metrics.enabled (eq (int .Values.analytics.port) (int .Values.metrics.port)))) }}
+{{- fail "analytics.port must differ from other enabled ports" }}
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -60,6 +63,10 @@ spec:
             - name: metrics
               containerPort: {{ .Values.metrics.port }}
           {{- end }}
+          {{- if .Values.analytics.enabled }}
+            - name: analytics
+              containerPort: {{ .Values.analytics.port }}
+          {{- end }}
           startupProbe:
             httpGet:
               path: /livez
@@ -85,6 +92,9 @@ spec:
             - {{ printf "--health-address=:%v" .Values.health.port | quote }}
             {{- if .Values.metrics.enabled }}
             - {{ printf "--metrics-address=:%v" .Values.metrics.port | quote }}
+            {{- end }}
+            {{- if .Values.analytics.enabled }}
+            - {{ printf "--analytics-address=:%v" .Values.analytics.port | quote }}
             {{- end }}
             - --database=/data/trifolium.sqlite
             - {{ printf "--identifier=%v" (required "identifier is required" .Values.identifier) | quote }}
