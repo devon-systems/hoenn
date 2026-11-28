@@ -75,6 +75,8 @@ spec:
       - did:plc:psnjo4sajhs3aojsmbmizuch
       # danirat.bsky.social
       - did:plc:ycve62otz2u5fiyjtyl72lmy
+      # lilinravenholm.northsky.social
+      - did:plc:koxkgro74hfkt2rba7fmphkp
     existingSecret: helix
     image:
       tag: sha-bb1b4ea7265e577ddc220ccec08184e601ae2823@sha256:48737b1fdf6bcc8df69555c3afdcd193ddd45c486d233fe8426f320692751ed9
