@@ -81,6 +81,8 @@ spec:
       - did:plc:ycve62otz2u5fiyjtyl72lmy
       # lilinravenholm.northsky.social
       - did:plc:koxkgro74hfkt2rba7fmphkp
+      # mady.cat
+      - did:plc:3qydk2zg25crp4yalkdvbzc4
     existingSecret: helix
     image:
       tag: sha-e8c81681a37a10f8ebf8b0b413419e1d9350c9c7@sha256:75312d72816f0a3a4806a1e1b6a561f735b13685ffbd551ea41dc7fbc3895fac
