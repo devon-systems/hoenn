@@ -95,7 +95,7 @@ spec:
       - did:plc:3qydk2zg25crp4yalkdvbzc4
     existingSecret: helix
     image:
-      tag: sha-497a789b6c5b2b0838b1e2c753a3228c9184f0b6@sha256:89f5f6a299893b29b09ee741c3d04f66b796263e2851127c1f4f5c976659d485
+      tag: sha-cdbf75b686bbb606da0479ede64708f557b9fd33@sha256:e0e866e45fac41c3b0c72bb07ac817fca73a4dfaf4d4a30eaec52627e2099832
       pullPolicy: IfNotPresent
     persistence:
       size: 1Gi

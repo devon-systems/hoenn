@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/alyraffauf/terrarium/helix
-  tag: sha-d636f04cb983ce27351bfb683d92d37dfdc41609@sha256:277055b775025afd214ab67d69c8a1a54a28fc47e01f84a871df3072596bfce6
+  tag: sha-cdbf75b686bbb606da0479ede64708f557b9fd33@sha256:7de337ae1148831ac65e339fa5e4177deb5e72312f6b8a0d1f96c5bef826ebc4
   pullPolicy: Always
 identifier: ""
 accounts: []
