@@ -41,7 +41,7 @@ spec:
       - at://did:plc:yv4g3qpmt6god5zaiqwsu3uq/app.bsky.feed.post/3n3cegc6t6k2m
     existingSecret: cordata
     image:
-      tag: sha-cdbf75b686bbb606da0479ede64708f557b9fd33@sha256:0e04374fdd9d630b461bddb7206fcfc974918c81302a7ca02b6dab524ceece62
+      tag: sha-3764dc8f391d4954179a54654c4515e7af6664a8@sha256:a1cd211a155324246583ebfc617fd2f73e49f145981c59a651a50dddcc21ba91
       pullPolicy: IfNotPresent
     resources:
       requests:
