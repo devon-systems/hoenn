@@ -39,11 +39,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1795984817,
-        "narHash": "sha256-TgqCMueF1c0VYMIRWsNdC9klhyBtwDkQsaJ7RHD9b8s=",
+        "lastModified": 1795993936,
+        "narHash": "sha256-Pz7J9YF0dRZsK4dpOOCOM1BTZkhs001LaEklUtT2brs=",
         "ref": "main",
-        "rev": "f4b616c763d4e54b99ae0a6d6908934568204c7f",
-        "revCount": 3795,
+        "rev": "6a145a47c38e329d92f83b24f3c9508d2b0545e4",
+        "revCount": 3817,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
@@ -2304,11 +2304,11 @@
         "treefmt-nix": "treefmt-nix_7"
       },
       "locked": {
-        "lastModified": 1795950163,
-        "narHash": "sha256-Mo/MpOvaRVr7TSKrg6hpfQNViBuXL7dpCj2p9IUoZYQ=",
+        "lastModified": 1795994045,
+        "narHash": "sha256-3yMJgOc5FvyoswIB3dOtd7+cFEYFF8j4Lt1M5lyzIS4=",
         "owner": "alyraffauf",
         "repo": "petal",
-        "rev": "faa8d14a593cab4fa8e6676b6261a0d04e19ff86",
+        "rev": "c963518c6330b087db694ccf0b96240202fb7ecf",
         "type": "github"
       },
       "original": {
