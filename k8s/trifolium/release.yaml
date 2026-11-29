@@ -96,6 +96,18 @@ spec:
       - did:plc:3qydk2zg25crp4yalkdvbzc4
       # bbouton.bsky.social
       - did:plc:snjtnbistujzcfa3slgmahkl
+      # shelleybwoke.bsky.social
+      - did:plc:zgi3qfrm46r7qr2jriw673gd
+      # skarletkardinal.mu.social
+      - did:plc:4gx5ytgmdmcn4katnqmqjvaz
+      # sarafiyah.eurosky.social
+      - did:plc:nfzvmv2xie3idolpkkzh36a3
+      # safewithjoy.org
+      - did:plc:xkzkvorrfmcflpedrhna2sy4
+      # birdiebird.bsky.social
+      - did:plc:x37lv5pwrl5xhwrosklaajf7
+      # andiewilli.bsky.social
+      - did:plc:bfovlgwwqi55lhyrnlm5o3ak
     existingSecret: helix
     image:
       tag: sha-0f8d1bc70b188d832aaa878800219f697c6599e5@sha256:0cf72c9f3336a55ca331cdc282737145e0ba1cef48b2c5fd5c72ecff36294751
