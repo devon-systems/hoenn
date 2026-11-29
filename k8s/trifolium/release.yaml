@@ -108,6 +108,8 @@ spec:
       - did:plc:x37lv5pwrl5xhwrosklaajf7
       # andiewilli.bsky.social
       - did:plc:bfovlgwwqi55lhyrnlm5o3ak
+      # skyeactual.bsky.social
+      - did:plc:3un24uosfqjqrvftphh2syko
     existingSecret: helix
     image:
       tag: sha-0f8d1bc70b188d832aaa878800219f697c6599e5@sha256:0cf72c9f3336a55ca331cdc282737145e0ba1cef48b2c5fd5c72ecff36294751
