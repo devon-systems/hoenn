@@ -93,6 +93,8 @@ spec:
       - did:plc:koxkgro74hfkt2rba7fmphkp
       # mady.cat
       - did:plc:3qydk2zg25crp4yalkdvbzc4
+      # bbouton.bsky.social
+      - did:plc:snjtnbistujzcfa3slgmahkl
     existingSecret: helix
     image:
       tag: sha-cdbf75b686bbb606da0479ede64708f557b9fd33@sha256:e0e866e45fac41c3b0c72bb07ac817fca73a4dfaf4d4a30eaec52627e2099832
