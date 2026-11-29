@@ -67,6 +67,8 @@ spec:
       - did:plc:kkziavexmricrtyi7d6n73gq
       # zooey.northsky.social
       - did:plc:2e5clfdjvfnnb6v4wookvubb
+      # skyeactual.bsky.social
+      - did:plc:3un24uosfqjqrvftphh2syko
     existingSecret: helix
     image:
       tag: sha-0f8d1bc70b188d832aaa878800219f697c6599e5@sha256:6e7ca42c4a53518765b3c2fdbb4b2cd006abcc1e88fb96d8ccc961d31d155f59
