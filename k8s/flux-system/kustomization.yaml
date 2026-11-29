@@ -14,3 +14,4 @@ resources:
   - cordata.yaml
   - trifolium.yaml
   - terrarium.yaml
+  - read-observer.yaml

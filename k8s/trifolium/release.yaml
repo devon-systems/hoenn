@@ -23,6 +23,7 @@ spec:
     remediation:
       retries: 3
   values:
+    readObserverURL: http://read-observer.helix.svc:8080
     analytics:
       enabled: true
     metrics:
@@ -97,7 +98,7 @@ spec:
       - did:plc:snjtnbistujzcfa3slgmahkl
     existingSecret: helix
     image:
-      tag: sha-cdbf75b686bbb606da0479ede64708f557b9fd33@sha256:e0e866e45fac41c3b0c72bb07ac817fca73a4dfaf4d4a30eaec52627e2099832
+      tag: sha-0f8d1bc70b188d832aaa878800219f697c6599e5@sha256:0cf72c9f3336a55ca331cdc282737145e0ba1cef48b2c5fd5c72ecff36294751
       pullPolicy: IfNotPresent
     persistence:
       size: 1Gi

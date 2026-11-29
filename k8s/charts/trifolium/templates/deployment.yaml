@@ -111,6 +111,10 @@ spec:
             - {{ printf "--accounts=%s" (join "," .Values.accounts) | quote }}
             - {{ printf "--threshold=%v" .Values.threshold | quote }}
           env:
+            {{- with .Values.readObserverURL }}
+            - name: TERRARIUM_READ_OBSERVER_URL
+              value: {{ . | quote }}
+            {{- end }}
             - name: TRIFOLIUM_APP_PASSWORD
               valueFrom:
                 secretKeyRef:

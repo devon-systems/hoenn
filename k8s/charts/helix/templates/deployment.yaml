@@ -99,6 +99,10 @@ spec:
             - {{ printf "--list=%v=%v" $account $uri | quote }}
             {{- end }}
           env:
+            {{- with .Values.readObserverURL }}
+            - name: TERRARIUM_READ_OBSERVER_URL
+              value: {{ . | quote }}
+            {{- end }}
             - name: HELIX_APP_PASSWORD
               valueFrom:
                 secretKeyRef:

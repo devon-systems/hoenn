@@ -1,0 +1,12 @@
+image:
+  repository: ghcr.io/alyraffauf/terrarium/read-observer
+  tag: sha-0f8d1bc70b188d832aaa878800219f697c6599e5@sha256:448bf4a35bba51ca513adefbee89f5d2063d92f6d40361907d325907084f8e3c
+  pullPolicy: IfNotPresent
+capacity: 100000
+resources:
+  requests:
+    cpu: 20m
+    memory: 32Mi
+  limits:
+    cpu: 250m
+    memory: 96Mi

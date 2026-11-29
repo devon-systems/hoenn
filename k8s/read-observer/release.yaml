@@ -1,0 +1,27 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: read-observer
+  namespace: flux-system
+spec:
+  chart:
+    spec:
+      chart: ./k8s/charts/read-observer
+      reconcileStrategy: Revision
+      sourceRef:
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
+  install:
+    createNamespace: false
+    remediation:
+      retries: 3
+  interval: 30m
+  releaseName: read-observer
+  targetNamespace: helix
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    image:
+      tag: sha-0f8d1bc70b188d832aaa878800219f697c6599e5@sha256:448bf4a35bba51ca513adefbee89f5d2063d92f6d40361907d325907084f8e3c
