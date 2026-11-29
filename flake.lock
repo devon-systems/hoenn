@@ -39,11 +39,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1795925033,
-        "narHash": "sha256-gphaI+/FzvXuGo4VnYFBrunnXJa26FrZRCE8SMImplQ=",
+        "lastModified": 1795927855,
+        "narHash": "sha256-ovlR/t+FmaZSdOsZAkfEpGvaC5Atfm0J22wHL1R6OEY=",
         "ref": "feat/hosted-pairing",
-        "rev": "28ec874e5da6b21b44806a7e37e30e850c894ee6",
-        "revCount": 3590,
+        "rev": "82632bf65bf5ea639860edf7fc2c8f4d9a92ccb8",
+        "revCount": 3591,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
