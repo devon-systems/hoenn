@@ -20,8 +20,9 @@
       self.nixosModules.default
       self.nixosModules.desktop
       self.nixosModules.docker
+      self.nixosModules.gnome
+      self.nixosModules.homebrew
       self.nixosModules.nfsClient
-      self.nixosModules.niri
       self.nixosModules.nixos
       self.nixosModules.observability
       self.nixosModules.remoteBuilds
