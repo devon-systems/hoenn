@@ -21,7 +21,7 @@ _: {
             type = "disk";
             path = "/";
             pool = "dev";
-            size = "100GiB";
+            size = "150GiB";
           };
         };
       }

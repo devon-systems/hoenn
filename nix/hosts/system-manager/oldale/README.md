@@ -8,7 +8,7 @@ T3 Code manages its own background service, configured manually.
 | ------------ | -------------------------------------------------- |
 | CPU          | 4 vCPUs                                            |
 | Memory       | 8 GiB                                              |
-| Storage      | 100 GiB on Btrfs                                   |
+| Storage      | 150 GiB on Btrfs                                   |
 | Access       | Tailscale SSH as `aly`; T3 at `http://oldale:3773` |
 | Flake output | `systemConfigs.oldale`                             |
 
