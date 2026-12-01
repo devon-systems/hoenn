@@ -30,7 +30,6 @@ _: {
         key = syncthingKey;
 
         folders = {
-          roms.enable = true;
           sync.enable = true;
         };
       };

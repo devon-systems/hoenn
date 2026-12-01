@@ -120,7 +120,6 @@ _: {
               "lavaridge"
               "rpclassic"
               "mauville"
-              "petalburg"
             ];
 
             ignorePatterns = ["androidapps" "emulators"];
