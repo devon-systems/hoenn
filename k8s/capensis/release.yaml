@@ -31,7 +31,7 @@ spec:
       - pds.wsocial.network
     existingSecret: capensis
     image:
-      tag: sha-e0beae9d60ee380fc449364e321ee42edd12de33@sha256:e6ce3f84b6c72a7ec8edab02fba6c6859dbb662b34881a55f0ae93d0d005775d
+      tag: sha-48a3541f5640a083bafa0fa3ca47097f6c0b3b42@sha256:4bf62c3e6624c4c57588c3b793acc3b29008ee7325ec027d965f461d0e3d63c7
       pullPolicy: IfNotPresent
     persistence:
       size: 1Gi
