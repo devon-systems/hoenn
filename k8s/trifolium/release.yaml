@@ -58,6 +58,8 @@ spec:
           # pcsiqueira.academics.blue
           - did:plc:dxbzuze2o4qlhq7knl4lprch
     accounts:
+      # valerie.bsky.mkultra.monster
+      - did:plc:zzofxcatgqb5wpkqetnng4wo
       # gaminesquegambit.bsky.social
       - did:plc:ibgie3r2ryo32jp3lfc7c6on
       # bella.meangirls.online; the DID keeps tracking the same account after handle changes.
