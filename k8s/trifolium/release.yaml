@@ -34,6 +34,23 @@ spec:
     writeInterval: 6s
     identifier: aly.codes
     clusters:
+      valerie:
+        threshold: 2
+        accounts:
+          # Valerie and subscribers to at://did:plc:zzofxcatgqb5wpkqetnng4wo/app.bsky.graph.list/3mgmdrqutvd2y
+          - did:plc:zzofxcatgqb5wpkqetnng4wo
+          - did:plc:7xeqtmklyrbskn2u3mrbsdr7
+          - did:plc:c22wq7zs2ggxhajxaiixdtbg
+          - did:plc:c6zczg75q3otbhyc4ba634ay
+          - did:plc:cuqb5kuvsilxr5mrq6ooyjdo
+          - did:plc:dlxrzqcs7sqezxq24i6jvqea
+          - did:plc:ejxdw2pnxlu6nt5ll43zj7vg
+          - did:plc:j3mzvxawa5vgmkb6efivl76y
+          - did:plc:ke2fcj2nnzzo7b7sdktjibxf
+          - did:plc:sf3pkkmaoqqqiqy3hjhvgtt2
+          - did:plc:wvokxrhpm7yenuzvehzypjfh
+          - did:plc:yp2ic6lvpt47hyqy2uv5cf4f
+          - did:plc:zqkkeq6qspjvfb44ey76s67o
       fakerobotgamer:
         threshold: 3
         accounts:
