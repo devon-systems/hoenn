@@ -34,6 +34,20 @@ spec:
     writeInterval: 6s
     identifier: aly.codes
     clusters:
+      fakerobotgamer:
+        threshold: 3
+        accounts:
+          - did:plc:6j56qexq7l7e7q65nonywav6
+          - did:plc:43nt7zybyqlysva25naf6lpm
+          - did:plc:2khndv2hbyuzwt66zona4gk5
+          - did:plc:uzzizhaqnkwcepdi6bigkd7w
+          - did:plc:cfukxwgpnrju4klll2r5eaww
+          - did:plc:ttva3ktgk2zkfhfdzaqjgtfv
+          - did:plc:r7wsraglrucpq4dtcvtvn4vb
+          - did:plc:vb6izmuef7ietwlrly74fbnj
+          - did:plc:6zw6usddqsjtb3ooheztlhl3
+          - did:plc:xrrj5gmohj35n5crykhiz7vc
+          - did:plc:trodhj6cl3w7heveoxai74kz
       grove:
         threshold: 1
         accounts:
