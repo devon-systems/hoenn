@@ -29,6 +29,8 @@ spec:
     writeInterval: 6s
     identifier: aly.codes
     accounts:
+      # deenom.bsky.social
+      - did:plc:vppqbe3klmxrvhdk2zcz5k3b
       # bella.meangirls.online; the DID keeps tracking the same account after handle changes.
       - did:plc:bucg2dsfr66ecm7kc3bmepwv
       # regretagarbo.rip
