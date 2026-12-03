@@ -1,18 +1,33 @@
-{inputs, ...}: {
+_: {
   flake = {
-    homeModules.desktop = {pkgs, ...}: {
-      programs.t3code = {
+    homeModules.desktop = {
+      config,
+      lib,
+      pkgs,
+      ...
+    }: let
+      appImageArch = {
+        aarch64-linux = "arm64";
+        x86_64-linux = "x86_64";
+      };
+      inherit (pkgs.stdenv.hostPlatform) system;
+    in {
+      programs.appherder = lib.mkIf (builtins.hasAttr system appImageArch) {
         enable = true;
-        package =
-          if pkgs.stdenv.hostPlatform.isDarwin
-          then null
-          else inputs.dvnpkgs.packages.${pkgs.stdenv.hostPlatform.system}.t3code-desktop;
-        mutableClientSettings = true;
-        mutableKeybindings = true;
-        mutableUserSettings = true;
+
+        apps.t3_code_beta = {
+          source = {
+            type = "github";
+            owner = "pingdotgg";
+            repo = "t3code";
+            tag = "latest";
+            pattern = "T3-Code-${appImageArch.${system}}.AppImage";
+          };
+
+          env.T3CODE_HOME = "${config.home.homeDirectory}/.t3-desktop";
+        };
       };
     };
-
     darwinModules.desktop = {
       homebrew.casks = ["t3-code"];
     };
