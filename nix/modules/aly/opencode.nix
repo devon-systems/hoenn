@@ -1,10 +1,11 @@
-{inputs, ...}: {
+_: {
   flake.homeModules.aly = {
     config,
-    pkgs,
     self,
     ...
   }: {
+    programs.bun.packages = ["@opencode/cli@latest"];
+
     sops.secrets.openwebui = {
       key = "api_key";
       sopsFile = self + "/secrets/openwebui.yaml";
@@ -13,7 +14,7 @@
     programs.opencode = {
       enable = true;
       enableMcpIntegration = true;
-      package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2;
+      package = null;
 
       settings.providers.kanto = {
         name = "Kanto";

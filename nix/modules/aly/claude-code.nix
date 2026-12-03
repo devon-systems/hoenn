@@ -1,9 +1,12 @@
 _: {
   flake.homeModules.aly = _: {
+    programs.bun.packages = ["@anthropic-ai/claude-code@latest"];
+
     programs.claude-code = {
       enable = true;
       enableMcpIntegration = true;
       mutableSettings = true;
+      package = null;
 
       settings = {
         attribution = {
