@@ -86,11 +86,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796285094,
-        "narHash": "sha256-FhtcW6vQ2w+4SXtgGn5FTPo668T20+8p0UXD4scYvyo=",
+        "lastModified": 1796287388,
+        "narHash": "sha256-i9nGqbvpXirA+Re2F4x0gDo+K0EnMoNL/RtsMlDZBmU=",
         "owner": "alyraffauf",
         "repo": "appherder",
-        "rev": "d67ebcd2d6ed30c9e806d141d8ffc937ccf3392c",
+        "rev": "1463c0323b041e76961ccfd4ab11352eb347fb46",
         "type": "github"
       },
       "original": {
