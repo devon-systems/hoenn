@@ -75,6 +75,8 @@ spec:
           # pcsiqueira.academics.blue
           - did:plc:dxbzuze2o4qlhq7knl4lprch
     accounts:
+      # deenom.bsky.social
+      - did:plc:vppqbe3klmxrvhdk2zcz5k3b
       # ts-eliot.bsky.social
       - did:plc:lqtmwedes3o6hwfhbezsyaq3
       # valerie.bsky.mkultra.monster
