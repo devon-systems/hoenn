@@ -63,13 +63,13 @@ in {
             "$HOME/go/bin" \
             "$HOME/.local/bin" \
             "$HOME/bin" \
-            "$HOME/.bun/bin" \
             "$HOME/.cargo/bin" \
             "$HOME/.local/share/pnpm" \
             "$HOME/.deno/bin" \
             "$HOME/.volta/bin" \
             "$HOME/.npm/bin" \
-            "$HOME/.npm-global/bin"
+            "$HOME/.npm-global/bin" \
+            "$HOME/.bun/bin"
             test -d "$path_dir"; and fish_add_path --path --prepend --move "$path_dir"
           end
 
