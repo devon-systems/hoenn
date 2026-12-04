@@ -11,7 +11,7 @@ jobs:
       with:
         fetch-depth: 1
     - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-    - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+    - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
       with:
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
         name: alyraffauf
