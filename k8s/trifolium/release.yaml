@@ -75,6 +75,8 @@ spec:
           # pcsiqueira.academics.blue
           - did:plc:dxbzuze2o4qlhq7knl4lprch
     accounts:
+      # hex.ooo
+      - did:plc:xnxzghyiwfeatfhorcpippze
       # taliesin82.myatproto.social
       - did:plc:imuuzmwmk3uphryuwqaumygi
       # deenom.bsky.social
