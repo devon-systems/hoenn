@@ -13,6 +13,11 @@
       inputs.home-manager.follows = "home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
+      inputs.usage-core = {
+        type = "file";
+        url = "https://api.tangled.org/xrpc/org.tangled.temp.git.getArchive?repo=did%3Aplc%3A2lf7buutfnfcucljnmaypf7u&ref=3951be3&format=tar.gz&prefix=provide-usage-main";
+        flake = false;
+      };
     };
 
     blzrd = {
@@ -54,6 +59,8 @@
     };
 
     eevee = {
+      inputs.nvimDap.url = "github:mfussenegger/nvim-dap/cfa2d58f4537aca6ca83e2de1a0d9f1491121264";
+      inputs.nvimDapPython.url = "github:mfussenegger/nvim-dap-python/1808458eba2b18f178f990e01376941a42c7f93b";
       url = "github:alyraffauf/eevee";
       inputs.nixpkgs.follows = "nixpkgs";
     };
