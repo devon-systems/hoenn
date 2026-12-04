@@ -2059,15 +2059,16 @@
       "locked": {
         "lastModified": 1789133830,
         "narHash": "sha256-9T6EL8mZ1rddDXBNvkh68jQSKK1bhi73IvyD6v464x8=",
-        "ref": "refs/heads/master",
+        "owner": "mfussenegger",
+        "repo": "nvim-dap",
         "rev": "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
-        "revCount": 752,
-        "type": "git",
-        "url": "https://codeberg.org/mfussenegger/nvim-dap"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "https://codeberg.org/mfussenegger/nvim-dap"
+        "owner": "mfussenegger",
+        "repo": "nvim-dap",
+        "rev": "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
+        "type": "github"
       }
     },
     "nvimDapGo": {
@@ -2091,15 +2092,16 @@
       "locked": {
         "lastModified": 1766212880,
         "narHash": "sha256-qqPoYmMPjK74Nyyl7TfsHnJCsIvOYFuQnKWn3Rh8FLU=",
-        "ref": "refs/heads/master",
+        "owner": "mfussenegger",
+        "repo": "nvim-dap-python",
         "rev": "1808458eba2b18f178f990e01376941a42c7f93b",
-        "revCount": 85,
-        "type": "git",
-        "url": "https://codeberg.org/mfussenegger/nvim-dap-python"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "https://codeberg.org/mfussenegger/nvim-dap-python"
+        "owner": "mfussenegger",
+        "repo": "nvim-dap-python",
+        "rev": "1808458eba2b18f178f990e01376941a42c7f93b",
+        "type": "github"
       }
     },
     "nvimDapUi": {

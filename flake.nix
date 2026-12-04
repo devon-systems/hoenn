@@ -59,6 +59,8 @@
     };
 
     eevee = {
+      inputs.nvimDap.url = "github:mfussenegger/nvim-dap/cfa2d58f4537aca6ca83e2de1a0d9f1491121264";
+      inputs.nvimDapPython.url = "github:mfussenegger/nvim-dap-python/1808458eba2b18f178f990e01376941a42c7f93b";
       url = "github:alyraffauf/eevee";
       inputs.nixpkgs.follows = "nixpkgs";
     };
