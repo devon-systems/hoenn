@@ -10,6 +10,7 @@
   };
 
   config.flake.systemConfigs.dewford = inputs.system-manager.lib.makeSystemConfig {
+    allowUnsupportedNixpkgs = true;
     modules = [
       inputs.home-manager.nixosModules.home-manager
       self.systemModules.systemManager
