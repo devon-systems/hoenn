@@ -75,6 +75,8 @@ spec:
           # pcsiqueira.academics.blue
           - did:plc:dxbzuze2o4qlhq7knl4lprch
     accounts:
+      # sippycuppsycho.northsky.social
+      - did:plc:5eqjgczhbxjy4ct3z7xhj46p
       # hex.ooo
       - did:plc:xnxzghyiwfeatfhorcpippze
       # taliesin82.myatproto.social
