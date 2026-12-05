@@ -17,7 +17,7 @@
       self.nixosModules.desktop
       self.nixosModules.docker
       self.nixosModules.nfsClient
-      self.nixosModules.niri
+      self.nixosModules.gnome
       self.nixosModules.nixos
       self.nixosModules.observability
       self.nixosModules.lilycove
