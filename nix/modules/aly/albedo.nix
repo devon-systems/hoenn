@@ -1,20 +1,59 @@
 {inputs, ...}: {
   flake.homeModules.aly = {
+    config,
     lib,
     pkgs,
     ...
-  }: {
+  }: let
+    lavaridgeUrl = "http://lavaridge.narwhal-snapper.ts.net:13305/api/v1";
+    albedoHome = "${config.home.homeDirectory}/.albedo";
+    nativeActivation =
+      if pkgs.stdenv.hostPlatform.isLinux
+      then "reloadSystemd"
+      else "setupLaunchAgents";
+    lavaridgeAccount = builtins.toJSON {
+      _albedo_account_id = "lavaridge";
+      type = "key";
+      # Lemonade over Tailscale takes no key; Albedo's openai extension requires a non-empty one.
+      apiKey = "unused";
+      endpoint = lavaridgeUrl;
+      label = "Lavaridge";
+    };
+  in {
     imports = [inputs.albedo.homeModules.default];
 
     programs.albedo.enable = true;
 
-    # Lemonade over Tailscale takes no key; Albedo's openai extension requires a
-    # non-empty key, and an env: account avoids credential migration on rebuilds.
-    # Keep it out of albedo's unit Environment= (albedo rejects extra unit keys).
-    home.sessionVariables.LAVARIDGE_API_KEY = "unused";
-    systemd.user.sessionVariables = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-      LAVARIDGE_API_KEY = "unused";
-    };
+    # Keep the placeholder key in creds.json instead of an env: account — Albedo's
+    # service verifier rejects extra unit Environment= keys, and launchd/existing
+    # systemd user sessions don't inherit shell sessionVariables.
+    home.activation.albedoLavaridgeAccount = lib.hm.dag.entryBetween [nativeActivation] ["albedoHome"] ''
+      creds=${lib.escapeShellArg "${albedoHome}/creds.json"}
+      tmp="$creds.nix-lavaridge"
+      if [ -f "$creds" ]; then
+        src="$creds"
+      else
+        src=/dev/null
+      fi
+      if ${pkgs.jq}/bin/jq -n \
+        --argjson account ${lib.escapeShellArg lavaridgeAccount} \
+        --slurpfile doc "$src" '
+        ($doc[0] // {})
+        | .accounts = (.accounts // {})
+        | .accounts.openai = (
+            (.accounts.openai // [])
+            | (if type == "array" then . else [.] end)
+            | map(select((._albedo_account_id // "") != "lavaridge"))
+            + [$account]
+            | if length == 1 then .[0] else . end
+          )
+      ' > "$tmp"; then
+        chmod 600 "$tmp"
+        mv "$tmp" "$creds"
+      else
+        rm -f "$tmp"
+      fi
+    '';
 
     services.albedo = {
       enable = true;
@@ -25,8 +64,8 @@
       # and the other Lemonade models from /api/v1/models automatically.
       settings.config.providers.lavaridge = {
         extension = "openai";
-        baseUrl = "http://lavaridge.narwhal-snapper.ts.net:13305/api/v1";
-        accountId = "env:LAVARIDGE_API_KEY";
+        baseUrl = lavaridgeUrl;
+        accountId = "lavaridge";
         model = "Qwen4-35B-A3B-Gufo";
         protocol = "chat_completions";
       };
