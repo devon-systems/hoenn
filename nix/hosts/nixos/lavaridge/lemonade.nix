@@ -3,8 +3,27 @@
     modelRevision = "d96201194f103c906994f283f504209dc8d2a10c";
     modelCache = "/var/lib/lemonade/models/hf/hub";
     modelDirectory = "${modelCache}/models--unsloth--Qwen3.8-Flash-Next-GGUF/snapshots/${modelRevision}/UD-IQ1_M";
+
+    qwen4Revision = "85a51187d937d87d799be9a10fa30732ee31432c";
+    qwen4Snapshot = "${modelCache}/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/${qwen4Revision}";
+    qwen4ModelDirectory = "${qwen4Snapshot}/UD-Q4_K_XL";
+    qwen4Mmproj = "${qwen4Snapshot}/mmproj-BF16.gguf";
+
+    gufoPkg = pkgs.callPackage ./_gufo.nix {};
+    gufoLemondShim = gufoPkg.mkLemondShim {
+      servedModelNames = [
+        "Qwen4-35B-A3B-Gufo"
+        "user.Qwen4-35B-A3B-Gufo"
+        "Qwen4-35B-A3B"
+      ];
+    };
   in {
     imports = [inputs.nix-amd-ai.nixosModules.default];
+
+    # Route Lemonade's unused llamacpp-vulkan slot to Gufo so Qwen4-35B-A3B
+    # shares lemond's max_loaded_models = 1 exclusivity with Flash-Next while
+    # keeping the ROCm GGUF models on GSQHalo.
+    environment.etc."lemonade/backends/llamacpp-vulkan".source = "${gufoLemondShim}/bin/llama-server";
 
     hardware.amd-npu = {
       enable = true;
@@ -33,17 +52,34 @@
           "Muse-Glimmer-30B-GGUF"
           "user.Qwen3.8-27B-DFlash-GGUF"
         ];
-        customModels."Qwen3.8-27B-DFlash-GGUF" = {
-          checkpoints = {
-            main = "unsloth/Qwen3.8-27B-GGUF:Qwen3.8-27B-UD-Q4_K_XL.gguf";
-            mmproj = "unsloth/Qwen3.8-27B-GGUF:mmproj-F16.gguf";
-            draft = "ggml-org/Qwen3.8-27B-GGUF:dflash-Qwen3.8-27B-Q8_0.gguf";
+        customModels = {
+          "Qwen3.8-27B-DFlash-GGUF" = {
+            checkpoints = {
+              main = "unsloth/Qwen3.8-27B-GGUF:Qwen3.8-27B-UD-Q4_K_XL.gguf";
+              mmproj = "unsloth/Qwen3.8-27B-GGUF:mmproj-F16.gguf";
+              draft = "ggml-org/Qwen3.8-27B-GGUF:dflash-Qwen3.8-27B-Q8_0.gguf";
+            };
+            recipe = "llamacpp";
+            labels = ["chat" "reasoning" "vision" "tool-calling" "dflash"];
+            recipe_options = {
+              ctx_size = 262144;
+              llamacpp_args = "--batch-size 4096 --ubatch-size 2048 --cache-type-k q8_0 --cache-type-v q8_0 --spec-draft-n-max 5";
+            };
           };
-          recipe = "llamacpp";
-          labels = ["chat" "reasoning" "vision" "tool-calling" "dflash"];
-          recipe_options = {
-            ctx_size = 262144;
-            llamacpp_args = "--batch-size 4096 --ubatch-size 2048 --cache-type-k q8_0 --cache-type-v q8_0 --spec-draft-n-max 5";
+
+          "Qwen4-35B-A3B-Gufo" = {
+            checkpoints = {
+              main = "${qwen4ModelDirectory}/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
+              mmproj = qwen4Mmproj;
+            };
+            source = "local_path";
+            recipe = "llamacpp";
+            labels = ["chat" "reasoning" "vision" "tool-calling" "mtp"];
+            size = 34.6;
+            recipe_options = {
+              ctx_size = 262144;
+              llamacpp_backend = "vulkan";
+            };
           };
         };
 
@@ -58,7 +94,10 @@
           auto_update_models = false;
           auto_check_model_updates = true;
           telemetry.enabled = false;
-          llamacpp.backend = "rocm";
+          llamacpp = {
+            backend = "rocm";
+            vulkan_bin = "/etc/lemonade/backends/llamacpp-vulkan";
+          };
         };
 
         # Per-model true keeps idle eviction after an hour while the global
@@ -76,6 +115,10 @@
             evict_idle_timeout = 3600;
           };
           "user.Qwen3.8-Flash-Next-Strata" = {
+            auto_evict = true;
+            evict_idle_timeout = 3600;
+          };
+          "user.Qwen4-35B-A3B-Gufo" = {
             auto_evict = true;
             evict_idle_timeout = 3600;
           };
@@ -110,6 +153,27 @@
     };
 
     systemd.services.lemond.environment.STRATA_PREFILL_STREAM_MIN = "128";
+
+    systemd.services.qwen4-model-download = {
+      description = "Download the pinned Qwen4-35B-A3B UD-Q4_K_XL model";
+      after = ["network-online.target"];
+      wants = ["network-online.target"];
+      wantedBy = ["multi-user.target"];
+      serviceConfig = {
+        Type = "simple";
+        User = "lemonade";
+        Restart = "no";
+        ExecStart = pkgs.writeShellScript "qwen4-model-download" ''
+          if test -f "${qwen4ModelDirectory}/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf" &&
+             test -f "${qwen4ModelDirectory}/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf" &&
+             test -f "${qwen4Mmproj}"; then
+            exit 0
+          fi
+          exec ${pkgs.huggingface-cli}/bin/hf download unsloth/Qwen4-35B-A3B-GGUF \
+            --revision ${qwen4Revision} --include 'UD-Q4_K_XL/*' --include 'mmproj-BF16.gguf' --cache-dir ${modelCache}
+        '';
+      };
+    };
 
     systemd.services.strata-model-download = {
       description = "Download the pinned Strata UD-IQ1_M model";

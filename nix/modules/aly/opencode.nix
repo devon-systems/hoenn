@@ -53,6 +53,10 @@ _: {
           apiKey = "unused";
         };
         models = {
+          "Qwen4-35B-A3B-Gufo" = {
+            name = "Qwen 4 35B A3B (Gufo)";
+            limit.context = 262144;
+          };
           "Qwen3.8-Flash-Next-Strata" = {
             name = "Qwen 3.8 Flash Next (Strata)";
             limit.context = 65536;
