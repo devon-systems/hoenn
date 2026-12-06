@@ -97,6 +97,7 @@ _: {
         default =
           (import ./_devices.nix)
           // lib.optionalAttrs config.hoenn.syncthing.folders.roms.enable {
+            rp5.id = "5AKCXRS-XU7BBSS-RDPSSLG-4BDOZ4K-OXLFQZX-HJSM53W-4GLSOAC-RZ7APA7";
             rpduolite.id = "TS3NYPW-XEGIMEE-HPIEQZL-DSXRLKF-RTKDQAW-O3Q4QXG-YMJPJCJ-7OD5AAD";
           };
         description = "Syncthing peers available to the managed folders.";
@@ -126,6 +127,7 @@ _: {
             devices = [
               "aynthor"
               "lavaridge"
+              "rp5"
               "rpclassic"
               "rpduolite"
               "mauville"
