@@ -1,5 +1,9 @@
 _: {
-  flake.homeModules.syncthing = {lib, ...}: let
+  flake.homeModules.syncthing = {
+    config,
+    lib,
+    ...
+  }: let
     inherit (lib) mkEnableOption mkOption types;
 
     deviceType = types.submodule {
@@ -90,7 +94,11 @@ _: {
 
       devices = mkOption {
         type = types.attrsOf deviceType;
-        default = import ./_devices.nix;
+        default =
+          (import ./_devices.nix)
+          // lib.optionalAttrs config.hoenn.syncthing.folders.roms.enable {
+            rpduolite.id = "TS3NYPW-XEGIMEE-HPIEQZL-DSXRLKF-RTKDQAW-O3Q4QXG-YMJPJCJ-7OD5AAD";
+          };
         description = "Syncthing peers available to the managed folders.";
       };
 
@@ -119,6 +127,7 @@ _: {
               "aynthor"
               "lavaridge"
               "rpclassic"
+              "rpduolite"
               "mauville"
             ];
 
