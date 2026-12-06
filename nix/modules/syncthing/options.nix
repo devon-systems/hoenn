@@ -97,6 +97,7 @@ _: {
         default =
           (import ./_devices.nix)
           // lib.optionalAttrs config.hoenn.syncthing.folders.roms.enable {
+            "Anbernic RG DS Plus".id = "LYRKKNL-3QWAL5J-TMFP23M-PRFMVRU-UWHHSGA-HYCCMQY-Q6RDNBE-M66LTQU";
             rp5.id = "5AKCXRS-XU7BBSS-RDPSSLG-4BDOZ4K-OXLFQZX-HJSM53W-4GLSOAC-RZ7APA7";
             rpduolite.id = "TS3NYPW-XEGIMEE-HPIEQZL-DSXRLKF-RTKDQAW-O3Q4QXG-YMJPJCJ-7OD5AAD";
           };
@@ -125,6 +126,7 @@ _: {
             path = "~/ROMs";
             id = "emudeck";
             devices = [
+              "Anbernic RG DS Plus"
               "aynthor"
               "lavaridge"
               "rp5"
