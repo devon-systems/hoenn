@@ -17,6 +17,8 @@ Load the installed `$quality-code` skill. Treat it as the single source of truth
 
 Check every applicable standard. Also check behavior, edge cases, failure paths, and tests. Report every meaningful problem, including style problems. Do not manufacture findings to fill the review.
 
+When the scope includes non-trivial algorithmic invariants, custom data structures, tricky fixed-width bounds, or hot-path scaling risks, read `../algo-qa/SKILL.md` or `~/.agents/skills/algo-qa/SKILL.md` from disk. Run its `mktemp -d` differential tests, scale benchmarks, and Lean checks to verify or refute those parts. Skip `algo-qa` on routine CRUD, wiring, and simple loops. Leave repository files unedited unless the user also asks for fixes.
+
 ## Rank findings by impact
 
 - **Blocking.** Correctness, security, data loss, broken contracts, or unsafe normal use.

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Algo QA"
+  short_description: "Audit and fix algorithms with differential tests, benchmarks, and Lean"
+  default_prompt: "Use $algo-qa to audit the algorithms in this scope, prove or refute tricky invariants in Lean, and fix confirmed bugs or measured bottlenecks."
+policy:
+  allow_implicit_invocation: false
