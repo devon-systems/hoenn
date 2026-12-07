@@ -172,6 +172,18 @@ schema, take an application-consistent backup using SQLite's online backup
 command or stop Capensis before copying the database. Restore the matching
 backup when rolling back a schema upgrade.
 
+## Configure Thimble
+
+Thimble runs on Mauville and reviews Tangled pull requests in repositories owned
+by `aly.codes` when `aly.codes` mentions `thimble.aly.social`. Its configuration
+lives in the `thimble-config` ConfigMap in `k8s/thimble/config.yaml`.
+
+Sign in to the agent provider once with `kubectl exec` into the `thimble`
+Deployment. Credentials persist under `/var/lib/thimble/auth/` on the
+`thimble-data` local-path volume with the SQLite database and PR locks. Treat
+that volume's backups as secret data. Git mirrors and worktrees use an
+`emptyDir` and rebuild after a restart.
+
 ## Add workloads and nodes
 
 ### Add a workload

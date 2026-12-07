@@ -7,3 +7,4 @@ resources:
   - capensis.yaml
   - helix.yaml
   - cordata.yaml
+  - thimble.yaml

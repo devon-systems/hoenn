@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: thimble-config
+  namespace: thimble
+data:
+  config.toml: |
+    [daemon]
+    data_dir = "/var/lib/thimble"
+    state_db = "/var/lib/thimble/thimble.db"
+    workspaces_dir = "/var/cache/thimble/workspaces"
+    concurrency = 2
+    review_timeout = "10m"
+    shutdown_timeout = "45s"
+    retention_days = 30
+    worktree_ttl = "24h"
+    mirror_ttl = "336h"
+    max_workspace_mb = 2048
+    health_addr = "0.0.0.0:8080"
+    log_level = "info"
+    log_format = "json"
+
+    [jetstream]
+    host = "jetstream.us-east.bsky.network"
+    failover_hosts = ["jetstream.us-west.bsky.network"]
+    zstd = true
+
+    [tangled]
+    appview_url = "https://api.tangled.org"
+    git_host = "https://tangled.org"
+    timeout = "30s"
+
+    [scope]
+    # Locked to aly.codes
+    owners = ["did:plc:zntngpowgd6rorjt3haywj36"]
+
+    [triggers]
+    on_new_pr = false
+    on_new_patch = false
+
+    [mentions]
+    enabled = true
+    # thimble.aly.social
+    accounts = ["did:plc:phxrz75deiewm45gfxz3plyg"]
+    scope = "owners"
+    allowed_callers = "allowlist"
+    allowlist = ["did:plc:zntngpowgd6rorjt3haywj36"]
+
+    [agent]
+    provider = "codex"
+    model = "gpt-6.2-sol"
+    max_turns = 24
+    max_tokens = 8192
+    resume_sessions = true

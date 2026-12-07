@@ -79,6 +79,13 @@ prometheus.scrape "terrarium" {
   forward_to = [prometheus.remote_write.hoenn.receiver]
 }
 
+prometheus.scrape "thimble" {
+  targets = [{__address__ = "thimble.thimble.svc:8080"}]
+  job_name = "thimble"
+  scrape_interval = "30s"
+  forward_to = [prometheus.remote_write.hoenn.receiver]
+}
+
 discovery.kubernetes "flux" {
   role = "pod"
   namespaces {
