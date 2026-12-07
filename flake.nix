@@ -6,19 +6,7 @@
     nix-amd-ai.url = "github:noamsto/nix-amd-ai";
     import-tree.url = "github:denful/import-tree";
     flake-parts.url = "github:hercules-ci/flake-parts";
-
-    albedo = {
-      url = "git+https://tangled.org/okami.mom/albedo?ref=main";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.home-manager.follows = "home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.usage-core = {
-        type = "file";
-        url = "https://api.tangled.org/xrpc/org.tangled.temp.git.getArchive?repo=did%3Aplc%3A2lf7buutfnfcucljnmaypf7u&ref=3951be3&format=tar.gz&prefix=provide-usage-main";
-        flake = false;
-      };
-    };
+    albedo.url = "git+https://tangled.org/okami.mom/albedo?ref=main";
 
     blzrd = {
       url = "github:alyraffauf/blzrd";
