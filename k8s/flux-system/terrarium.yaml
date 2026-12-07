@@ -6,7 +6,7 @@ metadata:
 spec:
   dependsOn:
     - name: tailscale-private-ingress
-    - name: trifolium
+    - name: terrarium-daemon
   interval: 10m
   retryInterval: 1m
   path: ./k8s/terrarium

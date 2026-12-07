@@ -1,0 +1,6 @@
+apiVersion: v2
+name: terrarium
+description: Unified single-process Bluesky moderation list daemon (Capensis, Helix, Trifolium, Cordata)
+type: application
+version: 0.1.0
+appVersion: latest

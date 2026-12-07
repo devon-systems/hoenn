@@ -9,10 +9,7 @@ resources:
   - tailscale-private-ingress.yaml
   - homebridge.yaml
   - alloy.yaml
-  - capensis.yaml
-  - helix.yaml
-  - cordata.yaml
-  - trifolium.yaml
+  - terrarium-daemon.yaml
   - terrarium.yaml
   - read-observer.yaml
   - thimble.yaml

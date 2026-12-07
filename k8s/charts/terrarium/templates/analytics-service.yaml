@@ -1,5 +1,5 @@
-{{- if .Values.metrics.enabled }}
-{{- $suffix := "-cordata-metrics" }}
+{{- if .Values.analytics.enabled }}
+{{- $suffix := "-terrarium-analytics" }}
 {{- $name := printf "%s%s" .Release.Name $suffix }}
 {{- if or (gt (len $name) 63) (contains "." $name) }}
 {{- $hash := sha256sum .Release.Name | trunc 10 }}
@@ -13,10 +13,10 @@ metadata:
   name: {{ $name }}
 spec:
   selector:
-    app.kubernetes.io/name: cordata
+    app.kubernetes.io/name: terrarium
     app.kubernetes.io/instance: {{ .Release.Name | quote }}
   ports:
-    - name: metrics
-      port: {{ .Values.metrics.port }}
-      targetPort: metrics
+    - name: analytics
+      port: {{ .Values.analytics.port }}
+      targetPort: analytics
 {{- end }}

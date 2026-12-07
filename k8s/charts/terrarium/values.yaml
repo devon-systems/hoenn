@@ -1,17 +1,35 @@
 image:
-  repository: ghcr.io/alyraffauf/terrarium/trifolium
-  tag: sha-0f8d1bc70b188d832aaa878800219f697c6599e5@sha256:0cf72c9f3336a55ca331cdc282737145e0ba1cef48b2c5fd5c72ecff36294751
+  repository: ghcr.io/alyraffauf/terrarium/terrarium
+  tag: latest
   pullPolicy: Always
 identifier: ""
-accounts: []
-threshold: 2
 existingSecret: ""
 passwordKey: app-password
+loginPDS: ""
 constellation: https://constellation.microcosm.blue
+appview: https://public.api.bsky.app
 slingshot: https://slingshot.aly.town
-jetstream: https://jetstream.waow.tech
+jetstream: wss://jetstream.waow.tech
+
+# Any combination of Capensis PDSes, Helix accounts, Trifolium clusters, and Cordata posts.
+pds: []
+pdsLists: []
+helixAccounts: []
+helixLists: []
+accounts: []
+threshold: 2
+clusters: {}
+posts: []
+
 writeInterval: 6s
 rescanInterval: 24h
+pdsRescanInterval: 1h
+pdsAuditInterval: 168h
+postRescanInterval: 5m
+maxPostRescanInterval: 2h
+verificationWorkers: 16
+verificationPageBurst: 4
+
 persistence:
   existingClaim: ""
   size: 1Gi
@@ -27,14 +45,10 @@ resources:
     cpu: "1"
     memory: 512Mi
 nodeSelector: {}
-clusters: {}
 metrics:
   enabled: false
   port: 9090
-verificationWorkers: 16
-verificationPageBurst: 4
 analytics:
   enabled: false
   port: 9091
-
 readObserverURL: ""

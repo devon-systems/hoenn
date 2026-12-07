@@ -27,9 +27,6 @@ spec:
       tag: sha-3a4f2c075f2b26b49109dd0bf7353d26b76878bf@sha256:4a23ff313ee066f4a5b9e92ec000775e30052880cf922d2d16b6d842567af17a
       pullPolicy: IfNotPresent
     prometheus: http://10.254.1.2:3020
-    trifoliumAnalytics: http://trifolium-trifolium-analytics.helix:9091
+    trifoliumAnalytics: http://unified-terrarium-analytics.helix:9091
     services:
-      capensis: http://capensis-capensis-metrics.capensis:9090
-      cordata: http://cordata-cordata-metrics.cordata:9090
-      helix: http://helix-helix-metrics.helix:9090
-      trifolium: http://trifolium-trifolium-metrics.helix:9090
+      trifolium: http://unified-terrarium-metrics.helix:9090

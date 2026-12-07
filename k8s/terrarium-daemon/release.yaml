@@ -1,12 +1,12 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: trifolium
+  name: terrarium-daemon
   namespace: flux-system
 spec:
   chart:
     spec:
-      chart: ./k8s/charts/trifolium
+      chart: ./k8s/charts/terrarium
       reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository
@@ -17,7 +17,7 @@ spec:
     remediation:
       retries: 3
   interval: 30m
-  releaseName: trifolium
+  releaseName: unified
   targetNamespace: helix
   upgrade:
     remediation:
@@ -30,9 +30,51 @@ spec:
       enabled: true
     verificationWorkers: 8
     verificationPageBurst: 4
-    threshold: 2
     writeInterval: 6s
     identifier: aly.codes
+    existingSecret: helix
+    pds:
+      - pds.wsocial.network
+    helixAccounts:
+      # fakerobotgamer.bsky.social
+      - did:plc:6j56qexq7l7e7q65nonywav6
+      # deenom.bsky.social
+      - did:plc:vppqbe3klmxrvhdk2zcz5k3b
+      # bella.meangirls.online; the DID keeps tracking the same account after handle changes.
+      - did:plc:bucg2dsfr66ecm7kc3bmepwv
+      # regretagarbo.rip
+      - did:plc:fj7spazyhgkb3vuziubykii3
+      # lydz.eurosky.social
+      - did:plc:v3qorfocg77vzo6ymiwk7mk4
+      # resolutecourier.northsky.social
+      - did:plc:6y7fuo55m6utvzlijcsfxow6
+      # burnterra.eurosky.social
+      - did:plc:itc7behos32kcnnocbkhcowb
+      # glamgothcollective.mu.social
+      - did:plc:hhomwoom4rlzbputb6b7zsem
+      # interdiction.bsky.social
+      - did:plc:oebpsglaakip7afvovlzcrwa
+      # chironseye.bsky.social
+      - did:plc:myzrkp3s4ixagxtgupnvtaks
+      # paintedsky.ca
+      - did:plc:kc5rrqvj2ahkgu4igfnxbfdj
+      # audhdeepdive.blacksky.app
+      - did:plc:dejfdqeshq7chti6f4avaxtb
+      # franceslarina.bsky.social
+      - did:plc:vkf2hgjur4yamytd2kt7qpet
+      # baphomet.female.manipulat.org
+      - did:plc:a2hushmwhh7dvwlqekxqzaay
+      # turk-e-butt.bsky.social
+      - did:plc:2qebluc7ldrcf3vtwl55a6bt
+      # amyuncut.bsky.social
+      - did:plc:lcnrh2plboj2yhzk6ndxc6dc
+      # crobi.bsky.social
+      - did:plc:kkziavexmricrtyi7d6n73gq
+      # zooey.northsky.social
+      - did:plc:2e5clfdjvfnnb6v4wookvubb
+      # skyeactual.bsky.social
+      - did:plc:3un24uosfqjqrvftphh2syko
+    threshold: 2
     clusters:
       valerie:
         threshold: 2
@@ -155,17 +197,29 @@ spec:
       - did:plc:bfovlgwwqi55lhyrnlm5o3ak
       # skyeactual.bsky.social
       - did:plc:3un24uosfqjqrvftphh2syko
-    existingSecret: helix
+    posts:
+      # https://bsky.app/profile/transnews.network/post/3n2ou3neu5c2h
+      - at://did:plc:gm2gj4v7isgrlsww3ya7hpy2/app.bsky.feed.post/3n2ou3neu5c2h
+      # https://bsky.app/profile/transnews.network/post/3n2mn47tqtk2e
+      - at://did:plc:gm2gj4v7isgrlsww3ya7hpy2/app.bsky.feed.post/3n2mn47tqtk2e
+      # https://bsky.app/profile/mady.cat/post/3n2z7oowtsc2w
+      - at://did:plc:3qydk2zg25crp4yalkdvbzc4/app.bsky.feed.post/3n2z7oowtsc2w
+      # https://bsky.app/profile/mady.cat/post/3n33ksyv5sk2x
+      - at://did:plc:3qydk2zg25crp4yalkdvbzc4/app.bsky.feed.post/3n33ksyv5sk2x
+      # https://parfait.social/did:plc:z26yzeduq24ma5ym7uer3i5w/post/3n3au24ia5k22
+      - at://did:plc:z26yzeduq24ma5ym7uer3i5w/app.bsky.feed.post/3n3au24ia5k22
+      # scumbelievable.bsky.social
+      - at://did:plc:yv4g3qpmt6god5zaiqwsu3uq/app.bsky.feed.post/3n3cegc6t6k2m
     image:
-      tag: sha-0f8d1bc70b188d832aaa878800219f697c6599e5@sha256:0cf72c9f3336a55ca331cdc282737145e0ba1cef48b2c5fd5c72ecff36294751
+      tag: sha-5217648de1b545d1505a7e753621f9d01a1e15bb@sha256:f2569fb6854f442698aad67de4e530017ccf3a799625efa1cac4461726474921
       pullPolicy: IfNotPresent
     persistence:
-      existingClaim: trifolium-ssd
-      size: 1Gi
-      storageClass: local-path
+      existingClaim: terrarium-ssd
+      size: 2Gi
+      storageClass: ""
     resources:
       requests:
-        cpu: 500m
+        cpu: 250m
         memory: 256Mi
       limits:
         cpu: "2"

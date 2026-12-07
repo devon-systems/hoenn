@@ -1,5 +1,5 @@
 {{- if .Values.metrics.enabled }}
-{{- $suffix := "-trifolium-metrics" }}
+{{- $suffix := "-terrarium-metrics" }}
 {{- $name := printf "%s%s" .Release.Name $suffix }}
 {{- if or (gt (len $name) 63) (contains "." $name) }}
 {{- $hash := sha256sum .Release.Name | trunc 10 }}
@@ -13,7 +13,7 @@ metadata:
   name: {{ $name }}
 spec:
   selector:
-    app.kubernetes.io/name: trifolium
+    app.kubernetes.io/name: terrarium
     app.kubernetes.io/instance: {{ .Release.Name | quote }}
   ports:
     - name: metrics

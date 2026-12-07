@@ -1,8 +1,8 @@
 {{- if and .Values.metrics.enabled (eq (int .Values.metrics.port) (int .Values.health.port)) }}
 {{- fail "health.port and metrics.port must differ when metrics are enabled" }}
 {{- end }}
-{{- if and (empty .Values.accounts) (empty .Values.clusters) }}
-{{- fail "configure accounts or clusters" }}
+{{- if and (empty .Values.pds) (empty .Values.helixAccounts) (empty .Values.accounts) (empty .Values.clusters) (empty .Values.posts) }}
+{{- fail "configure at least one of pds, helixAccounts, accounts, clusters, or posts" }}
 {{- end }}
 {{- if and .Values.accounts (hasKey .Values.clusters "default") }}
 {{- fail "accounts and clusters.default both configure the default cluster" }}
@@ -13,19 +13,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}-trifolium
+  name: {{ .Release.Name }}-terrarium
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app.kubernetes.io/name: trifolium
+      app.kubernetes.io/name: terrarium
       app.kubernetes.io/instance: {{ .Release.Name | quote }}
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: trifolium
+        app.kubernetes.io/name: terrarium
         app.kubernetes.io/instance: {{ .Release.Name | quote }}
       {{- if .Values.metrics.enabled }}
       annotations:
@@ -48,7 +48,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: trifolium
+        - name: terrarium
           image: {{ printf "%v:%v" .Values.image.repository .Values.image.tag | quote }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           securityContext:
@@ -96,26 +96,51 @@ spec:
             {{- if .Values.analytics.enabled }}
             - {{ printf "--analytics-address=:%v" .Values.analytics.port | quote }}
             {{- end }}
-            - --database=/data/trifolium.sqlite
+            - --database=/data/terrarium.sqlite
             - {{ printf "--identifier=%v" (required "identifier is required" .Values.identifier) | quote }}
+            {{- with .Values.loginPDS }}
+            - {{ printf "--login-pds=%v" . | quote }}
+            {{- end }}
             - {{ printf "--constellation=%v" .Values.constellation | quote }}
+            - {{ printf "--appview=%v" .Values.appview | quote }}
             - {{ printf "--slingshot=%v" .Values.slingshot | quote }}
             - {{ printf "--jetstream=%v" .Values.jetstream | quote }}
             - {{ printf "--write-interval=%s" (regexReplaceAll "^([0-9]+)$" (toString .Values.writeInterval) "${1}s") | quote }}
+            - {{ printf "--rescan-interval=%s" (regexReplaceAll "^([0-9]+)$" (toString .Values.rescanInterval) "${1}s") | quote }}
+            - {{ printf "--pds-rescan-interval=%s" (regexReplaceAll "^([0-9]+)$" (toString .Values.pdsRescanInterval) "${1}s") | quote }}
+            - {{ printf "--pds-audit-interval=%s" (regexReplaceAll "^([0-9]+)$" (toString .Values.pdsAuditInterval) "${1}s") | quote }}
+            - {{ printf "--post-rescan-interval=%s" (regexReplaceAll "^([0-9]+)$" (toString .Values.postRescanInterval) "${1}s") | quote }}
+            - {{ printf "--max-post-rescan-interval=%s" (regexReplaceAll "^([0-9]+)$" (toString .Values.maxPostRescanInterval) "${1}s") | quote }}
             - {{ printf "--verification-page-burst=%v" .Values.verificationPageBurst | quote }}
             - {{ printf "--verification-workers=%v" .Values.verificationWorkers | quote }}
-            - {{ printf "--rescan-interval=%s" (regexReplaceAll "^([0-9]+)$" (toString .Values.rescanInterval) "${1}s") | quote }}
-            {{- with .Values.clusters }}
-            - {{ printf "--clusters=%s" (mustToJson .) | quote }}
+            {{- range .Values.pds }}
+            - {{ printf "--pds=%v" . | quote }}
             {{- end }}
-            - {{ printf "--accounts=%s" (join "," .Values.accounts) | quote }}
-            - {{ printf "--threshold=%v" .Values.threshold | quote }}
+            {{- range .Values.pdsLists }}
+            - {{ printf "--pds-list=%v" . | quote }}
+            {{- end }}
+            {{- range .Values.helixAccounts }}
+            - {{ printf "--helix-account=%v" . | quote }}
+            {{- end }}
+            {{- range .Values.helixLists }}
+            - {{ printf "--helix-list=%v" . | quote }}
+            {{- end }}
+            {{- with .Values.clusters }}
+            - {{ printf "--trifolium-clusters=%s" (mustToJson .) | quote }}
+            {{- end }}
+            {{- if .Values.accounts }}
+            - {{ printf "--trifolium-accounts=%s" (join "," .Values.accounts) | quote }}
+            - {{ printf "--trifolium-threshold=%v" .Values.threshold | quote }}
+            {{- end }}
+            {{- range .Values.posts }}
+            - {{ printf "--post=%v" . | quote }}
+            {{- end }}
           env:
             {{- with .Values.readObserverURL }}
             - name: TERRARIUM_READ_OBSERVER_URL
               value: {{ . | quote }}
             {{- end }}
-            - name: TRIFOLIUM_APP_PASSWORD
+            - name: TERRARIUM_APP_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: {{ required "existingSecret is required" .Values.existingSecret | quote }}
@@ -130,6 +155,6 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: {{ default (printf "%v-trifolium" .Release.Name) .Values.persistence.existingClaim }}
+            claimName: {{ default (printf "%v-terrarium" .Release.Name) .Values.persistence.existingClaim }}
         - name: tmp
           emptyDir: {}
