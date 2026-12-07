@@ -49,6 +49,6 @@ data:
     [agent]
     provider = "codex"
     model = "gpt-6.2-sol"
-    max_turns = 24
+    max_turns = 40
     max_tokens = 8192
     resume_sessions = true
