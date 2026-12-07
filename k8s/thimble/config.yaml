@@ -42,7 +42,7 @@ data:
     enabled = true
     # thimble.aly.social
     accounts = ["did:plc:phxrz75deiewm45gfxz3plyg"]
-    scope = "owners"
+    scope = "any"
     allowed_callers = "allowlist"
     allowlist = ["did:plc:zntngpowgd6rorjt3haywj36"]
 
