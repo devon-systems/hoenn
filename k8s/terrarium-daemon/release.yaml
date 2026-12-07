@@ -28,7 +28,7 @@ spec:
       enabled: true
     metrics:
       enabled: true
-    verificationWorkers: 24
+    verificationWorkers: 12
     verificationPageBurst: 4
     writeInterval: 6s
     identifier: aly.codes
