@@ -38,7 +38,7 @@ in {
     };
 
     services.restic.backups.k3s-local-path = {
-      paths = ["/var/lib/rancher/k3s/storage"];
+      paths = ["/var/lib/rancher/k3s/storage" "/mnt/Storage/terrarium"];
       repository = "rclone:b2:aly-backups/hoenn/mauville/k3s-local-path";
       extraBackupArgs = ["--cleanup-cache"];
       initialize = true;
