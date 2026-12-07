@@ -28,7 +28,7 @@ spec:
       enabled: true
     metrics:
       enabled: true
-    verificationWorkers: 24
+    verificationWorkers: 8
     verificationPageBurst: 4
     threshold: 2
     writeInterval: 6s
