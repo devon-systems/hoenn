@@ -72,6 +72,7 @@ spec:
       tag: sha-02d3e6ef93a5c452d8eaafa779738ab5d4bc14ca@sha256:656b3518d1b8ca0d45e51f0575295f8277805a40fa443debbd67d96e479c48b7
       pullPolicy: IfNotPresent
     persistence:
+      existingClaim: helix-ssd
       size: 1Gi
       storageClass: local-path
     resources:
