@@ -23,7 +23,12 @@
         "type": "object",
         "required": ["accounts", "threshold"],
         "properties": {
-          "accounts": { "allOf": [{ "$ref": "#/definitions/nonEmptyStrings" }, { "minItems": 1 }] },
+          "accounts": {
+            "allOf": [
+              { "$ref": "#/definitions/nonEmptyStrings" },
+              { "minItems": 1 }
+            ]
+          },
           "threshold": { "$ref": "#/definitions/threshold" }
         }
       }
