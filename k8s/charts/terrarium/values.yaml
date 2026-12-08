@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/alyraffauf/terrarium/terrarium
-  tag: latest@sha256:f2569fb6854f442698aad67de4e530017ccf3a799625efa1cac4461726474921
+  tag: latest@sha256:2086f3922338421b388ee2492e3e9e6f0eb5956ec2423e8e64ddc5b1be01fbc7
   pullPolicy: Always
 identifier: ""
 existingSecret: ""
