@@ -50,7 +50,7 @@ spec:
             capabilities:
               drop:
                 - ALL
-          image: ghcr.io/alyraffauf/thimble:sha-92e5ee3cad1d1105fa9cd5f78dc095499088c4a1@sha256:92e2591ca43438614dc64986d0db7f77cc3b19baddbfbceb8cb36945439c3d4f
+          image: ghcr.io/alyraffauf/thimble:sha-9e374abc9282a95b6bf5064b5e271aaabdddbf5b@sha256:12d7276b26b6d23ea3014556c89b3bd528444a725447ee7fc788d6134f2a4406
           ports:
             - name: http
               containerPort: 8080
