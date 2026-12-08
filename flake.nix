@@ -15,8 +15,10 @@
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
+    # Pinned to the JSON feed source until that commit is on appherder's main.
+    # https://github.com/alyraffauf/appherder/compare/main...cursor/json-feed-source-971e
     appherder = {
-      url = "github:alyraffauf/appherder";
+      url = "github:alyraffauf/appherder/3ce54813aa329686f834b9567bad74d21e83456b";
       inputs.flake-parts.follows = "flake-parts";
       inputs.home-manager.follows = "home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
