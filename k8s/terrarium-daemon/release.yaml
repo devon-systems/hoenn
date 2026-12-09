@@ -31,7 +31,8 @@ spec:
     verificationWorkers: 12
     verificationPageBurst: 4
     writeInterval: 6s
-    identifier: aly.codes
+    # aly.gg
+    identifier: did:plc:zntngpowgd6rorjt3haywj36
     existingSecret: helix
     threshold: 3
     clusters:
