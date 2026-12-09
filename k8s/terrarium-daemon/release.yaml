@@ -33,8 +33,6 @@ spec:
     writeInterval: 6s
     identifier: aly.codes
     existingSecret: helix
-    pds:
-      - pds.wsocial.network
     threshold: 3
     clusters:
       valerie:
