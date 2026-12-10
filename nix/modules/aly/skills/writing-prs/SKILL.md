@@ -38,7 +38,7 @@ Read the draft as someone who has not seen the conversation. Replace abstract su
 
 No one cares how many tests pass or how you validated it, leave that out.
 
-Include benchmarks (changes in actual performance and in Big O), visualizations, and photo/video evidence that proves your work.
+Include benchmarks (changes in actual performance and in Big O), Mermaid diagrams and other visualizations, plus photo/video evidence that proves your work. Showing is more important than telling.
 
 Dense draft:
 
