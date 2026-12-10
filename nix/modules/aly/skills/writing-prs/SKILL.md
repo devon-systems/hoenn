@@ -38,6 +38,8 @@ Read the draft as someone who has not seen the conversation. Replace abstract su
 
 No one cares how many tests pass or how you validated it, leave that out.
 
+Include benchmarks (changes in actual performance and in Big O), visualizations, and photo/video evidence that proves your work.
+
 Dense draft:
 
 ```md
@@ -76,4 +78,16 @@ Orders identify their tenant only through their account, so order queries cannot
 The migration adds a nullable `tenant_id` and backfills it from each order's account. Writes populate `tenant_id` for new orders. Reads, API responses, and reports still use the account link.
 
 A follow-up will require `tenant_id` on every order and enforce tenant isolation in queries.
+```
+
+Performance example:
+
+```md
+perf(orders): index line items by order ID during export
+
+The order export scans every line item for each order. With `n` orders and `m` line items, the scan runs in `O(n * m)` time and times out on large accounts.
+
+The export now groups line items by order ID in a map before it writes rows. Time complexity drops to `O(n + m)`, and the map adds `O(m)` memory.
+
+With 10,000 orders and 50,000 line items, the export benchmark drops from 14.2 s to 48 ms. Peak heap memory rises from 34 MB to 41 MB.
 ```
