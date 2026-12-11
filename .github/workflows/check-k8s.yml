@@ -11,10 +11,7 @@ concurrency:
 permissions:
   contents: read
 env:
-  NIX_CONFIG: |
-    access-tokens = github.com=${{ github.token }}
-    fallback = true
-    connect-timeout = 5
+  NIX_CONFIG: "access-tokens = github.com=${{ github.token }}"
 jobs:
   check-k8s:
     runs-on: ubuntu-latest

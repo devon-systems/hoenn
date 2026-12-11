@@ -34,18 +34,11 @@ jobs:
           echo "conclusion=${{ steps.cachix.conclusion }}"
           test "${{ steps.cachix.outcome }}" = "failure"
           test "${{ steps.cachix.conclusion }}" = "success"
-      - name: Build with the production Nix settings
-        env:
-          NIX_CONFIG: |
-            fallback = true
-            connect-timeout = 5
-            extra-substituters = https://cachix-outage.invalid
+      - name: Build after the failed Cachix setup
         run: |
-          nix --version
-          nix config show fallback
-          nix config show connect-timeout
-          nix build -v --impure --print-out-paths \
+          nix build --impure --print-out-paths \
             --option sandbox false \
+            --option extra-substituters https://cachix-outage.invalid \
             --expr 'derivation { name = "outage-main"; system = builtins.currentSystem; builder = "/bin/sh"; args = ["-c" "echo ok > $out"]; }'
 
   post-step-outage:
@@ -64,22 +57,38 @@ jobs:
       - name: Remove the daemon socket before post
         run: |
           shopt -s nullglob
-          socks=("$RUNNER_TEMP"/cachix*/daemon.sock)
-          if [ "${#socks[@]}" -eq 0 ]; then
-            echo "expected a daemon socket under $RUNNER_TEMP"
-            find "$RUNNER_TEMP" -maxdepth 2 -type d -name 'cachix*' -print
+          dirs=("$RUNNER_TEMP"/cachix*)
+          if [ "${#dirs[@]}" -eq 0 ]; then
+            echo "expected a cachix directory under $RUNNER_TEMP"
             exit 1
           fi
-          for pidfile in "$RUNNER_TEMP"/cachix*/daemon.pid; do
-            pid="$(cat "$pidfile")"
-            echo "stopping pid $pid from $pidfile"
-            kill "$pid" || true
+          sock=""
+          for _ in $(seq 1 50); do
+            socks=("$RUNNER_TEMP"/cachix*/daemon.sock)
+            if [ -S "${socks[0]:-}" ]; then
+              sock="${socks[0]}"
+              break
+            fi
+            sleep 0.2
           done
-          for sock in "${socks[@]}"; do
-            rm -f "$sock"
-            echo "removed $sock"
-            test ! -S "$sock"
+          if [ -z "$sock" ]; then
+            echo "daemon socket never appeared"
+            find "$RUNNER_TEMP" -maxdepth 2 -name 'cachix*' -print
+            exit 1
+          fi
+          pidfile="${sock%/daemon.sock}/daemon.pid"
+          pid="$(cat "$pidfile")"
+          echo "stopping pid $pid"
+          kill "$pid" || true
+          for _ in $(seq 1 25); do
+            if ! kill -0 "$pid" 2>/dev/null; then
+              break
+            fi
+            sleep 0.2
           done
+          rm -f "$sock"
+          test ! -S "$sock"
+          echo "removed $sock"
 
   store-scan-outage:
     name: useDaemon false still pushes in post
@@ -100,20 +109,15 @@ jobs:
           nix build --impure --print-out-paths \
             --option sandbox false \
             --expr 'derivation { name = "outage-scan"; system = builtins.currentSystem; builder = "/bin/sh"; args = ["-c" "echo scan > $out"]; }'
-      - name: Refuse connections to cachix.org before post
+      - name: Point cachix.org at an unreachable address before post
         run: |
-          ip4="$(getent ahostsv4 cachix.org | awk '{print $1; exit}')"
-          echo "blocking $ip4"
-          sudo iptables -I OUTPUT -d "$ip4" -j REJECT
-          ip6="$(getent ahostsv6 cachix.org | awk '{print $1; exit}' || true)"
-          if [ -n "${ip6:-}" ]; then
-            sudo ip6tables -I OUTPUT -d "$ip6" -j REJECT || true
-          fi
-          if curl --max-time 10 -fsS https://cachix.org; then
+          printf '\n0.0.0.0 cachix.org\n' | sudo tee -a /etc/hosts >/dev/null
+          getent hosts cachix.org
+          if curl --max-time 5 --retry 0 -fsS https://cachix.org; then
             echo "cachix.org still reachable"
             exit 1
           fi
-          echo "cachix.org connections are rejected"
+          echo "cachix.org is not reachable"
 
   substituter-probe:
     name: Unreachable substituter
