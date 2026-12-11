@@ -83,6 +83,17 @@ jobs:
           fetch-depth: 1
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/fetcher-cache-v4.sqlite*
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v1-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v1-
       - name: Cachix
         uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
         continue-on-error: true
