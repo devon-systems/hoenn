@@ -32,11 +32,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796934932,
-        "narHash": "sha256-3kTp6klpjKTl2A9T4Exw+Wp29zm/YX7Yc07K6c9htG0=",
+        "lastModified": 1796956315,
+        "narHash": "sha256-kUZkYEXN0xn7LbQxu9OQSlCc0hNXFfx3DeBCqmWISJM=",
         "ref": "main",
-        "rev": "2024acb8d0ea80dad2dd4d10fd31f6544cb36b0c",
-        "revCount": 4464,
+        "rev": "855ab016042365f3f8db88fd84d81f7d6e3c87d0",
+        "revCount": 4469,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
@@ -523,11 +523,11 @@
         "uv2nix": "uv2nix_3"
       },
       "locked": {
-        "lastModified": 1796934646,
-        "narHash": "sha256-TjTO7G30pjVhn45RpvKqjxJyOGDHVul3VXq3uEqafLE=",
+        "lastModified": 1796959342,
+        "narHash": "sha256-afdHHqg5k9OpFf+vBS9sc6lAlPHjjkDON6WR9KrD19M=",
         "owner": "devon-systems",
         "repo": "dvnpkgs",
-        "rev": "fcd48c0528d9d6deca4f58ebe7760b3241b5d17b",
+        "rev": "806bc1a0c83d86acd4848ddc7f9f3c0c8d763d28",
         "type": "github"
       },
       "original": {
@@ -607,11 +607,11 @@
         "whichKeyNvim": "whichKeyNvim"
       },
       "locked": {
-        "lastModified": 1796888066,
-        "narHash": "sha256-2Y3gy7j2KB6JogXqQJRnxqLaZORxRtPsjochToRKenA=",
+        "lastModified": 1796959266,
+        "narHash": "sha256-vmILi+dCQCXEem+Ul4tDSAKh86BTef9Kp03CF2vhKkc=",
         "owner": "alyraffauf",
         "repo": "eevee",
-        "rev": "41d4941606802d3e73b60a687ff1b4f7d68238f5",
+        "rev": "c74bdbc81f69b4e33d9a04c90fc4884b0ee915f5",
         "type": "github"
       },
       "original": {
@@ -1386,11 +1386,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1796892309,
-        "narHash": "sha256-wXvZDH4OY4dFYOuGhD0nlzorXDypJL15cLWxl8DyA7U=",
+        "lastModified": 1796951918,
+        "narHash": "sha256-0ThEGATk7lA6i6XuNk+7shuDdQKscnc73Q73aaS7zh0=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "e641f80b4ed274d2eafaadef87d9fa8590edd6a0",
+        "rev": "3c86edb22294daf3848ca9a86b0577276c52abb1",
         "type": "github"
       },
       "original": {
@@ -1490,11 +1490,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796904642,
-        "narHash": "sha256-cKMFZpIJ3UK657SWyHE9N01ij+OZOz1z2nc7xyPOj+s=",
+        "lastModified": 1796965750,
+        "narHash": "sha256-0etfuHyln2UP9exnhZTN5XPKlvGmiScZfss6zsb22ow=",
         "owner": "natsukium",
         "repo": "mcp-servers-nix",
-        "rev": "2fa3b879cdd0530c4ef63db171d577d918895461",
+        "rev": "120a121ace4620c4650d3d4fb6dde67af75b56ef",
         "type": "github"
       },
       "original": {
