@@ -2,7 +2,10 @@ concurrency:
   cancel-in-progress: true
   group: ${{ github.workflow }}-${{ github.ref }}
 env:
-  NIX_CONFIG: "access-tokens = github.com=${{ github.token }}"
+  NIX_CONFIG: |
+    access-tokens = github.com=${{ github.token }}
+    fallback = true
+    connect-timeout = 5
 jobs:
   check-flake:
     runs-on: ubuntu-latest
@@ -12,6 +15,7 @@ jobs:
         fetch-depth: 1
     - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
     - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+      continue-on-error: true
       with:
         authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
         name: alyraffauf
