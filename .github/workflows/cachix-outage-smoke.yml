@@ -1,6 +1,9 @@
 # Temporary outage drill. Not part of the permanent CI change.
 name: cachix-outage-smoke
 "on":
+  push:
+    branches:
+      - cursor/cachix-outage-ci-80b6
   workflow_dispatch: {}
 jobs:
   main-step-outage:
