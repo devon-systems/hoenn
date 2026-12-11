@@ -85,11 +85,10 @@ jobs:
           path: |
             ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
             ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/fetcher-cache-v4.sqlite*
             ~/.cache/nix/gitv3
-          key: nix-inputs-v1-${{ hashFiles('flake.lock') }}
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
           restore-keys: |
-            nix-inputs-v1-
+            nix-inputs-v2-
       - name: Select uncached system-manager builds
         id: plan
         if: steps.paths.outputs.eval == 'true'
@@ -126,11 +125,10 @@ jobs:
           path: |
             ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
             ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/fetcher-cache-v4.sqlite*
             ~/.cache/nix/gitv3
-          key: nix-inputs-v1-${{ hashFiles('flake.lock') }}
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
           restore-keys: |
-            nix-inputs-v1-
+            nix-inputs-v2-
       - name: Cachix
         uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
         continue-on-error: true
@@ -158,11 +156,10 @@ jobs:
           path: |
             ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
             ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/fetcher-cache-v4.sqlite*
             ~/.cache/nix/gitv3
-          key: nix-inputs-v1-${{ hashFiles('flake.lock') }}
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
           restore-keys: |
-            nix-inputs-v1-
+            nix-inputs-v2-
       - name: Cachix
         uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
         continue-on-error: true
@@ -190,11 +187,10 @@ jobs:
           path: |
             ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
             ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/fetcher-cache-v4.sqlite*
             ~/.cache/nix/gitv3
-          key: nix-inputs-v1-${{ hashFiles('flake.lock') }}
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
           restore-keys: |
-            nix-inputs-v1-
+            nix-inputs-v2-
       - name: Cachix
         uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
         continue-on-error: true
