@@ -5,7 +5,7 @@ _: {
     ...
   }: {
     sops.secrets.k3s-token = {
-      sopsFile = self + "/secrets/k3s.yaml";
+      sopsFile = self.lib.repoFile "secrets/k3s.yaml";
       key = "TOKEN";
       mode = "0400";
     };

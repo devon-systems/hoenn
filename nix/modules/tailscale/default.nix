@@ -31,7 +31,7 @@
         trustedInterfaces = [config.services.tailscale.interfaceName];
       };
 
-      sops.secrets.tailscale-auth-key.sopsFile = self + "/secrets/tailscale.yaml";
+      sops.secrets.tailscale-auth-key.sopsFile = self.lib.repoFile "secrets/tailscale.yaml";
 
       # Tailscale SSH uses login's PAM stack without a login password.
       # Skip only the following keyring hook for remote sessions so a stuck

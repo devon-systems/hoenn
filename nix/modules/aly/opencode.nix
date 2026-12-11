@@ -8,7 +8,7 @@ _: {
 
     sops.secrets.openwebui = {
       key = "api_key";
-      sopsFile = self + "/secrets/openwebui.yaml";
+      sopsFile = self.lib.repoFile "secrets/openwebui.yaml";
     };
 
     programs.opencode = {

@@ -16,13 +16,13 @@ _: {
 
     sops.secrets = {
       restic-password = {
-        sopsFile = self + "/secrets/restic.yaml";
+        sopsFile = self.lib.repoFile "secrets/restic.yaml";
         key = "PASSWORD";
         owner = "aly";
         mode = "0400";
       };
       rclone-b2 = {
-        sopsFile = self + "/secrets/b2.yaml";
+        sopsFile = self.lib.repoFile "secrets/b2.yaml";
         key = "rclone_config";
         owner = "aly";
         mode = "0400";

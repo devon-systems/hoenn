@@ -2,7 +2,7 @@
   flake.nixosModules.nixos = {config, ...}: {
     sops.secrets.lilycove-dept-store-wifi = {
       key = "environment";
-      sopsFile = self + "/secrets/wifi.yaml";
+      sopsFile = self.lib.repoFile "secrets/wifi.yaml";
     };
 
     networking.networkmanager = {

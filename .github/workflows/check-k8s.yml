@@ -1,22 +1,93 @@
 name: check-k8s
+
 "on":
   pull_request:
   push:
     branches:
       - master
+    paths:
+      - .github/workflows/check-k8s.yml
+      - flake.lock
+      - flake.nix
+      - k8s/**
+      - nix/check-k8s.nix
   workflow_dispatch: {}
+
+permissions:
+  contents: read
+
 concurrency:
   cancel-in-progress: true
   group: ${{ github.workflow }}-${{ github.ref }}
-permissions:
-  contents: read
+
 env:
-  NIX_CONFIG: "access-tokens = github.com=${{ github.token }}"
+  NIX_CONFIG: |
+    access-tokens = github.com=${{ github.token }}
+    accept-flake-config = true
+
 jobs:
+  changes:
+    name: Detect Kubernetes changes
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.filter.outputs.run }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Check relevant paths
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          base=""
+          if [[ "$EVENT_NAME" == "pull_request" && -n "$PR_BASE" ]]; then
+            base="$PR_BASE"
+          elif [[ "$EVENT_NAME" == "push" && -n "$PUSH_BEFORE" && "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]]; then
+            base="$PUSH_BEFORE"
+          fi
+          if [[ -z "$base" ]] || ! git fetch --no-tags --depth=1 origin "$base" 2>/dev/null; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Running check-k8s (no comparable base commit)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          changed=$(git diff --name-only "$base" HEAD -- \
+            k8s/ \
+            flake.nix \
+            flake.lock \
+            nix/check-k8s.nix \
+            .github/workflows/check-k8s.yml)
+          if [[ -n "$changed" ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "Running check-k8s for changed paths:"
+              echo "$changed" | sed 's/^/- `/' | sed 's/$/`/'
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped check-k8s (no Kubernetes or flake input changes)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   check-k8s:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
       - name: Render and validate Kubernetes resources
-        run: nix run .#check-k8s
+        run: nix run --no-update-lock-file .#check-k8s

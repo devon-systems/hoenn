@@ -1,24 +1,71 @@
----
+name: build-nixos
+
+"on":
+  pull_request:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - "**/*.md"
+      - _img/**
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even when outputs are cached
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
 concurrency:
   cancel-in-progress: true
   group: ${{ github.workflow }}-${{ github.ref }}
+
 env:
-  NIX_CONFIG: "access-tokens = github.com=${{ github.token }}"
+  NIX_CONFIG: |
+    access-tokens = github.com=${{ github.token }}
+    accept-flake-config = true
+
 jobs:
-  build:
-    name: Build ${{ matrix.host }}
+  plan:
+    name: Plan NixOS builds
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        host:
-          - lavaridge
-          - lilycove
-          - mauville
-          - petalburg
+    outputs:
+      lavaridge: ${{ steps.plan.outputs.lavaridge }}
+      lilycove: ${{ steps.plan.outputs.lilycove }}
+      mauville: ${{ steps.plan.outputs.mauville }}
+      petalburg: ${{ steps.plan.outputs.petalburg }}
     steps:
-      - name: Free Disk Space
-        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Select uncached NixOS builds
+        id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$FORCE" == "true" ]]; then
+            args+=(--force)
+          elif [[ -n "$BASE_SHA" ]] && git fetch --no-tags --depth=1 origin "$BASE_SHA" 2>/dev/null; then
+            args+=(--base "$BASE_SHA" --workflow .github/workflows/build-nixos.yml)
+          fi
+          python3 scripts/ci-plan.py nixos "${args[@]}" \
+            --github-output "$GITHUB_OUTPUT" \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+  build-lavaridge:
+    name: Build lavaridge
+    needs: plan
+    if: needs.plan.outputs.lavaridge == 'true'
+    runs-on: ubuntu-latest
+    steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,15 +80,74 @@ jobs:
           name: alyraffauf
       - name: Build NixOS host
         run: >-
-          nix build --accept-flake-config --print-out-paths
-          .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel
-name: build-nixos
-'on':
-  pull_request:
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - '**/*.md'
-      - _img/**
-  workflow_dispatch: {}
+          nix build --no-update-lock-file --print-out-paths
+          .#nixosConfigurations.lavaridge.config.system.build.toplevel
+
+  build-lilycove:
+    name: Build lilycove
+    needs: plan
+    if: needs.plan.outputs.lilycove == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build NixOS host
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          .#nixosConfigurations.lilycove.config.system.build.toplevel
+
+  build-mauville:
+    name: Build mauville
+    needs: plan
+    if: needs.plan.outputs.mauville == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build NixOS host
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          .#nixosConfigurations.mauville.config.system.build.toplevel
+
+  build-petalburg:
+    name: Build petalburg
+    needs: plan
+    if: needs.plan.outputs.petalburg == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build NixOS host
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          .#nixosConfigurations.petalburg.config.system.build.toplevel
