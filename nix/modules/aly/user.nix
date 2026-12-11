@@ -10,7 +10,7 @@ _: {
       nix.settings.trusted-users = lib.mkAfter ["aly"];
       sops.secrets.aly-password = {
         neededForUsers = true;
-        sopsFile = self + "/secrets/aly-password.yaml";
+        sopsFile = self.lib.repoFile "secrets/aly-password.yaml";
       };
 
       users = {

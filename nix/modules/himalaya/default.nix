@@ -11,8 +11,8 @@
       age.sshKeyPaths = ["${config.home.homeDirectory}/.ssh/id_ed25519"];
 
       secrets = {
-        fastmail.sopsFile = self + "/secrets/aly-himalaya.yaml";
-        gmail.sopsFile = self + "/secrets/aly-himalaya.yaml";
+        fastmail.sopsFile = self.lib.repoFile "secrets/aly-himalaya.yaml";
+        gmail.sopsFile = self.lib.repoFile "secrets/aly-himalaya.yaml";
       };
     };
 

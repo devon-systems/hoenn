@@ -32,7 +32,7 @@
           nativeBuildInputs = [pkgs.grafana-alloy];
         } ''
           ${lib.concatMapStringsSep "\n" (config: "alloy validate ${lib.escapeShellArg (toString config)}") alloyConfigs}
-          alloy validate ${../k8s/alloy/config.alloy}
+          alloy validate ${self.lib.repoFile "k8s/alloy/config.alloy"}
           touch "$out"
         '';
     };

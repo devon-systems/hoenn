@@ -40,7 +40,7 @@ in {
     # The Nix daemon connects as root, which cannot accept host keys interactively.
     programs.ssh.knownHosts = builtins.listToAttrs (map (builder: {
         name = "${builder.name}.${domain}";
-        value.publicKeyFile = self + "/keys/root_${builder.name}.pub";
+        value.publicKeyFile = self.lib.repoFile "keys/root_${builder.name}.pub";
       })
       remote);
   };

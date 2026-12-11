@@ -11,13 +11,13 @@
 
     sops.secrets = {
       syncthing-cert = {
-        sopsFile = self + "/secrets/syncthing-fallarbor.yaml";
+        sopsFile = self.lib.repoFile "secrets/syncthing-fallarbor.yaml";
         key = "cert";
         owner = "aly";
       };
 
       syncthing-key = {
-        sopsFile = self + "/secrets/syncthing-fallarbor.yaml";
+        sopsFile = self.lib.repoFile "secrets/syncthing-fallarbor.yaml";
         key = "key";
         owner = "aly";
       };

@@ -13,22 +13,22 @@
       secrets = {
         kube-hoenn = {
           key = "";
-          sopsFile = self + "/secrets/kube-hoenn.yaml";
+          sopsFile = self.lib.repoFile "secrets/kube-hoenn.yaml";
         };
 
         kube-sinnoh = {
           key = "";
-          sopsFile = self + "/secrets/kube-sinnoh.yaml";
+          sopsFile = self.lib.repoFile "secrets/kube-sinnoh.yaml";
         };
 
         kube-johto = {
           key = "";
-          sopsFile = self + "/secrets/kube-johto.yaml";
+          sopsFile = self.lib.repoFile "secrets/kube-johto.yaml";
         };
 
         kube-kanto = {
           key = "";
-          sopsFile = self + "/secrets/kube-kanto.yaml";
+          sopsFile = self.lib.repoFile "secrets/kube-kanto.yaml";
         };
       };
     };

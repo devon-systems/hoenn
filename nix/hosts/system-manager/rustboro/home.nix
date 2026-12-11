@@ -21,12 +21,12 @@ _: {
 
     sops.secrets = {
       syncthing-cert = {
-        sopsFile = self + "/secrets/syncthing-rustboro.yaml";
+        sopsFile = self.lib.repoFile "secrets/syncthing-rustboro.yaml";
         key = "cert";
       };
 
       syncthing-key = {
-        sopsFile = self + "/secrets/syncthing-rustboro.yaml";
+        sopsFile = self.lib.repoFile "secrets/syncthing-rustboro.yaml";
         key = "key";
       };
     };

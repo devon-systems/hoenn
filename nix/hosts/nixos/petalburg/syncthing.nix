@@ -9,13 +9,13 @@ _: {
   in {
     sops.secrets = {
       syncthing-cert = {
-        sopsFile = self + "/secrets/syncthing-petalburg.yaml";
+        sopsFile = self.lib.repoFile "secrets/syncthing-petalburg.yaml";
         key = "cert";
         owner = "aly";
       };
 
       syncthing-key = {
-        sopsFile = self + "/secrets/syncthing-petalburg.yaml";
+        sopsFile = self.lib.repoFile "secrets/syncthing-petalburg.yaml";
         key = "key";
         owner = "aly";
       };

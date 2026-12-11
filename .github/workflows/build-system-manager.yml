@@ -1,29 +1,134 @@
----
+name: build-system-manager
+
+"on":
+  pull_request:
+  push:
+    branches:
+      - master
+    paths:
+      - .github/workflows/build-system-manager.yml
+      - flake.lock
+      - flake.nix
+      - keys/**
+      - nix/**
+      - scripts/ci-plan.py
+      - secrets/**
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even when outputs are cached
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
 concurrency:
   cancel-in-progress: true
   group: ${{ github.workflow }}-${{ github.ref }}
+
 env:
-  NIX_CONFIG: "access-tokens = github.com=${{ github.token }}"
+  NIX_CONFIG: |
+    access-tokens = github.com=${{ github.token }}
+    accept-flake-config = true
+
 jobs:
-  build:
-    name: Build ${{ matrix.host }}
-    strategy:
-      fail-fast: false
-      matrix:
-        host:
-          - dewford
-          - oldale
-          - rustboro
+  plan:
+    name: Plan system-manager builds
+    runs-on: ubuntu-latest
+    outputs:
+      dewford: ${{ steps.plan.outputs.dewford || 'false' }}
+      oldale: ${{ steps.plan.outputs.oldale || 'false' }}
+      rustboro: ${{ steps.plan.outputs.rustboro || 'false' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Check relevant paths
+        id: paths
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          set -euo pipefail
+          if [[ "$FORCE" == "true" || "$EVENT_NAME" != "pull_request" || -z "$PR_BASE" ]]; then
+            echo "eval=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git fetch --no-tags --depth=1 origin "$PR_BASE" 2>/dev/null; then
+            echo "eval=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed=$(git diff --name-only "$PR_BASE" HEAD -- \
+            flake.nix \
+            flake.lock \
+            nix/ \
+            secrets/ \
+            keys/ \
+            scripts/ci-plan.py \
+            .github/workflows/build-system-manager.yml)
+          if [[ -n "$changed" ]]; then
+            echo "eval=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "eval=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped system-manager evaluation (no Nix, secret, key, or workflow changes)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Install Nix
+        if: steps.paths.outputs.eval == 'true'
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        if: steps.paths.outputs.eval == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
+      - name: Select uncached system-manager builds
+        id: plan
+        if: steps.paths.outputs.eval == 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$FORCE" == "true" ]]; then
+            args+=(--force)
+          elif [[ -n "$BASE_SHA" ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            args+=(--base "$BASE_SHA" --workflow .github/workflows/build-system-manager.yml)
+          fi
+          python3 scripts/ci-plan.py system-manager "${args[@]}" \
+            --github-output "$GITHUB_OUTPUT" \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+  build-dewford:
+    name: Build dewford
+    needs: plan
+    if: needs.plan.outputs.dewford == 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Free Disk Space
-        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
       - name: Cachix
         uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
         continue-on-error: true
@@ -31,16 +136,66 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           name: alyraffauf
       - name: Build system-manager host
-        run: >-
-          nix build --accept-flake-config --print-out-paths
-          .#systemConfigs.${{ matrix.host }}
-name: build-system-manager
-'on':
-  pull_request:
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - '**/*.md'
-      - _img/**
-  workflow_dispatch: {}
+        run: nix build --no-update-lock-file --print-out-paths .#systemConfigs.dewford
+
+  build-oldale:
+    name: Build oldale
+    needs: plan
+    if: needs.plan.outputs.oldale == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build system-manager host
+        run: nix build --no-update-lock-file --print-out-paths .#systemConfigs.oldale
+
+  build-rustboro:
+    name: Build rustboro
+    needs: plan
+    if: needs.plan.outputs.rustboro == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build system-manager host
+        run: nix build --no-update-lock-file --print-out-paths .#systemConfigs.rustboro
