@@ -12,6 +12,7 @@ _: {
         extra-substituters = [
           "https://cache.numtide.com"
           "https://install.determinate.systems"
+          "https://albedo.cachix.org"
           "https://alyraffauf.cachix.org"
           "https://switchyard.cachix.org"
         ];
@@ -19,6 +20,7 @@ _: {
         extra-trusted-public-keys = [
           "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
           "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
+          "albedo.cachix.org-1:IS9j0mxv++EvWfedcgFRTQFBUBL+H/ahWy0LzK67qJ0="
           "alyraffauf.cachix.org-1:GQVrRGfjTtkPGS8M6y7Ik0z4zLt77O0N25ynv2gWzDM="
           "switchyard.cachix.org-1:pXDS2Jt8ioyQjcyK4PCs9DFdiOU4POPjAfEvw4gWoxA="
         ];
