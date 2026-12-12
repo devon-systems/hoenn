@@ -18,11 +18,13 @@ keys:
   - &user_aly_rustboro age1y8sd6dtzcyjt0jqftp0k09xhexa8889n30dwlgkg9zxc8zh9lyqshl8y40
   - &user_aly_verdanturf age1zl4dad3jwhff9f8smv9l2g78g2fpa7huye9354y9vvhrw03vs47skqhue3
   # === host keys (root@<host>) ===
+  - &host_dewford age1wpzj4repxl2va9k8dlwq8dwwt2rpngw940tqcuxtnw8ae2j3338qac25au
   - &host_fallarbor age169rsx5wfg3y06ww454nalqzk5y3mnun9xeympdps3tft2pmh5ekqvde8lp
   - &host_fortree age1k3y4vz7tu34pnhjjcdvp4yvw3kn8zjzd5fvdqy7xv00t43gpx3kszelpdm
   - &host_lavaridge age1c729lq6m3crk5ucy2dcrm3ej77zt44xd97ga9clj2klyum8asulsmz7zf7
   - &host_lilycove age1l5t62uzsj05pzftv9wg6s346csxyq202vxmmyyx8gwy8zu2nrfrs7v2a4z
   - &host_mauville age1su5lre6favcv6gdc50yh7ecv33qgfp0tm6klunpuasa3q79kmqtsykaq0d
+  - &host_oldale age1zjnpnk0nd9fjwnwcxs7up8qxtqcdvpykhacmf9v6uqug8dq86cmscn23zv
   - &host_petalburg age1g20str5ef8922ggeqxqj46x2zfws04w2529mzl5776kd8jl4y56s5yx83w
   - &host_rustboro age1jw50thrh75zv6jencq5y9rqly0wvn4ck5q9zwyj8actg8h9kjq6qwvk7d8
   - &host_verdanturf age1stu2yfc2lvl7vep499lwehwlgm7328u64m7z5sddvekfre95xguqj267kr
@@ -42,11 +44,13 @@ creation_rules:
           - *user_aly_petalburg
           - *user_aly_rustboro
           - *user_aly_verdanturf
+          - *host_dewford
           - *host_fallarbor
           - *host_fortree
           - *host_lavaridge
           - *host_lilycove
           - *host_mauville
+          - *host_oldale
           - *host_petalburg
           - *host_rustboro
           - *host_verdanturf
@@ -63,11 +67,13 @@ creation_rules:
           - *user_aly_petalburg
           - *user_aly_rustboro
           - *user_aly_verdanturf
+          - *host_dewford
           - *host_fallarbor
           - *host_fortree
           - *host_lavaridge
           - *host_lilycove
           - *host_mauville
+          - *host_oldale
           - *host_petalburg
           - *host_rustboro
           - *host_verdanturf

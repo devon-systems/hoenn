@@ -8,6 +8,7 @@ _: {
           "boot.autostart" = "true";
           "limits.cpu" = "4";
           "limits.memory" = "8GiB";
+          "security.secureboot" = "false";
         };
 
         devices = {

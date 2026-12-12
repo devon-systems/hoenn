@@ -37,9 +37,11 @@ jobs:
     name: Plan NixOS builds
     runs-on: ubuntu-latest
     outputs:
+      dewford: ${{ steps.plan.outputs.dewford || 'false' }}
       lavaridge: ${{ steps.plan.outputs.lavaridge || 'false' }}
       lilycove: ${{ steps.plan.outputs.lilycove || 'false' }}
       mauville: ${{ steps.plan.outputs.mauville || 'false' }}
+      oldale: ${{ steps.plan.outputs.oldale || 'false' }}
       petalburg: ${{ steps.plan.outputs.petalburg || 'false' }}
     steps:
       - name: Checkout
@@ -107,6 +109,39 @@ jobs:
           python3 scripts/ci-plan.py nixos "${args[@]}" \
             --github-output "$GITHUB_OUTPUT" \
             --summary "$GITHUB_STEP_SUMMARY"
+
+  build-dewford:
+    name: Build dewford
+    needs: plan
+    if: needs.plan.outputs.dewford == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build NixOS host
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          .#nixosConfigurations.dewford.config.system.build.toplevel
 
   build-lavaridge:
     name: Build lavaridge
@@ -206,6 +241,39 @@ jobs:
         run: >-
           nix build --no-update-lock-file --print-out-paths
           .#nixosConfigurations.mauville.config.system.build.toplevel
+
+  build-oldale:
+    name: Build oldale
+    needs: plan
+    if: needs.plan.outputs.oldale == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build NixOS host
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          .#nixosConfigurations.oldale.config.system.build.toplevel
 
   build-petalburg:
     name: Build petalburg

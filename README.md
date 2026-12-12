@@ -9,17 +9,17 @@ See also [Johto](https://github.com/devon-systems/johto) for the homelab,
 
 ## Architecture
 
-| Host                                                    | Platform   | Flake output                      |
-| ------------------------------------------------------- | ---------- | --------------------------------- |
-| [`lilycove`](nix/hosts/nixos/lilycove/README.md)        | NixOS      | `nixosConfigurations.lilycove`    |
-| [`mauville`](nix/hosts/nixos/mauville/README.md)        | NixOS      | `nixosConfigurations.mauville`    |
-| [`petalburg`](nix/hosts/nixos/petalburg/README.md)      | NixOS      | `nixosConfigurations.petalburg`   |
-| [`rustboro`](nix/hosts/system-manager/rustboro/)        | Ubuntu     | `systemConfigs.rustboro`          |
-| [`fallarbor`](nix/hosts/darwin/fallarbor/README.md)     | nix-darwin | `darwinConfigurations.fallarbor`  |
-| [`fortree`](nix/hosts/darwin/fortree/README.md)         | nix-darwin | `darwinConfigurations.fortree`    |
-| [`verdanturf`](nix/hosts/darwin/verdanturf/README.md)   | nix-darwin | `darwinConfigurations.verdanturf` |
-| [`dewford`](nix/hosts/system-manager/dewford/README.md) | Linux VM   | `systemConfigs.dewford`           |
-| [`oldale`](nix/hosts/system-manager/oldale/README.md)   | Linux VM   | `systemConfigs.oldale`            |
+| Host                                                  | Platform   | Flake output                      |
+| ----------------------------------------------------- | ---------- | --------------------------------- |
+| [`lilycove`](nix/hosts/nixos/lilycove/README.md)      | NixOS      | `nixosConfigurations.lilycove`    |
+| [`mauville`](nix/hosts/nixos/mauville/README.md)      | NixOS      | `nixosConfigurations.mauville`    |
+| [`petalburg`](nix/hosts/nixos/petalburg/README.md)    | NixOS      | `nixosConfigurations.petalburg`   |
+| [`rustboro`](nix/hosts/system-manager/rustboro/)      | Ubuntu     | `systemConfigs.rustboro`          |
+| [`fallarbor`](nix/hosts/darwin/fallarbor/README.md)   | nix-darwin | `darwinConfigurations.fallarbor`  |
+| [`fortree`](nix/hosts/darwin/fortree/README.md)       | nix-darwin | `darwinConfigurations.fortree`    |
+| [`verdanturf`](nix/hosts/darwin/verdanturf/README.md) | nix-darwin | `darwinConfigurations.verdanturf` |
+| [`dewford`](nix/hosts/nixos/dewford/README.md)        | NixOS VM   | `nixosConfigurations.dewford`     |
+| [`oldale`](nix/hosts/nixos/oldale/README.md)          | NixOS VM   | `nixosConfigurations.oldale`      |
 
 Mauville is the k3s server and runs household services and backups. Internal
 cluster traffic uses the `hoenn` WireGuard interface. Homebridge uses Mauville's
@@ -67,7 +67,7 @@ Build every output affected by your change. For example:
 ```sh
 nix build .#nixosConfigurations.<host>.config.system.build.toplevel
 nix build .#darwinConfigurations.verdanturf.config.system.build.toplevel
-nix build .#systemConfigs.dewford
+nix build .#systemConfigs.rustboro
 ```
 
 Shared validation and metrics helpers come from the pinned dvnpkgs input.
@@ -83,7 +83,7 @@ Renovate merges routine dependency updates after the required checks pass.
 
 See [cluster operations](docs/kubernetes.md) for bootstrap, backups, Homebridge,
 Tailscale access, and update procedures. The [development VM runbook](docs/development-vms.md)
-covers Incus guests managed with system-manager and Home Manager. The
+covers NixOS Incus guests managed with Home Manager. The
 [observability runbook](https://github.com/devon-systems/infra/blob/master/docs/observability.md)
 covers metrics and logs. Desktop shortcuts are in the
 [Niri keyboard reference](nix/modules/niri/README.md).
