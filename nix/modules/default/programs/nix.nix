@@ -15,6 +15,7 @@ _: {
           "https://albedo.cachix.org"
           "https://alyraffauf.cachix.org"
           "https://switchyard.cachix.org"
+          "https://tg.cachix.org"
         ];
 
         extra-trusted-public-keys = [
@@ -23,6 +24,7 @@ _: {
           "albedo.cachix.org-1:IS9j0mxv++EvWfedcgFRTQFBUBL+H/ahWy0LzK67qJ0="
           "alyraffauf.cachix.org-1:GQVrRGfjTtkPGS8M6y7Ik0z4zLt77O0N25ynv2gWzDM="
           "switchyard.cachix.org-1:pXDS2Jt8ioyQjcyK4PCs9DFdiOU4POPjAfEvw4gWoxA="
+          "tg.cachix.org-1:e2ux5xNOJcVN2s4iA0+Q1Ptc50scVTx63EDRr8S6B+Q="
         ];
 
         max-free = 5 * 1024 * 1024 * 1024;

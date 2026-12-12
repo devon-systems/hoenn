@@ -123,6 +123,7 @@
       "https://nix-community.cachix.org"
       "https://nix-amd-ai.cachix.org"
       "https://switchyard.cachix.org"
+      "https://tg.cachix.org"
     ];
 
     extra-trusted-public-keys = [
@@ -133,6 +134,7 @@
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "nix-amd-ai.cachix.org-1:F4OU4vw/lV2oiG6SBHZ+nqjl4EFJuqI4X9A7pvaBmhQ="
       "switchyard.cachix.org-1:pXDS2Jt8ioyQjcyK4PCs9DFdiOU4POPjAfEvw4gWoxA="
+      "tg.cachix.org-1:e2ux5xNOJcVN2s4iA0+Q1Ptc50scVTx63EDRr8S6B+Q="
     ];
   };
 
