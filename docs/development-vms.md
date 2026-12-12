@@ -112,15 +112,15 @@ T3 owns its service and runtime updates. Manage them with `t3 service` and
 
 ## Update system and user configuration
 
-While agent jobs are idle, deploy from a tailnet machine's Hoenn checkout:
+Comin reconciles each guest from `master` automatically. To deploy immediately
+from a tailnet machine's Hoenn checkout:
 
 ```sh
 nix develop -c blzrd switch <guest>
 ```
 
 Each guest's `blzrd.nodes` entry builds `nixosConfigurations.<guest>`, copies
-the closure, and activates both NixOS and Home Manager. Development VMs omit
-Comin so scheduled activations do not interrupt running agent jobs.
+the closure, and activates both NixOS and Home Manager.
 
 ## Snapshot and back up a guest
 

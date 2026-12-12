@@ -11,6 +11,7 @@
         inputs.determinate.nixosModules.default
         inputs.sops-nix.nixosModules.sops
         self.nixosModules.aly
+        self.nixosModules.comin
         self.nixosModules.default
         self.nixosModules.devVm
         self.nixosModules.dewford
