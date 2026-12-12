@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.homeModules.aly = {
+  flake.homeModules.albedo = {
     config,
     lib,
     pkgs,

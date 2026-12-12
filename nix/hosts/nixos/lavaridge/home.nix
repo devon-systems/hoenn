@@ -16,6 +16,7 @@
         };
 
         imports = [
+          self.homeModules.albedo
           self.homeModules.aly
           self.homeModules.desktop
           self.homeModules.himalaya
