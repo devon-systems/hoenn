@@ -15,20 +15,27 @@ update *inputs:
 sops-bootstrap:
     #!/usr/bin/env bash
     set -euo pipefail
-    if [[ -s ~/.config/sops/age/keys.txt ]]; then
-        echo "~/.config/sops/age/keys.txt already exists; skipping."
-        exit 0
-    fi
     umask 077
-    mkdir -p ~/.config/sops/age
-    temporary=$(mktemp ~/.config/sops/age/keys.txt.XXXXXX)
-    trap 'rm -f "$temporary"' EXIT
-    ssh-to-age -private-key -i ~/.ssh/id_ed25519 > "$temporary"
-    recipient=$(age-keygen -y "$temporary")
-    mv "$temporary" ~/.config/sops/age/keys.txt
-    echo "wrote ~/.config/sops/age/keys.txt"
-    echo "this machine's age recipient (must be in .sops.yaml):"
-    printf '%s\n' "$recipient"
+    key_file="$HOME/.config/sops/age/keys.txt"
+    if [[ ! -s "$key_file" ]]; then
+        mkdir -p "$(dirname "$key_file")"
+        temporary=$(mktemp "$key_file.XXXXXX")
+        trap 'rm -f "$temporary"' EXIT
+        ssh-to-age -private-key -i ~/.ssh/id_ed25519 > "$temporary"
+        recipient=$(age-keygen -y "$temporary")
+        mv "$temporary" "$key_file"
+        echo "wrote $key_file"
+        echo "this machine's age recipient (must be in .sops.yaml):"
+        printf '%s\n' "$recipient"
+    fi
+    # The macOS SOPS CLI looks in Application Support by default.
+    if [[ "$OSTYPE" == darwin* ]]; then
+        age_dir="$HOME/Library/Application Support/sops/age"
+        mkdir -p "$age_dir"
+        if [[ ! -e "$age_dir/keys.txt" && ! -L "$age_dir/keys.txt" ]]; then
+            ln -s "$key_file" "$age_dir/keys.txt"
+        fi
+    fi
 
 # Regenerate SOPS recipients and re-encrypt host and Kubernetes secrets
 [group('secrets')]
