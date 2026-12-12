@@ -3193,11 +3193,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796888100,
-        "narHash": "sha256-6EWbCtvJTeB6izHVtGDikn8XxnTIL+6gCdnpR4QiTuw=",
+        "lastModified": 1797038118,
+        "narHash": "sha256-Y6LweT5eH6Pri1NfLDYZI9YibbUPn0g0QNgwHsKibS8=",
         "owner": "devon-systems",
         "repo": "wg-hoenn",
-        "rev": "bf1b33b9c2c44468cb04cc47af2c8613490fbd68",
+        "rev": "edb18526c51110ce4c78056c662f8dd61ec66743",
         "type": "github"
       },
       "original": {

@@ -9,6 +9,7 @@ keys:
   # === user keys (aly@<host>) ===
   - &user_aly_dewford age109ksy2wmtzuarytdsrgyhm7wv65m5sgsjv7dzwf05kyduj8saexq7k4wrw
   - &user_aly_fallarbor age1qvrsjqpux5qnvwuntrd3aghzsdgq9m3mum79ktdnftwjycdrqvmq2wz9t8
+  - &user_aly_fortree age19c0pnwjxa90y5g9n3a5kvsveep3yaf4pcf37yrjenlzc2z6lnsgssdpf9p
   - &user_aly_lavaridge age12kxzklacs2qf2x4daevwznj36ww6j6vwnm3y3plfhkww9ftfma7s08574m
   - &user_aly_lilycove age1tdgfvwl4qdptyvgxju3rwz9uh45hz422txzcgsrwm4f4f96x558skzxklr
   - &user_aly_mauville age1876lthmlfq2aq6nm6z2qyu0ed4aa5ss68xvnlw5cqxcdtzslaqrqzgcmlm
@@ -18,6 +19,7 @@ keys:
   - &user_aly_verdanturf age1zl4dad3jwhff9f8smv9l2g78g2fpa7huye9354y9vvhrw03vs47skqhue3
   # === host keys (root@<host>) ===
   - &host_fallarbor age169rsx5wfg3y06ww454nalqzk5y3mnun9xeympdps3tft2pmh5ekqvde8lp
+  - &host_fortree age1k3y4vz7tu34pnhjjcdvp4yvw3kn8zjzd5fvdqy7xv00t43gpx3kszelpdm
   - &host_lavaridge age1c729lq6m3crk5ucy2dcrm3ej77zt44xd97ga9clj2klyum8asulsmz7zf7
   - &host_lilycove age1l5t62uzsj05pzftv9wg6s346csxyq202vxmmyyx8gwy8zu2nrfrs7v2a4z
   - &host_mauville age1su5lre6favcv6gdc50yh7ecv33qgfp0tm6klunpuasa3q79kmqtsykaq0d
@@ -32,6 +34,7 @@ creation_rules:
       - age:
           - *user_aly_dewford
           - *user_aly_fallarbor
+          - *user_aly_fortree
           - *user_aly_lavaridge
           - *user_aly_lilycove
           - *user_aly_mauville
@@ -40,6 +43,7 @@ creation_rules:
           - *user_aly_rustboro
           - *user_aly_verdanturf
           - *host_fallarbor
+          - *host_fortree
           - *host_lavaridge
           - *host_lilycove
           - *host_mauville
@@ -51,6 +55,7 @@ creation_rules:
       - age:
           - *user_aly_dewford
           - *user_aly_fallarbor
+          - *user_aly_fortree
           - *user_aly_lavaridge
           - *user_aly_lilycove
           - *user_aly_mauville
@@ -59,6 +64,7 @@ creation_rules:
           - *user_aly_rustboro
           - *user_aly_verdanturf
           - *host_fallarbor
+          - *host_fortree
           - *host_lavaridge
           - *host_lilycove
           - *host_mauville

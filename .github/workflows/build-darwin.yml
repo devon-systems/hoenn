@@ -38,6 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       fallarbor: ${{ steps.plan.outputs.fallarbor || 'false' }}
+      fortree: ${{ steps.plan.outputs.fortree || 'false' }}
       verdanturf: ${{ steps.plan.outputs.verdanturf || 'false' }}
     steps:
       - name: Checkout
@@ -169,3 +170,35 @@ jobs:
         run: >-
           nix build --no-update-lock-file --print-out-paths
           .#darwinConfigurations.fallarbor.config.system.build.toplevel
+
+  build-fortree:
+    needs: plan
+    if: needs.plan.outputs.fortree == 'true'
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build fortree
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          .#darwinConfigurations.fortree.config.system.build.toplevel

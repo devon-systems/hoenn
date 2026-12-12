@@ -1,0 +1,34 @@
+{
+  "SPHardwareDataType": [
+    {
+      "machine_name": "MacBook Pro",
+      "machine_model": "Mac17,12",
+      "chip_type": "Apple M5 Pro",
+      "number_processors": "proc 18:6:12:0",
+      "physical_memory": "24 GB",
+      "boot_rom_version": "20457.41.3"
+    }
+  ],
+  "SPDisplaysDataType": [
+    {
+      "sppci_model": "Apple M5 Pro",
+      "sppci_cores": "20",
+      "spdisplays_ndrvs": [
+        {
+          "_name": "MacBook Pro",
+          "spdisplays_pixelresolution": "spdisplays_3472x2266Retina"
+        }
+      ]
+    }
+  ],
+  "SPNVMeDataType": [
+    {
+      "_items": [
+        {
+          "device_model": "APPLE SSD AP1024Z",
+          "size_in_bytes": 1000555581440
+        }
+      ]
+    }
+  ]
+}

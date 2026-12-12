@@ -7,7 +7,7 @@ Connect as `aly` through Tailscale SSH to build on either desktop. Tailscale SSH
 | Lavaridge | `x86_64-linux`   | 4               |
 | Fallarbor | `aarch64-darwin` | 2               |
 
-Hoenn configures Lilycove to use both builders, and Lavaridge to use Fallarbor. Configure Verdanturf and Fallarbor manually as described below. Local builds remain enabled. Job limits apply separately to each client.
+Hoenn configures Lilycove to use both builders, and Lavaridge to use Fallarbor. Configure the Macs manually as described below. Local builds remain enabled. Job limits apply separately to each client.
 
 `nix/modules/remote-builds/default.nix` owns the builder declarations. These are native builds on a remote machine, so request an output for the builder's platform.
 
@@ -15,7 +15,7 @@ Hoenn configures Lilycove to use both builders, and Lavaridge to use Fallarbor. 
 
 The Macs' Nix configuration stays unmanaged. Keep `nix.enable = false`. Edit `/etc/nix/nix.custom.conf` manually, preserving its existing cache and trust settings.
 
-On Verdanturf, add or update these settings:
+On Fortree and Verdanturf, use both builders.
 
 ```ini
 builders = ssh-ng://aly@lavaridge.narwhal-snapper.ts.net x86_64-linux - 4 2 benchmark,big-parallel,kvm,nixos-test - ; ssh-ng://aly@fallarbor.narwhal-snapper.ts.net aarch64-darwin - 2 1 benchmark,big-parallel -
@@ -29,7 +29,7 @@ builders = ssh-ng://aly@lavaridge.narwhal-snapper.ts.net x86_64-linux - 4 2 benc
 builders-use-substitutes = true
 ```
 
-Keep Fallarbor's existing `extra-trusted-users = aly` setting for trusted remote builds. Do not replace either Mac's configuration file or transfer its ownership to nix-darwin.
+Keep Fallarbor's existing `extra-trusted-users = aly` setting for trusted remote builds. Preserve each Mac's configuration file and leave it under Determinate's control.
 
 ## Verify access
 
