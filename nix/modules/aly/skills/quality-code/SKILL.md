@@ -5,59 +5,82 @@ description: Use when implementing code changes or reviewing code. Do not use fo
 
 # Quality code
 
-**Readability first.** Write code that a maintainer can understand, change, and replace with no context from this conversation.
+Write code a maintainer can read, change, and replace with no context from this conversation.
 
-## Honor scope and local conventions
+## Scope and workflow
 
-Explicit user requirements and repository instructions outrank language and repository conventions, which outrank this skill.
+- **Follow precedence.** User requirements and repo instructions outrank local conventions, which outrank this skill. Depart from an unclear, coupled, or unsafe local pattern only with an explanation.
+- **Stay focused.** Never restyle unrelated code. Inspect callers and tests before changing shared behavior, update every dependent file, and reuse existing types and contracts. Fix an adjacent bug and report it, or ask first if it expands scope.
+- **Ask before contract changes.** Ask before altering product behavior, public contracts, data handling, or scope. Never turn a one-off example, debug hack, or rejected chat preference into permanent code.
+- **Verify changes.** Run the narrowest relevant check and never claim checks you did not run.
 
-Do not copy a local pattern that makes code unclear, couples unrelated parts, or creates a footgun. Explain why you depart from a convention.
+## Naming, functions, and comments
 
-Stay focused on the requested change. Do not restyle unrelated code. Fix an adjacent correctness problem and tell the user. If the fix materially expands the task, explain the expansion first.
-
-## Names are the primary interface
-
-- **Reveal intent.** Make a name answer why the symbol exists and how the code uses it.
 - **Avoid abbreviations and LeetCode shortcuts.** Write pronounceable full words: `customerAddress`, `currentNode`, `previousValue`, and `generationTimestamp`, not `custAddr`, `curr`, `prev`, and `genTs`. Accept established idioms such as `ctx`, `cfg`, `req`, and `err` when their meaning is obvious.
 - **Avoid single-letter names.** Reserve them for universal idioms such as `i` and `j` for loop indices or `T` for a generic type parameter.
+- **Name for intent and side effects.** Name booleans as states or questions, collections as plurals, functions by action, and constants for domain rules, with units like `timeoutMs`. Queries never write or mutate state.
+- **Keep signatures small.** Aim for 0 to 2 parameters. At 4 or more, use a named options struct or split the operation, without wrapping only to hit a count.
+- **Keep flow flat.** Give each function one responsibility and one level of abstraction. Prefer named steps and early returns over dense expressions or deep nesting. Extract helpers for clarity or reuse, never for one trivial line. Treat size and nesting as warning signs, not quotas.
+- **Comment why, not what.** Document non-obvious invariants, constraints, compatibility rules, or design decisions. Never narrate syntax, restate names, keep chat history, or leave commented-out or temporary code.
 
-Name booleans as questions or states, collections as plurals, and functions by their action. Include a unit when it prevents a mistake, such as `timeoutMs`. Name constants for domain rules, units, and policies. Keep self-evident literals inline.
+## Boundaries, state, and load
 
-Make function names disclose side effects. A query does not write, and a check does not mutate state. Expose mutation and externally visible work when callers need to know.
+- **Make states explicit.** Avoid implicit state machines and make invalid states unrepresentable. Validate at boundaries, release resources, and avoid surprising defaults.
+- **Own shared state.** Give mutable or shared state one owner for writes, lifetime, synchronization, and cleanup. Other code uses its contract.
+- **Justify abstractions.** Add an abstraction only for multiple plausible implementations, independent change reasons, or simpler callers. Count a verified fake, not a mock-only interface. Never abstract an imagined future.
+- **Handle real load.** Bound input, concurrency, retries, timeouts, failure, cancellation, cleanup, and partial results at the boundary with limits, pagination, streaming, batching, or backpressure.
+- **Keep logic pure.** Make parsing, calculation, and policy take values and return values or typed errors with no I/O. Inject clocks, randomness, ID generators, and services instead of reading globals. Pair inverse operations like parse and format behind one contract, with real equality and deterministic ordering.
+- **Fail atomically.** Give actionable errors a typed kind, not a message string. Validate before mutating so failures leave state unchanged, and make retries idempotent.
+- **Parse untrusted input safely.** Decode untrusted data into typed values or typed errors and never panic. Separate wire and storage types from domain types, and keep decoders for older versions.
 
-## Keep function contracts honest
+## Examples
 
-A function's name and arguments are its contract. Keep that contract easy to call correctly.
+```python
+# Bad: cryptic names, hidden write, ambient clock, comment narrating syntax
+def check_usr(u, t):  # check user
+	u.last_seen = time.time()
+	return u.exp < t
 
-- Aim for zero to two arguments. Three can be clear. At four or more, reconsider the API. Use a named options object, a struct, or a smaller operation when positional arguments become hard to remember. Do not wrap arguments only to meet the count.
-- Give each function one responsibility and one level of abstraction.
-- Prefer plainly named steps to dense expressions and clever one-liners. Use early returns to keep the normal path visible.
-- Extract code when the name adds meaning, the block has its own responsibility, or the code repeats. Do not hide one line in a helper.
-- Treat function size and nesting as warning signs, not quotas. Bend the guideline when splitting the code would hide its real flow.
+# Good: full names with units, pure query, injected time, why-comment
+def is_session_expired(session, now_ms):
+	# Inclusive of expires_at_ms so tokens stay valid until the next tick.
+	return session.expires_at_ms < now_ms
 
-## Comment only what code cannot say
+# Bad: 5 positional args, unbounded fetch
+def export_orders(db, tenant, start, end, include_void): ...
 
-Comment a non-obvious invariant, constraint, compatibility requirement, or design decision. Do not narrate syntax, restate identifiers, preserve chat history, or record rejected product decisions. Delete commented-out code. Never commit temporary code.
+# Good: options struct, explicit limit at boundary
+def export_orders(db, query: OrderQuery, *, page_size: int = 500): ...
 
-## Build parts that can change
+# Bad: allows impossible states (paid and failed)
+class Payment:
+	paid: bool
+	failed: bool
+	receipt_id: str | None
 
-Solve today's problem with tomorrow's load in mind.
+# Good: each state holds only its valid fields
+class Paid(NamedTuple):
+	receipt_id: str
 
-- Do not build implicit state machines. Make state and event logic explicit.
-- Create clear internal and external boundaries between parts that can change or be rebuilt independently. Let callers depend on a small, explicit contract instead of implementation details.
-- Give mutable or shared state one owner. The owner controls writes, lifetime, synchronization, and cleanup. Other parts use its contract instead of changing the state directly.
-- Add an abstraction when a part has multiple plausible implementations, changes for different reasons than its callers, or makes its callers simpler behind a stable contract. Do not abstract an imagined future. Count a verified fake as a plausible second implementation. Do not count an interface created only to mock one concrete dependency.
-- Design each boundary for its real operating conditions. Consider unbounded input, concurrency, failure, cancellation, retries, timeouts, cleanup, and partial results. Add limits, pagination, streaming, batching, or backpressure when needed. Keep these policies at the boundary.
-- Make invalid states hard to represent. Validate at boundaries, release resources, and avoid surprising defaults.
-- Keep decision logic callable without I/O. Make parsing, calculation, and policy take values and return values or typed errors. Keep effects at the boundary. Put inverse operations such as parse/format and encode/decode behind one contract. Give value types real equality and make ordering deterministic.
-- Pass clocks, random sources, ID generators, and external services in at the boundary. Supply real implementations through production wiring. Keep core code from reading ambient time, randomness, environment, or process globals.
-- Give errors callers must act on a typed kind instead of a message string. Validate before mutating so failed calls can leave state unchanged. Make retryable operations idempotent.
-- Parse untrusted input into a typed value or typed error. Never panic. Separate storage and wire types from domain types. Keep decoders for older versions when formats change.
+class Failed(NamedTuple):
+	kind: PaymentErrorKind
 
-## Work with the surrounding code
+# Bad: mixes I/O and policy, mutates before validating, deep nesting, string errors
+def charge(db, user_id, cents):
+	user = db.get(user_id)
+	if user is not None:
+		user.balance -= cents
+		if user.balance >= 0:
+			db.save(user)
+			return "ok"
+		return "overdraft"
+	return "missing"
 
-Before changing shared behavior, inspect its callers, dependencies, and relevant tests. Update every dependent file the change requires. For a local detail, inspect only enough context to make the change fit. Reuse existing types, contracts, and styles within the coedebase where possible.
-
-Make safe assumptions about small implementation details. Ask before changing product behavior, a public contract, data handling, or scope. Do not turn a one-off example, bug investigation, or rejected preference from the conversation into permanent product behavior.
-
-Run the narrowest relevant check. Do not claim validation that you did not perform.
+# Good: pure logic, early returns, validates before mutating, typed errors
+def debit(account, cents):
+	if cents <= 0:
+		return Err(DebitError.INVALID_AMOUNT)
+	if account.balance < cents:
+		return Err(DebitError.INSUFFICIENT_FUNDS)
+	return Ok(account.with_balance(account.balance - cents))
+```
