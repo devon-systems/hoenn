@@ -11,7 +11,7 @@ Follow repository instructions and language conventions before this skill.
 
 Audit the function, module, or diff that the user names. If the user names no target, audit the algorithmic routines in the current repository's uncommitted changes.
 
-Keep `.lean` files, naive oracles, fuzzers, and benchmarks in `mktemp -d`, never in the repository. Run Lean with `lean <file.lean>`, or `nix shell nixpkgs#lean4 -c lean <file.lean>` when `lean` is not on `PATH`.
+Keep `.lean` files, naive oracles, fuzzers, and benchmarks in `mktemp -d`, never in the repository. Verify finished proofs with `scripts/check-lean <file.lean>` from this skill's directory, using its absolute path. For quick `#eval` or `bv_decide` counterexample checks, run `lean <file.lean>`, or `nix shell nixpkgs#lean4 -c lean <file.lean>` when `lean` is not on `PATH`. Confirm `git status --porcelain` shows no scratch artifacts in the repository before finishing.
 
 ## Extract the contract independently
 
@@ -32,7 +32,7 @@ Model non-obvious invariants, greedy choices, pruning rules, tie-breakers, modul
 - Model heaps, deques, maps, and disjoint sets with plain `List`, `Array`, or `Std.HashSet` helpers instead of proving container internals.
 - Search for counterexamples first with `#eval` and `bv_decide`. Turn any Lean witness or stuck proof obligation into a concrete failing input against the real code.
 - Prove sound invariants and candidate fixes with core tactics such as `simp`, `omega`, `grind`, `fun_induction`, and `decide`. Standalone files do not include Mathlib tactics such as `aesop` or `linarith`.
-- Check `lean <file.lean>` and `#print axioms`, allowing only `propext`, `Quot.sound`, and `Classical.choice`. Never accept `_native` or `sorryAx` in a proof.
+- Verify finished proofs with `scripts/check-lean <file.lean>`. It provisions Lean via Nix when needed, compiles with `-DwarningAsError=true`, and rejects custom axioms, `unsafe`, `@[implemented_by]`, `sorryAx`, and `_native` axioms, allowing only `propext`, `Quot.sound`, and `Classical.choice`.
 - If a proof stalls, read only the matching section of [references/examples.md](references/examples.md) for `UInt64` kernel bounds, `termination_by` with `fun_induction`, rolling state, or hash-set and array accumulators.
 
 ## Patch defects and worthwhile bottlenecks
