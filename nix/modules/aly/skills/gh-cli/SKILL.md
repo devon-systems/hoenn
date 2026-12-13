@@ -1,44 +1,20 @@
 ---
 name: gh-cli
-description: "Standardize all GitHub work via `gh` CLI (repos, issues, PRs, reviews, Actions, labels, releases). Trigger on any GitHub URL (incl. deep links like /pull/123, /issues/123, #issuecomment-…)."
+description: "Use `gh` CLI for GitHub repos, issues, PRs, reviews, Actions, and releases. Trigger on any GitHub URL, including `/pull/123`, `/issues/123`, and `#issuecomment-...`."
 ---
 
 # GitHub `gh` CLI
 
-Use `gh` for all GitHub work. Discover flags and `--json` fields with `gh <command> --help` and `gh help formatting` instead of guessing or loading a cookbook. Verify auth once per session, or when debugging it, with `gh auth status`.
+Use `gh` for all GitHub work. Check `gh <command> --help` instead of guessing flags, and run `gh auth status` only when debugging auth.
 
-## Operating rules (do not skip)
+- **Prefer dedicated commands.** Use `gh pr`, `gh issue`, `gh repo`, `gh run`, and `gh release` before `gh api`. Use `--json <fields> -q '<jq>'` so commands return only what you need.
+- **Target repos explicitly.** Pass `-R OWNER/REPO` outside a known checkout or for a pasted URL. Confirm an inferred repo with `gh repo view --json nameWithOwner -q .nameWithOwner` when ambiguous.
+- **Confirm state changes.** Ask before merging, closing, deleting, changing settings or permissions, or resolving and unresolving review threads unless explicitly authorized. Routine reversible actions like comments, replies, and `gh pr checkout` need no extra gate.
 
-1. **First-class commands first.** Use `gh issue`, `gh pr`, `gh repo`, `gh run`, `gh workflow`, `gh release`, and so on. Use `gh api` only when no dedicated command exists, and say which endpoint and why.
-2. **Machine-readable output.** Use `--json <fields> -q '<jq>'` instead of parsing table output. Return only the value asked for, not the full blob.
-3. **Explicit repo targeting.** Prefer `-R OWNER/REPO` outside a known checkout. If you infer the repo from the directory, confirm it with `gh repo view --json nameWithOwner -q .nameWithOwner`. For repeated work in one checkout, `gh repo set-default OWNER/REPO`.
-4. **Confirm state changes.** Ask before destructive or hard-to-reverse changes: closing, merging, deleting, resolving or unresolving review threads, branch protections, permissions. Routine reversible output (review reply, comment, `gh pr checkout`) needs no extra gate. Keep settings changes small and reversible.
+## Inline reviews and threads
 
-## PR review feedback
+`gh pr view` omits inline diff comments and thread resolution state, so use `gh api`. Pass typed values and file or stdin bodies with `-F`, such as `-F number=123` or `-F body=@-`, and literal strings with `-f`.
 
-Inline review comments and thread resolution state need `gh api`, not first-class commands. Load `references/gh-commands.md` only for that workflow or for `gh api` REST and GraphQL fallbacks.
-
-## Tooling
-
-Scripts live in `scripts/` relative to this skill.
-
-```bash
-scripts/gh_context.sh   # gh version/auth + active repo, for debugging targeting
-scripts/pr_feedback.sh -R OWNER/REPO PR_NUMBER > pr-feedback.json
-```
-
-Reply to review feedback:
-
-```bash
-# Inline review comment (REST)
-scripts/pr_review_comment_reply.sh -R OWNER/REPO PR_NUMBER COMMENT_ID --body "..."
-
-# Review thread (GraphQL)
-scripts/pr_review_thread_reply.sh PRRT_... --body "..."
-
-# Resolve a review thread (state change; --yes required)
-scripts/pr_review_thread_resolve.sh --yes PRRT_...
-
-# Reopen a resolved thread (state change; --yes required)
-scripts/pr_review_thread_unresolve.sh --yes PRRT_...
-```
+- **REST inline comments.** Read with `gh api --paginate repos/OWNER/REPO/pulls/N/comments`. Reply to a numeric comment ID with `gh api -X POST repos/OWNER/REPO/pulls/N/comments/COMMENT_ID/replies -f body=...`.
+- **GraphQL review threads.** Query `repository.pullRequest.reviewThreads(first: 100)` for `id`, `isResolved`, `isOutdated`, `path`, `line`, `pageInfo { hasNextPage endCursor }`, and `comments(first: 100) { nodes { databaseId author { login } body url } }`.
+- **GraphQL thread mutations.** Call `addPullRequestReviewThreadReply` with `pullRequestReviewThreadId` and `body`, `resolveReviewThread` or `unresolveReviewThread` with `threadId`, and `addPullRequestReviewThread` for new threads.
