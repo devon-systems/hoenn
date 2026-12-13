@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""Verify standalone Lean 4 proofs and reject non-standard axioms.
+
+Usage:
+  check-lean <file.lean | file.md> [...]
+
+For each `.lean` file, or each fenced `lean` code block in a `.md` file:
+  1. Compiles with `lean -DwarningAsError=true` so warnings and `sorry` fail.
+  2. Inspects every declaration in the compiled module via Lean's environment,
+     rejecting custom `axiom` declarations, `unsafe` definitions,
+     `@[implemented_by]` overrides, and any axiom outside
+     {propext, Quot.sound, Classical.choice} (such as `sorryAx`,
+     `Lean.ofReduceBool`, `Lean.trustCompiler`, or `_native.*`).
+
+If `lean` is not on PATH and `nix` is available, re-execs once inside
+`nix shell nixpkgs#lean4`.
+"""
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+ALLOWED_AXIOMS = ("propext", "Quot.sound", "Classical.choice")
+ALLOWED_AXIOMS_LEAN = ", ".join(f"`{name}" for name in ALLOWED_AXIOMS)
+REEXEC_ENV_VAR = "_CHECK_LEAN_REEXEC"
+TARGET_MODULE = "CheckLeanTarget"
+
+# Lean metaprogram inspecting only declarations introduced by CheckLeanTarget.
+AUDIT_LEAN_SOURCE = f"""import Lean
+import {TARGET_MODULE}
+
+open Lean
+
+#eval show Elab.Command.CommandElabM Unit from do
+  let env ← getEnv
+  let some modIdx := env.getModuleIdx? `{TARGET_MODULE}
+    | throwError "module {TARGET_MODULE} not loaded"
+  let allowed : Array Name := #[{ALLOWED_AXIOMS_LEAN}]
+  let mut errors : Array String := #[]
+  let mut usedAxioms : NameSet := {{}}
+  let mut theoremCount : Nat := 0
+  for name in env.header.moduleData[modIdx.toNat]!.constNames do
+    if let some info := env.find? name then
+      let displayName := Lean.privateToUserName name
+      match info with
+      | .axiomInfo _ =>
+        errors := errors.push s!"{{displayName}}: custom axiom declaration"
+      | _ =>
+        if let .thmInfo _ := info then
+          theoremCount := theoremCount + 1
+        if info.isUnsafe then
+          errors := errors.push s!"{{displayName}}: unsafe declaration"
+        if (Lean.Compiler.getImplementedBy? env name).isSome then
+          errors := errors.push s!"{{displayName}}: @[implemented_by] override"
+        let axioms ← Lean.collectAxioms name
+        for ax in axioms do
+          if allowed.contains ax then
+            usedAxioms := usedAxioms.insert ax
+          else
+            errors := errors.push s!"{{displayName}}: disallowed axiom {{Lean.privateToUserName ax}}"
+  if !errors.isEmpty then
+    throwError (String.intercalate "\\n" errors.toList)
+  let axiomList := usedAxioms.toList.map toString |>.mergeSort (· < ·)
+  let summary := if axiomList.isEmpty then "none" else String.intercalate ", " axiomList
+  IO.println s!"CHECK_LEAN_SUMMARY:{{theoremCount}}:{{summary}}"
+"""
+
+FENCE_OPEN_PATTERN = re.compile(r"^(`{3,}|~{3,})\s*lean\s*$")
+
+
+@dataclass(frozen=True, slots=True)
+class LeanSource:
+    label: str
+    content: str
+    origin_dir: Path
+
+
+@dataclass(frozen=True, slots=True)
+class CheckResult:
+    label: str
+    passed: bool
+    summary: str
+    diagnostics: str
+
+
+def ensure_lean_available() -> None:
+    """Re-exec inside `nix shell nixpkgs#lean4` when `lean` is not on PATH."""
+    if shutil.which("lean") is not None:
+        return
+    if os.environ.get(REEXEC_ENV_VAR) == "1" or shutil.which("nix") is None:
+        print(
+            "check-lean: `lean` is not on PATH and cannot be provisioned via `nix`.",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+    env = os.environ.copy()
+    env[REEXEC_ENV_VAR] = "1"
+    os.execvpe(
+        "nix",
+        [
+            "nix",
+            "shell",
+            "nixpkgs#lean4",
+            "-c",
+            sys.executable,
+            str(Path(__file__).resolve()),
+            *sys.argv[1:],
+        ],
+        env,
+    )
+
+
+def extract_lean_blocks(markdown_text: str, path: Path) -> list[LeanSource]:
+    """Extract every fenced `lean` code block from a Markdown document."""
+    blocks: list[LeanSource] = []
+    lines = markdown_text.splitlines(keepends=True)
+    in_block = False
+    closing_fence = ""
+    start_line = 0
+    buffer: list[str] = []
+
+    for line_number, line in enumerate(lines, start=1):
+        stripped = line.strip()
+        if not in_block:
+            match = FENCE_OPEN_PATTERN.match(stripped)
+            if match is not None:
+                in_block = True
+                closing_fence = match.group(1)
+                start_line = line_number + 1
+                buffer = []
+            continue
+
+        if stripped.startswith(closing_fence) and stripped == closing_fence[0] * len(
+            stripped
+        ):
+            blocks.append(
+                LeanSource(
+                    label=f"{path}:{start_line}",
+                    content="".join(buffer),
+                    origin_dir=path.parent.resolve(),
+                )
+            )
+            in_block = False
+            closing_fence = ""
+            buffer = []
+            continue
+
+        buffer.append(line)
+
+    if in_block:
+        raise ValueError(f"{path}:{start_line}: unclosed ```lean code fence")
+    return blocks
+
+
+def load_sources(paths: list[Path]) -> list[LeanSource]:
+    """Load Lean sources from `.lean` files or fenced blocks in `.md` files."""
+    sources: list[LeanSource] = []
+    for path in paths:
+        if not path.is_file():
+            raise FileNotFoundError(f"file not found: {path}")
+        text = path.read_text(encoding="utf-8")
+        if path.suffix.lower() == ".md":
+            blocks = extract_lean_blocks(text, path)
+            if not blocks:
+                raise ValueError(f"{path}: no fenced ```lean blocks found")
+            sources.extend(blocks)
+        else:
+            sources.append(
+                LeanSource(
+                    label=str(path),
+                    content=text,
+                    origin_dir=path.parent.resolve(),
+                )
+            )
+    return sources
+
+
+def rewrite_compile_diagnostics(output: str, target_path: Path, label: str) -> str:
+    """Replace temporary target paths in Lean compiler output with the source label."""
+    return (
+        output.replace(str(target_path), label)
+        .replace(target_path.name, label)
+        .strip()
+    )
+
+
+def format_audit_diagnostics(output: str, audit_path: Path) -> str:
+    """Strip the synthetic Audit.lean location prefix from axiom-audit errors."""
+    prefix = re.compile(rf"^{re.escape(str(audit_path))}:\d+:\d+:\s*error:\s*")
+    lines = [prefix.sub("", line) for line in output.strip().splitlines()]
+    return "\n".join(lines).strip()
+
+
+def verify_source(source: LeanSource) -> CheckResult:
+    """Compile a Lean source with warnings as errors and audit its axioms."""
+    with tempfile.TemporaryDirectory(prefix="check-lean-") as temp_name:
+        temp_dir = Path(temp_name)
+        target_path = temp_dir / f"{TARGET_MODULE}.lean"
+        olean_path = temp_dir / f"{TARGET_MODULE}.olean"
+        audit_path = temp_dir / "Audit.lean"
+
+        target_path.write_text(source.content, encoding="utf-8")
+        audit_path.write_text(AUDIT_LEAN_SOURCE, encoding="utf-8")
+
+        lean_path_entries = [str(temp_dir), str(source.origin_dir)]
+        existing_lean_path = os.environ.get("LEAN_PATH")
+        if existing_lean_path:
+            lean_path_entries.append(existing_lean_path)
+        env = os.environ.copy()
+        env["LEAN_PATH"] = os.pathsep.join(lean_path_entries)
+
+        compile_proc = subprocess.run(
+            [
+                "lean",
+                f"--root={temp_dir}",
+                "-DwarningAsError=true",
+                "-o",
+                str(olean_path),
+                str(target_path),
+            ],
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            check=False,
+        )
+        if compile_proc.returncode != 0:
+            diagnostics = rewrite_compile_diagnostics(
+                compile_proc.stdout, target_path, source.label
+            )
+            return CheckResult(
+                label=source.label,
+                passed=False,
+                summary="compilation failed",
+                diagnostics=diagnostics,
+            )
+
+        audit_proc = subprocess.run(
+            ["lean", f"--root={temp_dir}", str(audit_path)],
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            check=False,
+        )
+        if audit_proc.returncode != 0:
+            diagnostics = format_audit_diagnostics(audit_proc.stdout, audit_path)
+            return CheckResult(
+                label=source.label,
+                passed=False,
+                summary="axiom audit failed",
+                diagnostics=diagnostics,
+            )
+
+        summary = "verified"
+        for line in audit_proc.stdout.splitlines():
+            if line.startswith("CHECK_LEAN_SUMMARY:"):
+                _, theorem_count, axioms = line.split(":", 2)
+                noun = "theorem" if theorem_count == "1" else "theorems"
+                summary = f"{theorem_count} {noun}; axioms: {axioms}"
+                break
+
+        return CheckResult(
+            label=source.label,
+            passed=True,
+            summary=summary,
+            diagnostics="",
+        )
+
+
+def main() -> None:
+    """Parse arguments, verify every Lean source, and exit non-zero on failure."""
+    parser = argparse.ArgumentParser(
+        description=(
+            "Verify standalone Lean 4 files or ```lean blocks in Markdown "
+            "with -DwarningAsError=true and a kernel axiom allowlist."
+        )
+    )
+    parser.add_argument(
+        "files",
+        nargs="+",
+        type=Path,
+        help="One or more .lean files or .md files containing ```lean blocks",
+    )
+    arguments = parser.parse_args()
+
+    try:
+        sources = load_sources(arguments.files)
+    except (FileNotFoundError, ValueError) as error:
+        print(f"check-lean: {error}", file=sys.stderr)
+        sys.exit(2)
+
+    ensure_lean_available()
+
+    failures = 0
+    for source in sources:
+        result = verify_source(source)
+        if result.passed:
+            print(f"OK: {result.label} ({result.summary})")
+        else:
+            failures += 1
+            print(f"FAIL: {result.label} ({result.summary})", file=sys.stderr)
+            if result.diagnostics:
+                print(result.diagnostics, file=sys.stderr)
+
+    if failures > 0:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
