@@ -2,6 +2,7 @@ _: {
   flake.nixosModules.docker = {pkgs, ...}: {
     virtualisation.docker = {
       enable = true;
+      enableOnBoot = false;
 
       autoPrune = {
         enable = true;
