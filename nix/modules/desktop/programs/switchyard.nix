@@ -3,8 +3,10 @@
     imports = [inputs.switchyard.homeManagerModules.switchyard];
 
     config = {
-      programs.switchyard.enable = true;
-      browserIntegration.enable = true;
+      programs.switchyard = {
+        enable = true;
+        browserIntegration.enable = true;
+      };
     };
   };
 }
