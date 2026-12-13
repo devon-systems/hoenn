@@ -1,12 +1,8 @@
 {inputs, ...}: {
   flake.homeModules.desktop = {
-    lib,
-    pkgs,
-    ...
-  }: {
     imports = [inputs.switchyard.homeManagerModules.switchyard];
 
-    config = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    config = {
       programs.switchyard.enable = true;
     };
   };
