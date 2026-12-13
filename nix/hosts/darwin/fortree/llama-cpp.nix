@@ -111,7 +111,7 @@ _: {
       };
 
       programs.opencode.settings.providers.local = {
-        name = "Local (llama.cpp)";
+        name = "fortree";
         package = "@opencode/ai/providers/openai-compatible";
         settings = {
           baseURL = "http://${host}:${toString port}/v1";
@@ -119,7 +119,7 @@ _: {
           apiKey = "unused";
         };
         models.${servedModelName} = {
-          name = "${servedModelName} (Local)";
+          name = "${servedModelName} (fortree)";
           limit.context = contextSize;
         };
       };
