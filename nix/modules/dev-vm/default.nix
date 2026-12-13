@@ -11,6 +11,12 @@
 
     boot = {
       growPartition = true;
+      
+      kernel.sysctl = {
+        "vm.page-cluster" = 0;
+        "vm.watermark_boost_factor" = 0;
+      };
+      
       kernelParams = [
         "console=tty1"
         "console=ttyS0"
@@ -112,32 +118,35 @@
       '';
     };
 
-    # Keep SSH, Tailscale, and the user session manager alive under heavy agent memory pressure.
+    documentation.man.cache.enable = lib.mkForce false;
+
+    # Keep SSH, Tailscale, and the user session manager alive under heavy agent memory pressure
+    # without pinning excess cold page cache.
     systemd.services = {
       sshd.serviceConfig = {
-        MemoryLow = "256M";
+        MemoryLow = "32M";
         OOMScoreAdjust = -900;
       };
       tailscaled.serviceConfig = {
-        MemoryLow = "256M";
+        MemoryLow = "96M";
         OOMScoreAdjust = -900;
       };
     };
 
-    systemd.slices.user.sliceConfig.MemoryLow = "2G";
+    systemd.slices.user.sliceConfig.MemoryLow = "1G";
 
     systemd.units = {
       "system.slice.d/90-t3code-protect.conf".text = ''
         [Slice]
-        MemoryLow=512M
+        MemoryLow=192M
       '';
       "user-1000.slice.d/90-t3code-protect.conf".text = ''
         [Slice]
-        MemoryLow=2G
+        MemoryLow=1G
       '';
       "user@1000.service.d/90-t3code-protect.conf".text = ''
         [Service]
-        MemoryLow=2G
+        MemoryLow=1G
         OOMScoreAdjust=-900
       '';
     };
