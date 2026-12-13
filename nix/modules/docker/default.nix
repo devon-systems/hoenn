@@ -1,5 +1,9 @@
 _: {
-  flake.nixosModules.docker = {pkgs, ...}: {
+  flake.nixosModules.docker = {
+    config,
+    pkgs,
+    ...
+  }: {
     virtualisation.docker = {
       enable = true;
       enableOnBoot = false;
@@ -13,5 +17,52 @@ _: {
     };
 
     environment.systemPackages = [pkgs.docker-compose];
+
+    # Stop dockerd/containerd once idle after socket activation or scheduled pruning.
+    # Bound to docker.service so the timer does not run while Docker is dormant.
+    systemd.services.docker-idle-stop = {
+      description = "Stop Docker daemon when idle";
+      path = [
+        config.virtualisation.docker.package
+        pkgs.iproute2
+      ];
+      serviceConfig.Type = "oneshot";
+      script = ''
+        set -euo pipefail
+
+        if ! systemctl is-active --quiet docker.service; then
+          exit 0
+        fi
+
+        if systemctl is-active --quiet docker-prune.service; then
+          exit 0
+        fi
+
+        if ss -Hx state connected | grep -Eq '(^|[[:space:]])(/var)?/run/docker\.sock([[:space:]]|$)'; then
+          exit 0
+        fi
+
+        if [ -n "$(docker ps -q)" ]; then
+          exit 0
+        fi
+
+        if [ -n "$(docker events --since 15m --until 0s)" ]; then
+          exit 0
+        fi
+
+        systemctl stop docker.service
+      '';
+    };
+
+    systemd.timers.docker-idle-stop = {
+      description = "Periodically stop idle Docker daemon";
+      wantedBy = ["docker.service"];
+      bindsTo = ["docker.service"];
+      after = ["docker.service"];
+      timerConfig = {
+        OnActiveSec = "15min";
+        OnUnitActiveSec = "5min";
+      };
+    };
   };
 }
