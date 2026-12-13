@@ -2302,11 +2302,11 @@
         "treefmt-nix": "treefmt-nix_6"
       },
       "locked": {
-        "lastModified": 1796200695,
-        "narHash": "sha256-8d72jb8sYdB3X9ps0BRq4fcbH+yT6f1gcrZEpIIwY1g=",
+        "lastModified": 1797143436,
+        "narHash": "sha256-s8w3jtiABpopd9uy8p3+jGHhAAL/KSZ+9xQJ16mFd9o=",
         "owner": "alyraffauf",
         "repo": "petal",
-        "rev": "c8492d6c37124a7549a6fdbb558d912289a09419",
+        "rev": "5187d9a7e3e623fd7f93eae850527e58280dc524",
         "type": "github"
       },
       "original": {
