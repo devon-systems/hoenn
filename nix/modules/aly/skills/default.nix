@@ -10,13 +10,11 @@ _: {
     skills = lib.mapAttrs (name: _: ./. + "/${name}") directories;
     sources = pkgs.linkFarm "agent-skills" skills;
   in {
-    programs = {
-      antigravity-cli.skills = skills;
-      claude-code.skills = skills;
-      codex.skills = skills;
-      crush.skills = skills;
-      opencode.skills = skills;
-    };
+    # Claude Code loads global skills only from ~/.claude/skills.
+    # Albedo, Antigravity CLI, Codex, and OpenCode read ~/.agents/skills below,
+    # where copied regular files satisfy Albedo's regular-file check and avoid
+    # Antigravity's /nix/store read restrictions.
+    programs.claude-code.skills = skills;
 
     # Only paths shipped by the previous generation are eligible for deletion.
     # Keep locally installed skills and extra files in shared directories.
