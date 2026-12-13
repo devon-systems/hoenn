@@ -4,6 +4,7 @@
 
     config = {
       programs.switchyard.enable = true;
+      browserIntegration.enable = true;
     };
   };
 }
