@@ -11,12 +11,12 @@
 
     boot = {
       growPartition = true;
-      
+
       kernel.sysctl = {
         "vm.page-cluster" = 0;
         "vm.watermark_boost_factor" = 0;
       };
-      
+
       kernelParams = [
         "console=tty1"
         "console=ttyS0"
@@ -149,6 +149,10 @@
         MemoryLow=1G
         OOMScoreAdjust=-900
       '';
+    };
+
+    home-manager.users.aly = {pkgs, ...}: {
+      aly.neovim.package = inputs.eevee.packages.${pkgs.stdenv.hostPlatform.system}.leafeon;
     };
   };
 }
