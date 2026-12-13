@@ -110,7 +110,7 @@ _: {
         };
       };
 
-      programs.opencode.settings.providers.local = {
+      programs.opencode.settings.providers.fortree = {
         name = "fortree";
         package = "@opencode/ai/providers/openai-compatible";
         settings = {
