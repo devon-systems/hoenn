@@ -2695,11 +2695,11 @@
         "treefmt-nix": "treefmt-nix_7"
       },
       "locked": {
-        "lastModified": 1796969407,
-        "narHash": "sha256-YvH7GByWyNfJWw6lAWBl9+qjZy+AA/oVu4EJP6qfis8=",
+        "lastModified": 1797191606,
+        "narHash": "sha256-ubjySfPJ4ZJJOMOjF+mirtVgCKkSC51CWnSi2OqXRx8=",
         "owner": "alyraffauf",
         "repo": "switchyard",
-        "rev": "64720b7970685a497ba612fdfece2d927ce56aa0",
+        "rev": "1e8152b3f107484e6564678b12ae1347a35a382d",
         "type": "github"
       },
       "original": {
