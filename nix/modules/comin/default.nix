@@ -14,9 +14,18 @@
   };
 in {
   flake = {
-    nixosModules.comin = {...}: {
+    nixosModules.comin = {lib, ...}: {
       imports = [inputs.comin.nixosModules.comin];
       services.comin = cominSettings;
+
+      systemd.services.comin = {
+        environment.NIX_CONFIG = lib.mkDefault "eval-cores = 2";
+        serviceConfig = {
+          IOSchedulingClass = lib.mkDefault "idle";
+          MemoryHigh = lib.mkDefault "50%";
+          Nice = lib.mkDefault 10;
+        };
+      };
     };
 
     darwinModules.comin = {
@@ -31,11 +40,17 @@ in {
       ];
 
       # Determinate Nix leaves nix-darwin's config.nix.package unavailable.
-      launchd.daemons.comin.serviceConfig.EnvironmentVariables = lib.mkForce {
-        PATH = "/nix/var/nix/profiles/default/bin:${lib.makeBinPath [
-          pkgs.git
-          pkgs.openssh
-        ]}:/usr/bin:/bin:/usr/sbin:/sbin";
+      launchd.daemons.comin.serviceConfig = {
+        EnvironmentVariables = lib.mkForce {
+          NIX_CONFIG = "eval-cores = 2";
+          PATH = "/nix/var/nix/profiles/default/bin:${lib.makeBinPath [
+            pkgs.git
+            pkgs.openssh
+          ]}:/usr/bin:/bin:/usr/sbin:/sbin";
+        };
+        LowPriorityIO = true;
+        Nice = 10;
+        ProcessType = "Background";
       };
 
       services.comin =
