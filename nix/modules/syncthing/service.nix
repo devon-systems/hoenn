@@ -2,6 +2,7 @@ _: {
   flake.homeModules.syncthing = {
     config,
     lib,
+    pkgs,
     ...
   }: let
     inherit (lib) mkIf mkMerge;
@@ -33,6 +34,18 @@ _: {
         enable = true;
         overrideDevices = false;
         overrideFolders = false;
+
+        package = mkIf pkgs.stdenv.hostPlatform.isDarwin (import ../darwin/_local-daemon.nix {
+          inherit pkgs;
+          package = pkgs.syncthing;
+          name = "syncthing";
+          directory = "${config.home.homeDirectory}/Library/Application Support/Hoenn/Syncthing";
+          beforeCopy = ''
+            if [[ ''${1:-} != serve ]]; then
+              exec ${pkgs.syncthing}/bin/syncthing "$@"
+            fi
+          '';
+        });
 
         settings = {
           devices =

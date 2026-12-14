@@ -1,5 +1,5 @@
 _: {
-  flake.darwinModules.fortree = {pkgs, ...}: let
+  flake.darwinModules.tailscale = {pkgs, ...}: let
     package = pkgs.tailscale;
     executable = "${package}/bin/.tailscaled-wrapped";
     directory = "/private/var/run/hoenn-tailscale";
@@ -11,7 +11,7 @@ _: {
       chmod +x "$out/bin/tailscaled"
     '';
   in {
-    services.tailscale.package = import ./_local-daemon.nix {
+    services.tailscale.package = import ../darwin/_local-daemon.nix {
       inherit pkgs package executable directory;
       name = "tailscaled";
       beforeCopy = ''
