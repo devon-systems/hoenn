@@ -175,8 +175,9 @@ backup when rolling back a schema upgrade.
 ## Configure Thimble
 
 Thimble runs on Mauville and reviews Tangled pull requests in repositories owned
-by `aly.codes` when `aly.codes` mentions `thimble.aly.social`. Its configuration
-lives in the `thimble-config` ConfigMap in `k8s/thimble/config.yaml`.
+by `aly.codes` when `aly.codes` mentions `thimble.aly.social`. Edit
+`k8s/thimble/config.toml` to change its configuration. Kustomize includes a
+content hash in the ConfigMap name so configuration changes roll the pod.
 
 Sign in to the agent provider once with `kubectl exec` into the `thimble`
 Deployment. Credentials persist under `/var/lib/thimble/auth/` on the
