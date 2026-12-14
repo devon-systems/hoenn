@@ -1483,26 +1483,6 @@
         "type": "github"
       }
     },
-    "mcp-servers-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797029163,
-        "narHash": "sha256-3dxeQtuTRfbTqWE3wlqvm8FVi31URREvUTb02rzsOrk=",
-        "owner": "natsukium",
-        "repo": "mcp-servers-nix",
-        "rev": "a80414d3d77e380ddb7200377f6754989c29bc19",
-        "type": "github"
-      },
-      "original": {
-        "owner": "natsukium",
-        "repo": "mcp-servers-nix",
-        "type": "github"
-      }
-    },
     "miniIcons": {
       "flake": false,
       "locked": {
@@ -2567,7 +2547,6 @@
         "import-tree": "import-tree_4",
         "lanzaboote": "lanzaboote",
         "llm-agents": "llm-agents",
-        "mcp-servers-nix": "mcp-servers-nix",
         "nix-amd-ai": "nix-amd-ai",
         "nix-darwin": "nix-darwin_2",
         "nix-flatpak": "nix-flatpak",
