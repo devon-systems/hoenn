@@ -18,7 +18,15 @@
         fastmail.url = "https://api.fastmail.com/mcp";
         github.command = toString (pkgs.writeShellScript "github-mcp-stdio" ''
           set -eu
-          GITHUB_PERSONAL_ACCESS_TOKEN=$(<${lib.escapeShellArg config.sops.secrets.github-mcp.path})
+          secret=${lib.escapeShellArg config.sops.secrets.github-mcp.path}
+          attempts=0
+          # Home Manager updates MCP configs in linkGeneration before sops-nix
+          # finishes decrypting secrets into ~/.config/sops-nix/secrets.
+          while [[ ! (-r "$secret" && -s "$secret") && "$attempts" -lt 75 ]]; do
+            ${lib.getExe' pkgs.coreutils "sleep"} 0.2
+            attempts=$((attempts + 1))
+          done
+          GITHUB_PERSONAL_ACCESS_TOKEN=$(<"$secret")
           export GITHUB_PERSONAL_ACCESS_TOKEN
           exec ${lib.getExe pkgs.github-mcp-server} stdio
         '');
