@@ -90,7 +90,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    switchyard.url = "github:alyraffauf/switchyard";
+    switchyard = {
+      url = "github:alyraffauf/switchyard";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
 
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
