@@ -11,7 +11,7 @@
         fastmail.url = "https://api.fastmail.com/mcp";
         linear.url = "https://mcp.linear.app/mcp";
         nixos.command = lib.getExe pkgs.mcp-nixos;
-        tangled.command = lib.getExe inputs.dvnpkgs.packages.${pkgs.stdenv.hostPlatform.system}.tgmcp;
+        tangled.command = lib.getExe inputs.tg.packages.${pkgs.stdenv.hostPlatform.system}.tgmcp;
         todoist.url = "https://ai.todoist.net/mcp";
       };
     };
