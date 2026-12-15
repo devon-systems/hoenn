@@ -518,16 +518,15 @@
         "nixpkgs": "nixpkgs_5",
         "pyproject-build-systems": "pyproject-build-systems_2",
         "pyproject-nix": "pyproject-nix_2",
-        "tg": "tg_2",
-        "treefmt-nix": "treefmt-nix_4",
-        "uv2nix": "uv2nix_3"
+        "treefmt-nix": "treefmt-nix_3",
+        "uv2nix": "uv2nix_2"
       },
       "locked": {
-        "lastModified": 1797298298,
-        "narHash": "sha256-ILJcACiaQKM6kcGq93CrMljKhlIvd0asgWHpzp6UWTw=",
+        "lastModified": 1797315574,
+        "narHash": "sha256-nsIkt1Htlh5AWLy+MiGZvrqowg08sQF8UPf47N9wHBY=",
         "owner": "devon-systems",
         "repo": "dvnpkgs",
-        "rev": "e6c363ce717839cb546173544f7c25732c034bd0",
+        "rev": "39fe290b38dee654afa46d8d3f880c5139f63e47",
         "type": "github"
       },
       "original": {
@@ -554,7 +553,7 @@
         "cmpDap": "cmpDap",
         "codecompanionNvim": "codecompanionNvim",
         "cratesNvim": "cratesNvim",
-        "flake-parts": "flake-parts_5",
+        "flake-parts": "flake-parts_4",
         "friendlySnippets": "friendlySnippets",
         "gitsignsNvim": "gitsignsNvim",
         "gopher": "gopher",
@@ -601,7 +600,7 @@
         "snacksNvim": "snacksNvim",
         "todoCommentsNvim": "todoCommentsNvim",
         "toggletermNvim": "toggletermNvim",
-        "treefmt-nix": "treefmt-nix_5",
+        "treefmt-nix": "treefmt-nix_4",
         "tscNvim": "tscNvim",
         "venvSelectorNvim": "venvSelectorNvim",
         "whichKeyNvim": "whichKeyNvim"
@@ -655,22 +654,6 @@
     "flake-compat_3": {
       "flake": false,
       "locked": {
-        "lastModified": 1767039857,
-        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-        "owner": "NixOS",
-        "repo": "flake-compat",
-        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "flake-compat",
-        "type": "github"
-      }
-    },
-    "flake-compat_4": {
-      "flake": false,
-      "locked": {
         "lastModified": 1777699697,
         "narHash": "sha256-Eg9b/rq/ECYwNwEXs5i9wHyhxNI0JrYx2srdI2uZMaQ=",
         "ref": "refs/heads/main",
@@ -682,6 +665,22 @@
       "original": {
         "type": "git",
         "url": "https://git.lix.systems/lix-project/flake-compat.git"
+      }
+    },
+    "flake-compat_4": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "type": "github"
       }
     },
     "flake-compat_5": {
@@ -721,34 +720,18 @@
       "locked": {
         "lastModified": 1767039857,
         "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-        "owner": "NixOS",
+        "owner": "edolstra",
         "repo": "flake-compat",
         "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
+        "owner": "edolstra",
         "repo": "flake-compat",
         "type": "github"
       }
     },
     "flake-compat_8": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1767039857,
-        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "type": "github"
-      }
-    },
-    "flake-compat_9": {
       "flake": false,
       "locked": {
         "lastModified": 1767039857,
@@ -859,24 +842,6 @@
     },
     "flake-parts_6": {
       "inputs": {
-        "nixpkgs-lib": "nixpkgs-lib_5"
-      },
-      "locked": {
-        "lastModified": 1796169493,
-        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
-      }
-    },
-    "flake-parts_7": {
-      "inputs": {
         "nixpkgs-lib": [
           "llm-agents",
           "nixpkgs"
@@ -896,9 +861,9 @@
         "type": "github"
       }
     },
-    "flake-parts_8": {
+    "flake-parts_7": {
       "inputs": {
-        "nixpkgs-lib": "nixpkgs-lib_6"
+        "nixpkgs-lib": "nixpkgs-lib_5"
       },
       "locked": {
         "lastModified": 1775087534,
@@ -914,7 +879,7 @@
         "type": "github"
       }
     },
-    "flake-parts_9": {
+    "flake-parts_8": {
       "inputs": {
         "nixpkgs-lib": [
           "system-manager",
@@ -1027,30 +992,7 @@
     },
     "git-hooks-nix_2": {
       "inputs": {
-        "flake-compat": "flake-compat_3",
-        "nixpkgs": [
-          "dvnpkgs",
-          "tg",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795742716,
-        "narHash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk=",
-        "owner": "cachix",
-        "repo": "git-hooks.nix",
-        "rev": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "cachix",
-        "repo": "git-hooks.nix",
-        "type": "github"
-      }
-    },
-    "git-hooks-nix_3": {
-      "inputs": {
-        "flake-compat": "flake-compat_7",
+        "flake-compat": "flake-compat_6",
         "nixpkgs": [
           "switchyard",
           "nixpkgs"
@@ -1070,9 +1012,9 @@
         "type": "github"
       }
     },
-    "git-hooks-nix_4": {
+    "git-hooks-nix_3": {
       "inputs": {
-        "flake-compat": "flake-compat_9",
+        "flake-compat": "flake-compat_8",
         "nixpkgs": [
           "tg",
           "nixpkgs"
@@ -1401,7 +1343,7 @@
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix",
-        "flake-parts": "flake-parts_7",
+        "flake-parts": "flake-parts_6",
         "nixpkgs": "nixpkgs_6",
         "systems": "systems_2"
       },
@@ -1593,8 +1535,8 @@
     },
     "nix-amd-ai": {
       "inputs": {
-        "flake-compat": "flake-compat_6",
-        "flake-parts": "flake-parts_8",
+        "flake-compat": "flake-compat_5",
+        "flake-parts": "flake-parts_7",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_7"
       },
@@ -1805,21 +1747,6 @@
     },
     "nixpkgs-lib_5": {
       "locked": {
-        "lastModified": 1795928076,
-        "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
-        "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
-        "type": "github"
-      }
-    },
-    "nixpkgs-lib_6": {
-      "locked": {
         "lastModified": 1774748309,
         "narHash": "sha256-+U7gF3qxzwD5TZuANzZPeJTZRHS29OFQgkQ2kiTJBIQ=",
         "owner": "nix-community",
@@ -1992,7 +1919,7 @@
     },
     "nvf": {
       "inputs": {
-        "flake-compat": "flake-compat_4",
+        "flake-compat": "flake-compat_3",
         "mnw": "mnw",
         "nixpkgs": [
           "eevee",
@@ -2270,7 +2197,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "treefmt-nix": "treefmt-nix_6"
+        "treefmt-nix": "treefmt-nix_5"
       },
       "locked": {
         "lastModified": 1797143436,
@@ -2304,7 +2231,7 @@
     },
     "pre-commit": {
       "inputs": {
-        "flake-compat": "flake-compat_5",
+        "flake-compat": "flake-compat_4",
         "nixpkgs": [
           "lanzaboote",
           "nixpkgs"
@@ -2413,38 +2340,6 @@
     "pyproject-build-systems_3": {
       "inputs": {
         "nixpkgs": [
-          "dvnpkgs",
-          "tg",
-          "nixpkgs"
-        ],
-        "pyproject-nix": [
-          "dvnpkgs",
-          "tg",
-          "pyproject-nix"
-        ],
-        "uv2nix": [
-          "dvnpkgs",
-          "tg",
-          "uv2nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794012432,
-        "narHash": "sha256-zBKFTg7tEGApNt+CEKI5+WNNomD5MZqYNBr+r6/Bmdg=",
-        "owner": "pyproject-nix",
-        "repo": "build-system-pkgs",
-        "rev": "bdbc5f8dd2ad6136bb2ccecb14f6ec343965b194",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "build-system-pkgs",
-        "type": "github"
-      }
-    },
-    "pyproject-build-systems_4": {
-      "inputs": {
-        "nixpkgs": [
           "tg",
           "nixpkgs"
         ],
@@ -2516,28 +2411,6 @@
     "pyproject-nix_3": {
       "inputs": {
         "nixpkgs": [
-          "dvnpkgs",
-          "tg",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793820880,
-        "narHash": "sha256-NUMabnvaL/0Ah9WM9pBMXEp+dQjMSYjezZ/fNjXouLQ=",
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "rev": "d43f0e74444c1f266c640fc49ce6ce6fb69d33c3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "type": "github"
-      }
-    },
-    "pyproject-nix_4": {
-      "inputs": {
-        "nixpkgs": [
           "tg",
           "nixpkgs"
         ]
@@ -2582,7 +2455,7 @@
         "disko": "disko",
         "dvnpkgs": "dvnpkgs",
         "eevee": "eevee",
-        "flake-parts": "flake-parts_6",
+        "flake-parts": "flake-parts_5",
         "helium-browser": "helium-browser",
         "home-manager": "home-manager_2",
         "import-tree": "import-tree_4",
@@ -2597,8 +2470,8 @@
         "sops-nix": "sops-nix",
         "switchyard": "switchyard",
         "system-manager": "system-manager",
-        "tg": "tg_3",
-        "treefmt-nix": "treefmt-nix_7",
+        "tg": "tg_2",
+        "treefmt-nix": "treefmt-nix_6",
         "wg-hoenn": "wg-hoenn"
       }
     },
@@ -2713,7 +2586,7 @@
         "flake-parts": [
           "flake-parts"
         ],
-        "git-hooks-nix": "git-hooks-nix_3",
+        "git-hooks-nix": "git-hooks-nix_2",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -2737,7 +2610,7 @@
     },
     "system-manager": {
       "inputs": {
-        "flake-compat": "flake-compat_8",
+        "flake-compat": "flake-compat_7",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -2821,46 +2694,19 @@
     },
     "tg_2": {
       "inputs": {
-        "flake-parts": "flake-parts_4",
-        "git-hooks-nix": "git-hooks-nix_2",
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "git-hooks-nix": "git-hooks-nix_3",
         "nixpkgs": [
-          "dvnpkgs",
           "nixpkgs"
         ],
         "pyproject-build-systems": "pyproject-build-systems_3",
         "pyproject-nix": "pyproject-nix_3",
-        "treefmt-nix": "treefmt-nix_3",
-        "uv2nix": "uv2nix_2"
-      },
-      "locked": {
-        "lastModified": 1797095369,
-        "narHash": "sha256-WHFipPQFPp1UgifLEbiDEH//TWtjcSDqOFs1xyHxpBc=",
-        "ref": "refs/heads/master",
-        "rev": "2a144a5948549ac1bb0b92971e591014912717f9",
-        "revCount": 243,
-        "type": "git",
-        "url": "https://tangled.org/aly.codes/tg"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://tangled.org/aly.codes/tg"
-      }
-    },
-    "tg_3": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "git-hooks-nix": "git-hooks-nix_4",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "pyproject-build-systems": "pyproject-build-systems_4",
-        "pyproject-nix": "pyproject-nix_4",
         "treefmt-nix": [
           "treefmt-nix"
         ],
-        "uv2nix": "uv2nix_4"
+        "uv2nix": "uv2nix_3"
       },
       "locked": {
         "lastModified": 1797207393,
@@ -2952,28 +2798,6 @@
       "inputs": {
         "nixpkgs": [
           "dvnpkgs",
-          "tg",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796276933,
-        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "treefmt-nix_4": {
-      "inputs": {
-        "nixpkgs": [
-          "dvnpkgs",
           "nixpkgs"
         ]
       },
@@ -2991,7 +2815,7 @@
         "type": "github"
       }
     },
-    "treefmt-nix_5": {
+    "treefmt-nix_4": {
       "inputs": {
         "nixpkgs": [
           "eevee",
@@ -3012,7 +2836,7 @@
         "type": "github"
       }
     },
-    "treefmt-nix_6": {
+    "treefmt-nix_5": {
       "inputs": {
         "nixpkgs": [
           "petal",
@@ -3033,7 +2857,7 @@
         "type": "github"
       }
     },
-    "treefmt-nix_7": {
+    "treefmt-nix_6": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
@@ -3094,7 +2918,7 @@
           "system-manager",
           "flake-compat"
         ],
-        "flake-parts": "flake-parts_9",
+        "flake-parts": "flake-parts_8",
         "nixpkgs": [
           "system-manager",
           "nixpkgs"
@@ -3146,12 +2970,10 @@
       "inputs": {
         "nixpkgs": [
           "dvnpkgs",
-          "tg",
           "nixpkgs"
         ],
         "pyproject-nix": [
           "dvnpkgs",
-          "tg",
           "pyproject-nix"
         ]
       },
@@ -3170,31 +2992,6 @@
       }
     },
     "uv2nix_3": {
-      "inputs": {
-        "nixpkgs": [
-          "dvnpkgs",
-          "nixpkgs"
-        ],
-        "pyproject-nix": [
-          "dvnpkgs",
-          "pyproject-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793272761,
-        "narHash": "sha256-3CE1CEwprYlHRlRVkXDkhqec0jjF9Cti7tdk8vVDsCM=",
-        "owner": "pyproject-nix",
-        "repo": "uv2nix",
-        "rev": "c361746c7d630d98b972378290547c8d35542a7a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "uv2nix",
-        "type": "github"
-      }
-    },
-    "uv2nix_4": {
       "inputs": {
         "nixpkgs": [
           "tg",
