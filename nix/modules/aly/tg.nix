@@ -1,5 +1,5 @@
 {inputs, ...}: {
   flake.homeModules.aly = {pkgs, ...}: {
-    home.packages = [inputs.dvnpkgs.packages.${pkgs.stdenv.hostPlatform.system}.tg];
+    home.packages = [inputs.tg.packages.${pkgs.stdenv.hostPlatform.system}.tg];
   };
 }
