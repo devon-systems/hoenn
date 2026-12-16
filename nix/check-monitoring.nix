@@ -7,16 +7,17 @@
     hosts = lib.mapAttrs (_: host: host.config) self.nixosConfigurations;
     prometheusHosts = lib.filterAttrs (_: config: config.services.prometheus.enable) hosts;
     ruleFiles = lib.concatLists (lib.mapAttrsToList (host: config:
-      config.services.prometheus.ruleFiles
-      ++ lib.imap0 (index: rules: pkgs.writeText "prometheus-${host}-${toString index}.yaml" rules) config.services.prometheus.rules)
-    prometheusHosts);
+        config.services.prometheus.ruleFiles
+        ++ lib.imap0 (index: rules: pkgs.writeText "prometheus-${host}-${toString index}.yaml" rules) config.services.prometheus.rules)
+      prometheusHosts);
     alloyHosts = lib.filterAttrs (_: config: config.services.alloy.enable) hosts;
-    alloyConfigs = lib.mapAttrsToList (host: config:
-      pkgs.linkFarm "alloy-${host}" (lib.mapAttrsToList (name: file: {
-        name = lib.removePrefix "alloy/" name;
-        path = file.source;
-      }) (lib.filterAttrs (name: file: file.enable && lib.hasPrefix "alloy/" name && lib.hasSuffix ".alloy" name) config.environment.etc)))
-    alloyHosts;
+    alloyConfigs =
+      lib.mapAttrsToList (host: config:
+        pkgs.linkFarm "alloy-${host}" (lib.mapAttrsToList (name: file: {
+          name = lib.removePrefix "alloy/" name;
+          path = file.source;
+        }) (lib.filterAttrs (name: file: file.enable && lib.hasPrefix "alloy/" name && lib.hasSuffix ".alloy" name) config.environment.etc)))
+      alloyHosts;
   in {
     checks = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       prometheus-rules =

@@ -16,21 +16,21 @@ in {
     systemd.services = lib.mkMerge [
       # Report after the complete unit, including Restic's cleanup commands.
       (lib.mapAttrs' (job: _:
-        lib.nameValuePair "restic-backups-${job}" {
-          onSuccess = ["hoenn-backup-metrics-${job}.service"];
-          onFailure = ["hoenn-backup-metrics-${job}.service"];
-          serviceConfig.ExecStartPre = lib.mkBefore ["-${command} --start ${lib.escapeShellArg job}"];
-        })
-      config.services.restic.backups)
+          lib.nameValuePair "restic-backups-${job}" {
+            onSuccess = ["hoenn-backup-metrics-${job}.service"];
+            onFailure = ["hoenn-backup-metrics-${job}.service"];
+            serviceConfig.ExecStartPre = lib.mkBefore ["-${command} --start ${lib.escapeShellArg job}"];
+          })
+        config.services.restic.backups)
       (lib.listToAttrs (map (job:
-        lib.nameValuePair "hoenn-backup-metrics-${job}" {
-          description = "Publish completed backup result for ${job}";
-          serviceConfig = {
-            Type = "oneshot";
-            ExecStart = "${command} ${lib.escapeShellArg job}";
-          };
-        })
-      jobs))
+          lib.nameValuePair "hoenn-backup-metrics-${job}" {
+            description = "Publish completed backup result for ${job}";
+            serviceConfig = {
+              Type = "oneshot";
+              ExecStart = "${command} ${lib.escapeShellArg job}";
+            };
+          })
+        jobs))
       {
         hoenn-backup-metrics-seed = {
           description = "Initialize backup job inventory";
@@ -61,24 +61,24 @@ in {
     lib.mkIf (config.services.restic.enable && jobs != []) {
       systemd.user.services = lib.mkMerge [
         (lib.mapAttrs' (job: _:
-          lib.nameValuePair "restic-backups-${job}" {
-            # Home Manager's Restic module owns ExecStartPre.
-            Service.ExecCondition = "-${command} --start ${lib.escapeShellArg job}";
-            Unit = {
-              OnSuccess = ["hoenn-backup-metrics-${job}.service"];
-              OnFailure = ["hoenn-backup-metrics-${job}.service"];
-            };
-          })
-        config.services.restic.backups)
+            lib.nameValuePair "restic-backups-${job}" {
+              # Home Manager's Restic module owns ExecStartPre.
+              Service.ExecCondition = "-${command} --start ${lib.escapeShellArg job}";
+              Unit = {
+                OnSuccess = ["hoenn-backup-metrics-${job}.service"];
+                OnFailure = ["hoenn-backup-metrics-${job}.service"];
+              };
+            })
+          config.services.restic.backups)
         (lib.listToAttrs (map (job:
-          lib.nameValuePair "hoenn-backup-metrics-${job}" {
-            Unit.Description = "Publish completed backup result for ${job}";
-            Service = {
-              Type = "oneshot";
-              ExecStart = "${command} ${lib.escapeShellArg job}";
-            };
-          })
-        jobs))
+            lib.nameValuePair "hoenn-backup-metrics-${job}" {
+              Unit.Description = "Publish completed backup result for ${job}";
+              Service = {
+                Type = "oneshot";
+                ExecStart = "${command} ${lib.escapeShellArg job}";
+              };
+            })
+          jobs))
         {
           hoenn-backup-metrics-seed = {
             Unit = {
