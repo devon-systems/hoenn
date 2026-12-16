@@ -1,0 +1,3 @@
+interface:
+  display_name: "Proptest Campaign"
+  short_description: "Coordinate parallel model-based property testing across a repository"

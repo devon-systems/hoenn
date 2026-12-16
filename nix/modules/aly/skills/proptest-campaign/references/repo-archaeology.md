@@ -1,0 +1,8 @@
+# Stage-1 repository archaeology (`-> state/archaeology.md`)
+
+Run a dedicated `read-only` architecture and history pass on `work/` at `target_sha` (zero compilation or test execution, on a full-capability reasoning tier—never downgraded to a lightweight model, as cross-stratum synthesis governs the entire campaign's search direction):
+
+- **Architectural strata (`Stratum 0` vs. `Stratum 1`):** contrast original core representation assumptions (untyped maps, single-pass buffers, synchronous callers, implicit key loops) against retrofitted modes and transitional semver shims (`func_get_arg` optional caps, deprecation-only guards, streaming/zero-copy views, async cancellation, multi-backend C/SIMD vs. pure-language fallbacks).
+- **Brittle fix neighborhoods:** mine `CHANGELOG`, design docs, and recent bugfix commits in `git log` strictly as structural pointers to incomplete sibling ports across parallel packages/encodings/drivers, adjacent `else` or cleanup rollback branches in the same function, and unforwarded configuration or limit parameters across factories and DI wiring.
+- **Coupled `produce <-> consume` and two-consumer pairs:** enumerate `Im(produce) <= Pre(consume)` obligations (`serialize <-> parse`, `build <-> verify`, `export <-> import`, `planner <-> executor`) and **two-consumer shared-input paths** (`validate(raw) <-> execute(raw)`, `compute_len(x) <-> encode(x, buf)`, `select_item(x) <-> check_item(x)`, `native_ext(x) <-> pure_fallback(x)`).
+- **Pure `HEAD` coordinate output:** translate all findings into current-`HEAD` `file::function (Lxx-Lyy)` invariant obligations in `state/archaeology.md` **without commit SHAs**, so downstream module workers test live code rather than historical narratives.
