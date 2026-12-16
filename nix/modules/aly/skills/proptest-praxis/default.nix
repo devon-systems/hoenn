@@ -3,7 +3,7 @@ _: let
 in {
   flake.homeModules.aly = {
     home.file.".agents/skills/proptest-praxis".source = skillSource;
-    home.file.".gemini/config/skills/proptest-praxis".source = skillSource;
+    programs.antigravity-cli.skills."proptest-praxis" = skillSource;
     programs.codex.skills."proptest-praxis" = skillSource;
     programs.opencode.skills."proptest-praxis" = skillSource;
     programs.claude-code.skills."proptest-praxis" = skillSource;

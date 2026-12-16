@@ -3,7 +3,7 @@ _: let
 in {
   flake.homeModules.aly = {
     home.file.".agents/skills/technical-writing".source = skillSource;
-    home.file.".gemini/config/skills/technical-writing".source = skillSource;
+    programs.antigravity-cli.skills."technical-writing" = skillSource;
     programs.codex.skills."technical-writing" = skillSource;
     programs.opencode.skills."technical-writing" = skillSource;
     programs.claude-code.skills."technical-writing" = skillSource;
