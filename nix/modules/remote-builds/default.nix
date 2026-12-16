@@ -28,14 +28,15 @@ in {
     nix.distributedBuilds = true;
     nix.settings.builders-use-substitutes = true;
 
-    nix.buildMachines = map (builder:
-      removeAttrs builder ["name"]
-      // {
-        hostName = "${builder.name}.${domain}";
-        protocol = "ssh-ng";
-        sshUser = "aly";
-      })
-    remote;
+    nix.buildMachines =
+      map (builder:
+        removeAttrs builder ["name"]
+        // {
+          hostName = "${builder.name}.${domain}";
+          protocol = "ssh-ng";
+          sshUser = "aly";
+        })
+      remote;
 
     # The Nix daemon connects as root, which cannot accept host keys interactively.
     programs.ssh.knownHosts = builtins.listToAttrs (map (builder: {
