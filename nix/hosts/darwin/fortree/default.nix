@@ -1,28 +1,23 @@
 {
-  lib,
-  self,
+  features,
   inputs,
+  self,
   ...
 }: {
-  options.flake.darwinModules.fortree = lib.mkOption {
-    type = lib.types.deferredModule;
-    default = {};
+  flake.darwinModules.fortree = {
+    networking = let
+      hostName = "fortree";
+    in {
+      inherit hostName;
+      computerName = hostName;
+      localHostName = hostName;
+    };
+    system.stateVersion = 6;
+    home-manager.users.aly.imports = features.home ++ features.desktopHome ++ [self.homeModules.himalaya];
   };
 
-  config.flake = {
-    darwinConfigurations.fortree = inputs.nix-darwin.lib.darwinSystem {
-      modules = [
-        self.darwinModules.fortree
-        inputs.sops-nix.darwinModules.sops
-        self.darwinModules.default
-        self.darwinModules.desktop
-        self.darwinModules.darwin
-        self.darwinModules.aly
-        self.darwinModules.tailscale
-        self.darwinModules.wireguardHoenn
-      ];
-
-      specialArgs = {inherit self;};
-    };
+  flake.darwinConfigurations.fortree = inputs.nix-darwin.lib.darwinSystem {
+    specialArgs = {inherit self;};
+    modules = features.darwin ++ [self.darwinModules.fortree];
   };
 }

@@ -10,9 +10,9 @@ For [Dewford](../nix/hosts/nixos/dewford/README.md), these are `dewford`,
 Keep the guest's configuration under `nix/hosts/nixos/<guest>/`:
 
 - Assemble `nixosConfigurations.<guest>` in `default.nix` using
-  `self.nixosModules.devVm` and the host's modules.
-- Attach Home Manager through `home-manager.users.<user>` in `home.nix` so one
-  NixOS activation updates both system and user settings.
+  `features.nixos`, `features.devVm`, and the host's module.
+- Set `home-manager.users.<user>.imports` in the host's module. Both existing
+  guests use `features.home ++ [self.homeModules.neovimLight]`.
 - Define the Incus resource profile in `incus.nix` with
   `security.secureboot = "false"` and import that module on the hypervisor.
 - Keep the creation package (`<guest>-create`) in `provision.nix`.

@@ -5,14 +5,14 @@
     ...
   }: let
     skillsSource = lib.fileset.toSource {
-      root = ./modules/aly/skills;
-      fileset = ./modules/aly/skills;
+      root = ./modules/skills;
+      fileset = ./modules/skills;
     };
     algoQaSource = lib.fileset.toSource {
-      root = ./modules/aly/skills/algo-qa;
+      root = ./modules/skills/algo-qa;
       fileset = lib.fileset.unions [
-        ./modules/aly/skills/algo-qa/references/examples.md
-        ./modules/aly/skills/algo-qa/scripts/check-lean
+        ./modules/skills/algo-qa/references/examples.md
+        ./modules/skills/algo-qa/scripts/check-lean
       ];
     };
   in {

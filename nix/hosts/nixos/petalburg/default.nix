@@ -1,38 +1,36 @@
 {
+  features,
   inputs,
   self,
   ...
 }: {
-  config = {
-    flake.nixosConfigurations.petalburg = inputs.nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
+  flake.nixosModules.petalburg = {
+    networking.hostName = "petalburg";
+    system.stateVersion = "26.05";
+    home-manager.users.aly.imports = features.home ++ [self.homeModules.himalaya];
+  };
 
-      modules = [
-        inputs.determinate.nixosModules.default
-        inputs.disko.nixosModules.disko
-        inputs.sops-nix.nixosModules.sops
-        self.nixosModules.aly
-        self.nixosModules.autoUpgrade
-        self.nixosModules.comin
-        self.nixosModules.default
+  flake.nixosConfigurations.petalburg = inputs.nixpkgs.lib.nixosSystem {
+    system = "x86_64-linux";
+    specialArgs = {inherit self;};
+    modules =
+      features.nixos
+      ++ [
         self.nixosModules.dewfordVm
         self.nixosModules.oldaleVm
         self.nixosModules.docker
         self.nixosModules.nfsClient
-        self.nixosModules.nixos
-        self.nixosModules.observability
+      ]
+      ++ features.physicalNixos
+      ++ [
+        self.nixosModules.linger
         self.nixosModules.petalburg
-        self.nixosModules.tailscale
-        self.nixosModules.wireguardHoenn
       ];
+  };
 
-      specialArgs = {inherit self;};
-    };
-
-    blzrd.nodes.petalburg = {
-      output = self.nixosConfigurations.petalburg.config.system.build.toplevel;
-      type = "nixos";
-      user = "root";
-    };
+  blzrd.nodes.petalburg = {
+    output = self.nixosConfigurations.petalburg.config.system.build.toplevel;
+    type = "nixos";
+    user = "root";
   };
 }

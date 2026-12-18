@@ -35,7 +35,7 @@ _: {
         overrideDevices = false;
         overrideFolders = false;
 
-        package = mkIf pkgs.stdenv.hostPlatform.isDarwin (import ../darwin/_local-daemon.nix {
+        package = mkIf pkgs.stdenv.hostPlatform.isDarwin (import ../_darwin-local-daemon.nix {
           inherit pkgs;
           package = pkgs.syncthing;
           name = "syncthing";

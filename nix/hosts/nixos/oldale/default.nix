@@ -1,31 +1,27 @@
 {
+  features,
   inputs,
   self,
   ...
 }: {
-  config = {
-    flake.nixosConfigurations.oldale = inputs.nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
+  flake.nixosModules.oldale = {
+    networking.hostName = "oldale";
+    system.stateVersion = "26.05";
+    home-manager.users.aly.imports = features.home ++ [self.homeModules.neovimLight];
+  };
 
-      modules = [
-        inputs.determinate.nixosModules.default
-        inputs.sops-nix.nixosModules.sops
-        self.nixosModules.aly
-        self.nixosModules.comin
-        self.nixosModules.default
-        self.nixosModules.devVm
-        self.nixosModules.docker
-        self.nixosModules.oldale
-        self.nixosModules.tailscale
-      ];
+  flake.nixosConfigurations.oldale = inputs.nixpkgs.lib.nixosSystem {
+    system = "x86_64-linux";
+    specialArgs = {inherit self;};
+    modules =
+      features.nixos
+      ++ features.devVm
+      ++ [self.nixosModules.oldale];
+  };
 
-      specialArgs = {inherit self;};
-    };
-
-    blzrd.nodes.oldale = {
-      output = self.nixosConfigurations.oldale.config.system.build.toplevel;
-      type = "nixos";
-      user = "root";
-    };
+  blzrd.nodes.oldale = {
+    output = self.nixosConfigurations.oldale.config.system.build.toplevel;
+    type = "nixos";
+    user = "root";
   };
 }

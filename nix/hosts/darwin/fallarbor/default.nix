@@ -1,32 +1,27 @@
 {
-  lib,
-  self,
+  features,
   inputs,
+  self,
   ...
 }: {
-  options.flake.darwinModules.fallarbor = lib.mkOption {
-    type = lib.types.deferredModule;
-    default = {};
-  };
-
-  config.flake = {
-    darwinConfigurations.fallarbor = inputs.nix-darwin.lib.darwinSystem {
-      modules = [
-        self.darwinModules.fallarbor
-        inputs.sops-nix.darwinModules.sops
-        self.darwinModules.default
-        self.darwinModules.desktop
-        self.darwinModules.darwin
-        self.darwinModules.aly
-        self.darwinModules.tailscale
-        self.darwinModules.wireguardHoenn
-      ];
-
-      specialArgs = {inherit self;};
+  flake.darwinModules.fallarbor = {
+    networking = let
+      hostName = "fallarbor";
+    in {
+      inherit hostName;
+      computerName = hostName;
+      localHostName = hostName;
     };
+    system.stateVersion = 6;
+    home-manager.users.aly.imports = [self.homeModules.albedo] ++ features.home ++ features.desktopHome ++ [self.homeModules.himalaya];
   };
 
-  config.blzrd.nodes.fallarbor = {
+  flake.darwinConfigurations.fallarbor = inputs.nix-darwin.lib.darwinSystem {
+    specialArgs = {inherit self;};
+    modules = features.darwin ++ [self.darwinModules.fallarbor];
+  };
+
+  blzrd.nodes.fallarbor = {
     output = self.darwinConfigurations.fallarbor.config.system.build.toplevel;
     type = "darwin";
     user = "aly";
