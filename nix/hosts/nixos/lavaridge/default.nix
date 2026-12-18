@@ -28,6 +28,7 @@
         self.nixosModules.remoteBuilds
       ]
       ++ features.physicalNixos
+      ++ features.desktopNixos
       ++ [self.nixosModules.linger];
   };
 

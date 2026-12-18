@@ -39,21 +39,12 @@
     physicalNixos = with self.nixosModules; [
       inputs.disko.nixosModules.disko
       autoUpgrade
-      graphicalBoot
       lanzaboote
-      trackpoint
-      qmk
-      steamHardware
-      appimage
       avahi
-      flatpak
       fwupd
       networkmanager
-      pipewire
-      printing
       btrfsScrub
       tuned
-      upower
       swap
       backupMetrics
       alloy
@@ -62,6 +53,18 @@
       observabilityCanary
       syncthing
       wireguardHoenn
+    ];
+
+    desktopNixos = with self.nixosModules; [
+      graphicalBoot
+      trackpoint
+      qmk
+      steamHardware
+      appimage
+      flatpak
+      pipewire
+      printing
+      upower
     ];
 
     darwin = with self.darwinModules; [
