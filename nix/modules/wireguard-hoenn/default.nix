@@ -1,13 +1,5 @@
-{
-  inputs,
-  lib,
-  ...
-}: {
-  options.flake.darwinModules.wireguardHoenn = lib.mkOption {
-    type = lib.types.deferredModule;
-    default = {};
-  };
-  config.flake = {
+{inputs, ...}: {
+  flake = {
     darwinModules.wireguardHoenn = {
       config,
       self,

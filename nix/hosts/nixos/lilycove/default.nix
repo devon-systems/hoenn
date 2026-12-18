@@ -1,31 +1,30 @@
 {
+  features,
   inputs,
   self,
   ...
 }: {
-  config.flake.nixosConfigurations.lilycove = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosModules.lilycove = {
+    networking.hostName = "lilycove";
+    system.stateVersion = "26.05";
+    home-manager.users.aly.imports = features.home ++ features.desktopHome ++ [self.homeModules.himalaya];
+  };
+
+  flake.nixosConfigurations.lilycove = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
-
-    modules = [
-      inputs.determinate.nixosModules.default
-      inputs.disko.nixosModules.disko
-      inputs.sops-nix.nixosModules.sops
-      self.nixosModules.aly
-      self.nixosModules.autoUpgrade
-      self.nixosModules.comin
-      self.nixosModules.default
-      self.nixosModules.desktop
-      self.nixosModules.docker
-      self.nixosModules.nfsClient
-      self.nixosModules.gnome
-      self.nixosModules.nixos
-      self.nixosModules.observability
-      self.nixosModules.lilycove
-      self.nixosModules.remoteBuilds
-      self.nixosModules.tailscale
-      self.nixosModules.wireguardHoenn
-    ];
-
     specialArgs = {inherit self;};
+    modules =
+      features.nixos
+      ++ [
+        self.nixosModules.helium
+        self.nixosModules.openlogi
+        self.nixosModules.zen
+        self.nixosModules.docker
+        self.nixosModules.nfsClient
+        self.nixosModules.gnome
+        self.nixosModules.remoteBuilds
+      ]
+      ++ features.physicalNixos
+      ++ [self.nixosModules.lilycove];
   };
 }

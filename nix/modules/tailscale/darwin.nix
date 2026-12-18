@@ -11,7 +11,7 @@ _: {
       chmod +x "$out/bin/tailscaled"
     '';
   in {
-    services.tailscale.package = import ../darwin/_local-daemon.nix {
+    services.tailscale.package = import ../_darwin-local-daemon.nix {
       inherit pkgs package executable directory;
       name = "tailscaled";
       beforeCopy = ''

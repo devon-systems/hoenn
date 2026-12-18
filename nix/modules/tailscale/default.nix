@@ -1,10 +1,5 @@
-{lib, ...}: {
-  options.flake.darwinModules.tailscale = lib.mkOption {
-    type = lib.types.deferredModule;
-    default = {};
-  };
-
-  config.flake = {
+_: {
+  flake = {
     darwinModules.tailscale = {
       networking = {
         knownNetworkServices = [
