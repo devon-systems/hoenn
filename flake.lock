@@ -431,6 +431,23 @@
         "type": "github"
       }
     },
+    "deslop-please": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797494460,
+        "narHash": "sha256-2PMdXnowFaN6Yu9RRt7ebJ4aj9dereJhphzXENFe8gY=",
+        "owner": "deterministic-machines",
+        "repo": "deslop-please",
+        "rev": "a2945f2f1b6414fd4e32accdaa9fa232b7be67a4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "deterministic-machines",
+        "ref": "v0.3.0",
+        "repo": "deslop-please",
+        "type": "github"
+      }
+    },
     "determinate": {
       "inputs": {
         "determinate-nixd-aarch64-darwin": "determinate-nixd-aarch64-darwin",
@@ -2694,6 +2711,7 @@
     },
     "tg_2": {
       "inputs": {
+        "deslop-please": "deslop-please",
         "flake-parts": [
           "flake-parts"
         ],
@@ -2709,11 +2727,11 @@
         "uv2nix": "uv2nix_3"
       },
       "locked": {
-        "lastModified": 1797565834,
-        "narHash": "sha256-KpCDKXArnZXilAQHf0+90PrYoU58/WUUyCztYWe87QY=",
+        "lastModified": 1797618935,
+        "narHash": "sha256-7mPKhYfrYcLI2imPbgeaV9knnnj4W+Duj5qtTsqN7HY=",
         "ref": "refs/heads/master",
-        "rev": "b7b935c9250cd8d2614b808d98f361e8e0455203",
-        "revCount": 346,
+        "rev": "636187f55281fa645b90d37736dd863648a2c866",
+        "revCount": 348,
         "type": "git",
         "url": "https://tangled.org/aly.codes/tg"
       },
