@@ -16,6 +16,7 @@
     modules =
       features.nixos
       ++ [
+        self.nixosModules.headless
         self.nixosModules.k3s
         self.nixosModules.nfsClient
       ]

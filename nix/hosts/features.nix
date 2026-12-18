@@ -29,6 +29,7 @@
     ];
 
     devVm = with self.nixosModules; [
+      headless
       incusGuest
       devTools
       vmMemory

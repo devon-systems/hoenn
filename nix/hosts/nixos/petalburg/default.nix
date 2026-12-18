@@ -16,6 +16,7 @@
     modules =
       features.nixos
       ++ [
+        self.nixosModules.headless
         self.nixosModules.dewfordVm
         self.nixosModules.oldaleVm
         self.nixosModules.docker
