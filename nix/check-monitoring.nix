@@ -1,4 +1,8 @@
-{self, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   perSystem = {
     lib,
     pkgs,
@@ -28,6 +32,11 @@
           promtool check rules ${lib.escapeShellArgs (map toString ruleFiles)}
           touch "$out"
         '';
+
+      monitoring-queries = inputs.dvnpkgs.lib.hygiene.mkMonitoringQueryCheck {
+        inherit lib pkgs;
+        prometheusConfig = self.nixosConfigurations.mauville.config.services.prometheus;
+      };
 
       alloy-config =
         pkgs.runCommand "alloy-config" {

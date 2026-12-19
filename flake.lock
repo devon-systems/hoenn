@@ -553,11 +553,11 @@
         "uv2nix": "uv2nix_2"
       },
       "locked": {
-        "lastModified": 1797665731,
-        "narHash": "sha256-cFwBM8f5GI8bD63yTAInFECIGK6DRt/TDrb9lsg3PgA=",
+        "lastModified": 1797713940,
+        "narHash": "sha256-g11bT9JyF7fGRaRbKQytx6V7neUxh5GPC9XuKNRbJR8=",
         "owner": "devon-systems",
         "repo": "dvnpkgs",
-        "rev": "812cfff8da5dbea60a89aac6f3b6e354112787bb",
+        "rev": "a7636974799671335477ed26a59b8d4ba7fedb8e",
         "type": "github"
       },
       "original": {

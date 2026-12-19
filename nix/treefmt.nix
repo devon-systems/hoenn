@@ -29,7 +29,6 @@ _: {
             key-duplicates = "enable";
           };
         };
-        terraform.enable = true;
       };
 
       settings.excludes = [
