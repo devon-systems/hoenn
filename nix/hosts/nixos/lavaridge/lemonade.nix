@@ -1,5 +1,9 @@
 {inputs, ...}: {
-  flake.nixosModules.lavaridge = {pkgs, ...}: let
+  flake.nixosModules.lavaridge = {
+    lib,
+    pkgs,
+    ...
+  }: let
     modelRevision = "d96201194f103c906994f283f504209dc8d2a10c";
     modelCache = "/var/lib/lemonade/models/hf/hub";
     modelDirectory = "${modelCache}/models--unsloth--Qwen3.8-Flash-Next-GGUF/snapshots/${modelRevision}/UD-IQ1_M";
@@ -163,15 +167,19 @@
         Type = "simple";
         User = "lemonade";
         Restart = "no";
-        ExecStart = pkgs.writeShellScript "qwen4-model-download" ''
-          if test -f "${qwen4ModelDirectory}/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf" &&
-             test -f "${qwen4ModelDirectory}/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf" &&
-             test -f "${qwen4Mmproj}"; then
-            exit 0
-          fi
-          exec ${pkgs.huggingface-cli}/bin/hf download unsloth/Qwen4-35B-A3B-GGUF \
-            --revision ${qwen4Revision} --include 'UD-Q4_K_XL/*' --include 'mmproj-BF16.gguf' --cache-dir ${modelCache}
-        '';
+        ExecStart = lib.getExe (pkgs.writeShellApplication {
+          name = "qwen4-model-download";
+          runtimeInputs = [pkgs.huggingface-cli];
+          text = ''
+            if test -f "${qwen4ModelDirectory}/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf" &&
+               test -f "${qwen4ModelDirectory}/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf" &&
+               test -f "${qwen4Mmproj}"; then
+              exit 0
+            fi
+            exec hf download unsloth/Qwen4-35B-A3B-GGUF \
+              --revision ${qwen4Revision} --include 'UD-Q4_K_XL/*' --include 'mmproj-BF16.gguf' --cache-dir ${modelCache}
+          '';
+        });
       };
     };
 
@@ -184,15 +192,19 @@
         User = "lemonade";
         RemainAfterExit = true;
         TimeoutStartSec = "infinity";
-        ExecStart = pkgs.writeShellScript "strata-model-download" ''
-          if test -f "${modelDirectory}/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf" &&
-             test -f "${modelDirectory}/Qwen3.8-Flash-Next-UD-IQ1_M-00002-of-00003.gguf" &&
-             test -f "${modelDirectory}/Qwen3.8-Flash-Next-UD-IQ1_M-00003-of-00003.gguf"; then
-            exit 0
-          fi
-          exec ${pkgs.huggingface-cli}/bin/hf download unsloth/Qwen3.8-Flash-Next-GGUF \
-            --revision ${modelRevision} --include 'UD-IQ1_M/*' --cache-dir ${modelCache}
-        '';
+        ExecStart = lib.getExe (pkgs.writeShellApplication {
+          name = "strata-model-download";
+          runtimeInputs = [pkgs.huggingface-cli];
+          text = ''
+            if test -f "${modelDirectory}/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf" &&
+               test -f "${modelDirectory}/Qwen3.8-Flash-Next-UD-IQ1_M-00002-of-00003.gguf" &&
+               test -f "${modelDirectory}/Qwen3.8-Flash-Next-UD-IQ1_M-00003-of-00003.gguf"; then
+              exit 0
+            fi
+            exec hf download unsloth/Qwen3.8-Flash-Next-GGUF \
+              --revision ${modelRevision} --include 'UD-IQ1_M/*' --cache-dir ${modelCache}
+          '';
+        });
       };
     };
 
