@@ -1,0 +1,22 @@
+id: require-homebrew-import
+language: nix
+severity: error
+message: Modules configuring homebrew.casks or homebrew.brews must import self.darwinModules.homebrew.
+files:
+  - nix/modules/**/*.nix
+ignores:
+  - nix/modules/homebrew.nix
+rule:
+  kind: binding
+  all:
+    - has:
+        field: attrpath
+        regex: (^|\.)homebrew\.(casks|brews)(\.|$)
+    - inside:
+        kind: source_code
+        stopBy: end
+        not:
+          has:
+            kind: select_expression
+            regex: ^self\.darwinModules\.homebrew$
+            stopBy: end

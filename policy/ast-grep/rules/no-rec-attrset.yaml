@@ -1,0 +1,6 @@
+id: no-rec-attrset
+language: nix
+severity: error
+message: Use let ... in { ... } instead of rec { ... } attrsets.
+rule:
+  kind: rec_attrset_expression

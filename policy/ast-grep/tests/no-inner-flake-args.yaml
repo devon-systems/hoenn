@@ -1,0 +1,47 @@
+id: no-inner-flake-args
+valid:
+  - |
+    {inputs, self, ...}: {
+      flake.homeModules.foo = {config, pkgs, ...}: {
+        home.packages = [pkgs.hello];
+      };
+    }
+  - |
+    {inputs, ...}: {
+      flake = {
+        nixosModules.foo = {config, pkgs, ...}: {
+          services.openssh.enable = true;
+        };
+      };
+    }
+  - |
+    _: {
+      perSystem = {inputs', pkgs, ...}: {
+        packages.default = pkgs.hello;
+      };
+    }
+invalid:
+  - |
+    _: {
+      flake.homeModules.foo = {inputs, pkgs, ...}: {
+        home.packages = [pkgs.hello];
+      };
+    }
+  - |
+    _: {
+      flake.nixosModules.foo = {self, pkgs, ...}: {
+        sops.secrets.token.sopsFile = self.lib.repoFile "secrets/token.yaml";
+      };
+    }
+  - |
+    _: {
+      flake = {
+        darwinModules.foo = {inputs, pkgs, ...}: {};
+      };
+    }
+  - |
+    _: {
+      flake.nixosModules.host = {
+        home-manager.users.aly = {self, pkgs, ...}: {};
+      };
+    }

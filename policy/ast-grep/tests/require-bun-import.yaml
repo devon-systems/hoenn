@@ -1,0 +1,16 @@
+id: require-bun-import
+valid:
+  - |
+    {self, ...}: {
+      flake.homeModules.claudeCode = {
+        imports = [self.homeModules.bun];
+        programs.bun.packages = ["@anthropic-ai/claude-code@latest"];
+      };
+    }
+invalid:
+  - |
+    _: {
+      flake.homeModules.claudeCode = {
+        programs.bun.packages = ["@anthropic-ai/claude-code@latest"];
+      };
+    }

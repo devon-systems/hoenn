@@ -1,0 +1,32 @@
+id: require-mkforce-comment
+language: nix
+severity: error
+message: Explain why lib.mkForce is required in a comment directly above the binding.
+rule:
+  kind: binding
+  all:
+    - has:
+        stopBy:
+          kind: binding
+        kind: apply_expression
+        has:
+          field: function
+          any:
+            - kind: select_expression
+              regex: ^lib\.mkForce$
+            - kind: variable_expression
+              regex: ^mkForce$
+    - not:
+        any:
+          - follows:
+              kind: comment
+              stopBy: neighbor
+          - all:
+              - not:
+                  follows:
+                    kind: binding
+              - inside:
+                  kind: binding_set
+                  follows:
+                    kind: comment
+                    stopBy: neighbor

@@ -1,0 +1,33 @@
+id: no-impure-nix
+valid:
+  - |
+    _: {
+      nixpkgs.config.allowUnfree = true;
+    }
+  - |
+    _: {
+      nixpkgs.config.allowBroken = false;
+    }
+  - |
+    {pkgs, ...}: {
+      system = pkgs.stdenv.hostPlatform.system;
+    }
+invalid:
+  - |
+    _: {
+      system = builtins.currentSystem;
+    }
+  - |
+    _: {
+      flake = builtins.getFlake ./.;
+    }
+  - |
+    import <nixpkgs> {}
+  - |
+    _: {
+      nixpkgs.config.allowBroken = true;
+    }
+  - |
+    _: {
+      nixpkgs.config.allowInsecure = true;
+    }

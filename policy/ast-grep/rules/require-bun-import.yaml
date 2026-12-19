@@ -1,0 +1,26 @@
+id: require-bun-import
+language: nix
+severity: error
+message: Modules setting programs.bun.packages must import self.homeModules.bun.
+files:
+  - nix/modules/**/*.nix
+ignores:
+  - nix/modules/bun.nix
+rule:
+  kind: binding
+  all:
+    - has:
+        field: attrpath
+        regex: (^|\.)programs\.bun\.packages$
+    - not:
+        has:
+          field: attrpath
+          regex: ^options\.
+    - inside:
+        kind: source_code
+        stopBy: end
+        not:
+          has:
+            kind: select_expression
+            regex: ^self\.homeModules\.bun$
+            stopBy: end

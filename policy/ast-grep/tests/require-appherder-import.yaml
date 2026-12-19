@@ -1,0 +1,16 @@
+id: require-appherder-import
+valid:
+  - |
+    {self, ...}: {
+      flake.homeModules.orca = {
+        imports = [self.homeModules.appherder];
+        programs.appherder.enable = true;
+      };
+    }
+invalid:
+  - |
+    _: {
+      flake.homeModules.orca = {
+        programs.appherder.enable = true;
+      };
+    }

@@ -11,13 +11,28 @@ secret_files contains file if {
 	not file.path in {".sops.yaml", "k8s/secrets/kustomization.yaml", "k8s/secrets/kustomization.yml"}
 }
 
-expected(path) := {r | some r in data.host_recipients} | {data.flux_recipient} if {
+expected_key_files := ({"flux_k8s.pub"} | {sprintf("aly_%s.pub", [host]) | some host in data.sops.active_hosts}) | {sprintf("root_%s.pub", [host]) | some host in data.sops.active_hosts}
+
+expected(path) := {r | some r in data.sops.host_recipients} | {data.sops.flux_recipient} if {
 	startswith(path, "k8s/secrets/")
-} else := {r | some r in data.host_recipients}
+} else := {r | some r in data.sops.host_recipients}
 
 first_rule(path) := rules[min(indices)] if {
 	indices := {i | some i, rule in rules; regex.match(object.get(rule, "path_regex", ""), path)}
 	count(indices) > 0
+}
+
+deny contains msg if {
+	some name in data.sops.key_files
+	not name in expected_key_files
+	msg := sprintf("keys/%s: unexpected or retired key file", [name])
+}
+
+deny contains msg if {
+	some path in data.sops.secret_files
+	not endswith(path, ".yaml")
+	not endswith(path, ".yml")
+	msg := sprintf("%s: non-YAML file in secrets directory is not checked by SOPS policy", [path])
 }
 
 deny contains msg if {

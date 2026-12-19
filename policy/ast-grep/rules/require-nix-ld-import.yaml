@@ -1,0 +1,68 @@
+id: require-nix-ld-import
+language: nix
+severity: error
+message: Modules setting programs.nix-ld.libraries must enable programs.nix-ld or import self.nixosModules.nixLd.
+files:
+  - nix/modules/**/*.nix
+ignores:
+  - nix/modules/nix-ld.nix
+rule:
+  any:
+    - kind: binding
+      all:
+        - has:
+            field: attrpath
+            regex: (^|\.)programs\.nix-ld\.libraries$
+        - inside:
+            kind: source_code
+            stopBy: end
+            not:
+              any:
+                - has:
+                    kind: select_expression
+                    regex: ^self\.nixosModules\.nixLd$
+                    stopBy: end
+                - has:
+                    kind: binding
+                    stopBy: end
+                    all:
+                      - has:
+                          field: attrpath
+                          regex: (^|\.)programs\.nix-ld\.enable$
+                      - has:
+                          field: expression
+                          kind: variable_expression
+                          regex: ^true$
+    - kind: binding
+      all:
+        - has:
+            field: attrpath
+            regex: (^|\.)programs\.nix-ld$
+        - has:
+            field: expression
+            stopBy: end
+            kind: binding
+            has:
+              field: attrpath
+              regex: ^libraries$
+        - not:
+            has:
+              field: expression
+              stopBy: end
+              kind: binding
+              all:
+                - has:
+                    field: attrpath
+                    regex: ^enable$
+                - has:
+                    field: expression
+                    kind: variable_expression
+                    regex: ^true$
+        - inside:
+            kind: source_code
+            stopBy: end
+            not:
+              has:
+                kind: select_expression
+                regex: ^self\.nixosModules\.nixLd$
+                stopBy: end

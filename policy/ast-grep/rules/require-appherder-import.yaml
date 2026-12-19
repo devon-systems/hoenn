@@ -1,0 +1,22 @@
+id: require-appherder-import
+language: nix
+severity: error
+message: Modules configuring programs.appherder must import self.homeModules.appherder.
+files:
+  - nix/modules/**/*.nix
+ignores:
+  - nix/modules/appherder.nix
+rule:
+  kind: binding
+  all:
+    - has:
+        field: attrpath
+        regex: (^|\.)programs\.appherder(\.|$)
+    - inside:
+        kind: source_code
+        stopBy: end
+        not:
+          has:
+            kind: select_expression
+            regex: ^self\.homeModules\.appherder$
+            stopBy: end

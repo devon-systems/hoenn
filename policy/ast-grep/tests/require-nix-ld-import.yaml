@@ -1,0 +1,33 @@
+id: require-nix-ld-import
+valid:
+  - |
+    {self, ...}: {
+      flake.nixosModules.t3codeCli = {pkgs, ...}: {
+        imports = [self.nixosModules.nixLd];
+        programs.nix-ld.libraries = [pkgs.glib];
+      };
+    }
+  - |
+    _: {
+      flake.nixosModules.homebrew = {pkgs, ...}: {
+        programs.nix-ld = {
+          enable = true;
+          libraries = [pkgs.glib];
+        };
+      };
+    }
+invalid:
+  - |
+    _: {
+      flake.nixosModules.t3codeCli = {pkgs, ...}: {
+        programs.nix-ld.libraries = [pkgs.glib];
+      };
+    }
+  - |
+    _: {
+      flake.nixosModules.t3codeCli = {pkgs, ...}: {
+        programs.nix-ld = {
+          libraries = [pkgs.glib];
+        };
+      };
+    }

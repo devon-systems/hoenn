@@ -1,0 +1,38 @@
+id: no-direct-self-path
+valid:
+  - |
+    {self, ...}: {
+      sopsFile = self.lib.repoFile "secrets/tailscale.yaml";
+    }
+  - |
+    {self, ...}: {
+      selfPrefix = "${toString self}/";
+    }
+  - |
+    _: {
+      # self + "/secrets/ignored.yaml" and "${self}/ignored" in comments are allowed.
+      path = ./facter.json;
+    }
+invalid:
+  - |
+    {self, ...}: {
+      path = self + "/secrets/tailscale.yaml";
+    }
+  - |
+    {inputs, ...}: {
+      path = inputs.self + "/secrets/tailscale.yaml";
+    }
+  - |
+    {self, ...}: {
+      path = "${self}/secrets/tailscale.yaml";
+    }
+  - |
+    {inputs, ...}: {
+      path = "${inputs.self}/secrets/tailscale.yaml";
+    }
+  - |
+    {self, ...}: {
+      script = ''
+        cat ${self}/secrets/tailscale.yaml
+      '';
+    }

@@ -1,0 +1,14 @@
+id: require-homebrew-import
+valid:
+  - |
+    {self, ...}: {
+      flake.darwinModules.ghostty = {
+        imports = [self.darwinModules.homebrew];
+        homebrew.casks = ["ghostty"];
+      };
+    }
+invalid:
+  - |
+    {
+      flake.darwinModules.ghostty.homebrew.casks = ["ghostty"];
+    }

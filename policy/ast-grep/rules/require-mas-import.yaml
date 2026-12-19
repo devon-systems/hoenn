@@ -1,0 +1,22 @@
+id: require-mas-import
+language: nix
+severity: error
+message: Modules configuring homebrew.masApps must import self.darwinModules.mas.
+files:
+  - nix/modules/**/*.nix
+ignores:
+  - nix/modules/mas.nix
+rule:
+  kind: binding
+  all:
+    - has:
+        field: attrpath
+        regex: (^|\.)homebrew\.masApps(\.|$)
+    - inside:
+        kind: source_code
+        stopBy: end
+        not:
+          has:
+            kind: select_expression
+            regex: ^self\.darwinModules\.mas$
+            stopBy: end
