@@ -1,0 +1,45 @@
+id: no-persystem-pkgs-platform
+valid:
+  - |
+    {lib, ...}: {
+      perSystem = {pkgs, system, ...}: {
+        packages = lib.optionalAttrs (lib.hasSuffix "-linux" system) {
+          demo = pkgs.hello;
+        };
+      };
+    }
+  - |
+    {inputs, ...}: {
+      perSystem = {system, ...}: {
+        packages.demo = inputs.dvnpkgs.packages.${system}.sway;
+      };
+    }
+  - |
+    _: {
+      flake.homeModules.demo = {lib, pkgs, ...}: {
+        home.packages = lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.hello;
+      };
+    }
+invalid:
+  - |
+    {lib, ...}: {
+      perSystem = {pkgs, ...}: {
+        packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+          demo = pkgs.hello;
+        };
+      };
+    }
+  - |
+    {lib, ...}: {
+      perSystem = {pkgs, ...}: {
+        packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+          demo = pkgs.hello;
+        };
+      };
+    }
+  - |
+    {inputs, ...}: {
+      perSystem = {pkgs, ...}: {
+        packages.demo = inputs.dvnpkgs.packages.${pkgs.stdenv.hostPlatform.system}.sway;
+      };
+    }
