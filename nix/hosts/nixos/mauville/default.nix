@@ -74,6 +74,7 @@
       headless
       k3s
       nfsClient
+      remoteBuilds
       inputs.disko.nixosModules.disko
       autoUpgrade
       lanzaboote

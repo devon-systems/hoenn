@@ -76,6 +76,7 @@
       authorizedKeys
       nh
       nix
+      remoteBuilds
       sudo
       sshd
       sops

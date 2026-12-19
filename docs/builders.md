@@ -4,32 +4,27 @@ Connect as `aly` through Tailscale SSH to build on either desktop. Tailscale SSH
 
 | Builder   | Platform         | Jobs per client |
 | --------- | ---------------- | --------------- |
-| Lavaridge | `x86_64-linux`   | 4               |
+| Lavaridge | `x86_64-linux`   | 12              |
 | Fallarbor | `aarch64-darwin` | 2               |
 
-Hoenn configures Lilycove to use both builders, and Lavaridge to use Fallarbor. Configure the Macs manually as described below. Local builds remain enabled. Job limits apply separately to each client.
+`nix/modules/remote-builds.nix` owns both NixOS and Darwin builder declarations:
 
-`nix/modules/remote-builds/default.nix` owns the builder declarations. These are native builds on a remote machine, so request an output for the builder's platform.
+- NixOS clients (`lilycove`, `mauville`, `dewford`, `oldale`) use both builders; `lavaridge` uses `fallarbor`. `petalburg` builds locally without remote builders.
+- Darwin clients write `/etc/nix/machines` and `/etc/ssh/ssh_known_hosts` via `darwinModules.remoteBuilds`. `verdanturf` uses both builders; `fortree` and `fallarbor` use `lavaridge` only.
+
+Local builds remain enabled. Job limits apply separately to each client. These are native builds on a remote machine, so request an output for the builder's platform.
 
 ## Determinate Nix Macs
 
-The Macs' Nix configuration stays unmanaged. Keep `nix.enable = false`. Edit `/etc/nix/nix.custom.conf` manually, preserving its existing cache and trust settings.
+The Macs' Nix configuration stays unmanaged (`nix.enable = false`), and `darwinModules.remoteBuilds` manages `/etc/nix/machines` and `/etc/ssh/ssh_known_hosts` directly. Determinate Nix reads `/etc/nix/machines` via Nix's default `builders = @/etc/nix/machines` setting.
 
-On Fortree and Verdanturf, use both builders.
+In `/etc/nix/nix.custom.conf`, remove any manual `builders =` line so `/etc/nix/machines` takes effect, and keep:
 
 ```ini
-builders = ssh-ng://aly@lavaridge.narwhal-snapper.ts.net x86_64-linux - 4 2 benchmark,big-parallel,kvm,nixos-test - ; ssh-ng://aly@fallarbor.narwhal-snapper.ts.net aarch64-darwin - 2 1 benchmark,big-parallel -
 builders-use-substitutes = true
 ```
 
-On Fallarbor, use only Lavaridge:
-
-```ini
-builders = ssh-ng://aly@lavaridge.narwhal-snapper.ts.net x86_64-linux - 4 2 benchmark,big-parallel,kvm,nixos-test -
-builders-use-substitutes = true
-```
-
-Keep Fallarbor's existing `extra-trusted-users = aly` setting for trusted remote builds. Preserve each Mac's configuration file and leave it under Determinate's control.
+Keep Fallarbor's existing `extra-trusted-users = aly` setting for trusted remote builds. Preserve each Mac's existing cache and trust settings and leave `/etc/nix/nix.conf` under Determinate's control.
 
 ## Verify access
 
@@ -42,15 +37,14 @@ sudo nix store info --store ssh-ng://aly@lavaridge.narwhal-snapper.ts.net
 sudo nix store info --store ssh-ng://aly@fallarbor.narwhal-snapper.ts.net
 ```
 
-NixOS clients trust the builders' host keys from `keys/root_<builder>.pub`. On the Macs, verify and accept the host keys on the initial connection. Tailscale SSH policy must allow unattended access as `aly`; an interactive approval requirement can block builds.
+Both NixOS and Darwin clients trust the builders' host keys from `keys/root_<builder>.pub`. Tailscale SSH policy must allow unattended access as `aly`; an interactive approval requirement can block builds.
 
 Inspect the settings read by a fresh root CLI. This does not query the running daemon:
 
 ```sh
 sudo nix config show | rg '^(builders|builders-use-substitutes) ='
+cat /etc/nix/machines
 ```
-
-On NixOS, also inspect `/etc/nix/machines` for the actual builder list.
 
 Build the desired flake output normally. To require remote execution for an uncached output, add `--max-jobs 0 -L`. The build log should name the remote builder. Already cached outputs do not exercise remote execution.
 
