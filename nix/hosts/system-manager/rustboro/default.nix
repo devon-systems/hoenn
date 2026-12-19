@@ -62,10 +62,4 @@ in {
     allowUnsupportedNixpkgs = true;
     modules = rustboroModules;
   };
-
-  blzrd.nodes.rustboro = {
-    output = self.systemConfigs.rustboro;
-    type = "system-manager";
-    user = "root";
-  };
 }
