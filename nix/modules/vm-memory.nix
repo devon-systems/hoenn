@@ -6,6 +6,15 @@
       generateAtRuntime = false;
     };
 
+    # Keep Nix downloads and store retention tight on 8 GiB / 150 GiB VMs.
+    nix = {
+      gc.options = "--delete-older-than 3d";
+      settings = {
+        download-buffer-size = 128 * 1024 * 1024;
+        keep-outputs = false;
+      };
+    };
+
     systemd.oomd.enableUserSlices = true;
 
     # Keep SSH, Tailscale, and the user session manager alive under heavy agent memory pressure

@@ -10,6 +10,8 @@
 
   flake.nixosModules.lavaridge = {
     networking.hostName = "lavaridge";
+    # Keep build/check toolchains warm longer on the 2 TB primary workstation.
+    nix.gc.options = "--delete-older-than 30d";
     system.stateVersion = "26.05";
     home-manager.users.aly.imports = with self.homeModules; [
       albedo
