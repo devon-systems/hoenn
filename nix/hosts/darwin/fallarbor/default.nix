@@ -61,7 +61,6 @@
       switchyard
       t3code
       vesktop
-      vicinae
       vscode
       zedEditor
       himalaya

@@ -78,7 +78,6 @@
       bitwarden
       mCli
       navibeat
-      podman
       fish
       fonts
       aly

@@ -65,7 +65,6 @@
       authorizedKeys
       fish
       fonts
-      t3codeCli
       aly
       comin
       nh
@@ -97,11 +96,6 @@
       btrfsScrub
       tuned
       swap
-      backupMetrics
-      alloy
-      smartctl
-      filesystemMetrics
-      observabilityCanary
       syncthing
       wireguardHoenn
       graphicalBoot
@@ -115,6 +109,7 @@
       printing
       upower
       lilycove
+      homebrew
     ];
   };
 }

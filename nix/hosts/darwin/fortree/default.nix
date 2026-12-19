@@ -80,7 +80,6 @@
       ghostty
       helium
       openlogi
-      signalDesktop
       slack
       t3code
       vesktop
