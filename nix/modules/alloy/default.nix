@@ -15,7 +15,7 @@ in {
         hostName = config.networking.hostName;
         isLinux = true;
         cominPort =
-          if config.services.comin.enable
+          if config.services.comin.enable or false
           then config.services.comin.exporter.port
           else null;
         server =
@@ -35,7 +35,7 @@ in {
         isLinux = false;
         server = "mauville.narwhal-snapper.ts.net";
         cominPort =
-          if config.services.comin.enable
+          if config.services.comin.enable or false
           then config.services.comin.exporter.port
           else null;
       });
