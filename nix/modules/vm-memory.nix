@@ -1,6 +1,7 @@
 {
   flake.nixosModules.vmMemory = {lib, ...}: {
     documentation.man.cache = {
+      # NixOS enables the man-db cache by default; disable it to save VM RAM.
       enable = lib.mkForce false;
       generateAtRuntime = false;
     };

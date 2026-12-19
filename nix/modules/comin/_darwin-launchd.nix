@@ -25,6 +25,7 @@ in
     config = lib.mkMerge [
       upstream.config
       {
+        # Replace nix-darwin's launchd reload block with the --comin-guarded version.
         system.activationScripts.launchd.text = lib.mkForce (
           assert lib.assertMsg (lib.all (command: lib.hasInfix command activation) commands) "Comin's launchd override must be updated for this nix-darwin version.";
             lib.replaceStrings commands guardedCommands activation

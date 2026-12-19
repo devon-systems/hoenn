@@ -15,6 +15,7 @@
         pkiBundle = lib.mkDefault "/var/lib/sbctl";
       };
 
+      # Lanzaboote replaces systemd-boot.
       loader.systemd-boot.enable = lib.mkForce false;
     };
 

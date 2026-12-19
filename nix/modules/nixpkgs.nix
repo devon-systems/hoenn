@@ -8,6 +8,7 @@
     };
 
     systemModules.nixpkgs = {lib, ...}: {
+      # Reuse sharedPackageSets instead of system-manager's own nixpkgs instantiation.
       _module.args.pkgs = lib.mkForce sharedPackageSets.x86_64-linux;
       nixpkgs.hostPlatform = "x86_64-linux";
     };

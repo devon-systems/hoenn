@@ -39,8 +39,8 @@ in {
         (import ./_darwin-launchd.nix {inherit inputs;})
       ];
 
-      # Determinate Nix leaves nix-darwin's config.nix.package unavailable.
       launchd.daemons.comin.serviceConfig = {
+        # Determinate Nix leaves nix-darwin's config.nix.package unavailable.
         EnvironmentVariables = lib.mkForce {
           NIX_CONFIG = "eval-cores = 2";
           PATH = "/nix/var/nix/profiles/default/bin:${lib.makeBinPath [
