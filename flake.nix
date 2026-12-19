@@ -3,10 +3,22 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nix-amd-ai.url = "github:noamsto/nix-amd-ai";
+    nix-amd-ai = {
+      url = "github:noamsto/nix-amd-ai";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.nix-darwin.follows = "nix-darwin";
+    };
     import-tree.url = "github:denful/import-tree";
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    albedo.url = "git+https://tangled.org/okami.mom/albedo?ref=main";
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+    albedo = {
+      url = "git+https://tangled.org/okami.mom/albedo?ref=main";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.import-tree.follows = "import-tree";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
 
     blzrd = {
       url = "github:alyraffauf/blzrd";
@@ -26,10 +38,16 @@
     comin = {
       url = "github:nlewo/comin";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
     determinate.url = "github:DeterminateSystems/determinate";
-    dvnpkgs.url = "github:devon-systems/dvnpkgs";
+    dvnpkgs = {
+      url = "github:devon-systems/dvnpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.import-tree.follows = "import-tree";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
 
     disko = {
       url = "github:nix-community/disko";
@@ -48,7 +66,10 @@
 
     eevee = {
       url = "github:alyraffauf/eevee";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.import-tree.follows = "import-tree";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
     helium-browser = {
@@ -56,12 +77,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    llm-agents.url = "github:numtide/llm-agents.nix";
-
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.flake-parts.follows = "flake-parts";
     };
+
+    lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
@@ -77,10 +98,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    system-manager = {
-      url = "github:numtide/system-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    system-manager.url = "github:numtide/system-manager";
 
     petal = {
       url = "github:alyraffauf/petal";
@@ -88,6 +106,7 @@
       inputs.home-manager.follows = "home-manager";
       inputs.import-tree.follows = "import-tree";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
     switchyard = {
@@ -100,7 +119,6 @@
     tg = {
       url = "git+https://tangled.org/aly.codes/tg";
       inputs.flake-parts.follows = "flake-parts";
-      inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
@@ -123,8 +141,8 @@
     accept-flake-config = true;
 
     extra-substituters = [
-      "https://cache.numtide.com"
-      "https://install.determinate.systems"
+      "https://cache.numtide.com?priority=50"
+      "https://install.determinate.systems?priority=50"
       "https://albedo.cachix.org"
       "https://alyraffauf.cachix.org"
       "https://nix-community.cachix.org"
@@ -154,13 +172,11 @@
       aarch64-darwin = import nixpkgs {
         system = "aarch64-darwin";
         config.allowUnfree = true;
-        overlays = [inputs.self.overlays.default];
       };
 
       x86_64-linux = import nixpkgs {
         system = "x86_64-linux";
         config.allowUnfree = true;
-        overlays = [inputs.self.overlays.default];
       };
     };
   in
