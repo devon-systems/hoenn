@@ -19,7 +19,7 @@ in {
       services.comin = cominSettings;
 
       systemd.services.comin = {
-        environment.NIX_CONFIG = lib.mkDefault "eval-cores = 2";
+        environment.NIX_CONFIG = lib.mkDefault "eval-cores = 0";
         serviceConfig = {
           IOSchedulingClass = lib.mkDefault "idle";
           MemoryHigh = lib.mkDefault "50%";

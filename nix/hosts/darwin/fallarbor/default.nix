@@ -11,6 +11,8 @@
       computerName = hostName;
       localHostName = hostName;
     };
+    # Keep GC aggressive on Fallarbor's 233 GiB SSD.
+    hoenn.nix.gcMaxAge = "3d";
     system.stateVersion = 6;
     home-manager.users.aly.imports = with self.homeModules; [
       albedo
