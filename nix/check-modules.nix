@@ -359,6 +359,102 @@ in {
         secretEntries
       );
 
+    nixosOverlayFailures = lib.concatLists (lib.mapAttrsToList (hostName: host: let
+        count = builtins.length (host.config.nixpkgs.overlays or []);
+      in
+        lib.optional (count != 0)
+        "nixosConfigurations.${hostName}: nixpkgs.overlays must be empty to share sharedPackageSets (found ${toString count})")
+      (self.nixosConfigurations or {}));
+
+    darwinOverlayFailures = lib.concatLists (lib.mapAttrsToList (hostName: host: let
+        count = builtins.length (host.config.nixpkgs.overlays or []);
+      in
+        lib.optional (count != 0)
+        "darwinConfigurations.${hostName}: nixpkgs.overlays must be empty to share sharedPackageSets (found ${toString count})")
+      (self.darwinConfigurations or {}));
+
+    systemConfigModuleFailures = lib.concatLists (map (
+      hostName:
+        lib.optional (!(config.hoenn.systemConfigModules ? ${hostName}))
+        "systemConfigs.${hostName}: missing hoenn.systemConfigModules.${hostName} entry"
+    ) (builtins.attrNames (self.systemConfigs or {})));
+
+    hostEvalHygieneFailures = nixosOverlayFailures ++ darwinOverlayFailures ++ systemConfigModuleFailures;
+
+    stripCacheUrl = url: lib.removeSuffix "/" (builtins.head (lib.splitString "?" url));
+    extractCachePriority = url: let
+      match = builtins.match ".*[?&]priority=([0-9]+).*" url;
+    in
+      if match == null
+      then null
+      else lib.toInt (builtins.head match);
+
+    slowCaches = [
+      "https://cache.numtide.com"
+      "https://install.determinate.systems"
+    ];
+    hostScopedCaches = [
+      "https://nix-amd-ai.cachix.org"
+    ];
+
+    flakeExtraSubstituters = ((import ../flake.nix).nixConfig or {}).extra-substituters or [];
+    sharedFlakeCacheBases = builtins.filter (base: !(builtins.elem base hostScopedCaches)) (map stripCacheUrl flakeExtraSubstituters);
+
+    checkSlowCachePriority = label: urls:
+      lib.concatMap (url: let
+        base = stripCacheUrl url;
+        prio = extractCachePriority url;
+      in
+        lib.optional (builtins.elem base slowCaches && (prio == null || prio < 45))
+        "${label}: slow cache ${url} must set ?priority=45 or higher")
+      urls;
+
+    flakeSubstituterFailures = checkSlowCachePriority "flake.nix nixConfig.extra-substituters" flakeExtraSubstituters;
+
+    nixosSubstituterFailures = lib.concatLists (lib.mapAttrsToList (hostName: host: let
+        settings = host.config.nix.settings or {};
+        primarySubs = settings.substituters or [];
+        extraSubs = settings.extra-substituters or [];
+        extraBases = map stripCacheUrl extraSubs;
+        prefix = "nixosConfigurations.${hostName}.nix.settings";
+        primaryOk =
+          builtins.length primarySubs
+          == 1
+          && stripCacheUrl (builtins.head primarySubs) == "https://cache.nixos.org"
+          && (let
+            prio = extractCachePriority (builtins.head primarySubs);
+          in
+            prio != null && prio < 39);
+      in
+        (lib.optional (!primaryOk)
+          "${prefix}.substituters: expected only cache.nixos.org with ?priority<39, got ${lib.concatStringsSep ", " primarySubs}")
+        ++ checkSlowCachePriority "${prefix}.extra-substituters" extraSubs
+        ++ lib.concatMap (
+          base:
+            lib.optional (!(builtins.elem base extraBases))
+            "${prefix}.extra-substituters: missing shared flake cache ${base}"
+        )
+        sharedFlakeCacheBases)
+      (self.nixosConfigurations or {}));
+
+    allHostExtraCacheBases = lib.unique (lib.concatLists (lib.mapAttrsToList (
+        _: host: map stripCacheUrl (host.config.nix.settings.extra-substituters or [])
+      )
+      (self.nixosConfigurations or {})));
+
+    unusedHostScopedCacheFailures =
+      lib.concatMap (
+        base:
+          lib.optional (!(builtins.elem base allHostExtraCacheBases))
+          "host-scoped cache ${base} is not configured on any NixOS host"
+      )
+      hostScopedCaches;
+
+    substituterHygieneFailures =
+      flakeSubstituterFailures
+      ++ nixosSubstituterFailures
+      ++ unusedHostScopedCacheFailures;
+
     mkAssertionCheck = name: failures:
       pkgs.runCommand name {} (
         if failures == []
@@ -372,6 +468,8 @@ in {
     checks = {
       module-keys = mkAssertionCheck "module-keys" moduleKeyFailures;
       host-dedup = mkAssertionCheck "host-dedup" hostDedupFailures;
+      host-eval-hygiene = mkAssertionCheck "host-eval-hygiene" hostEvalHygieneFailures;
+      substituter-hygiene = mkAssertionCheck "substituter-hygiene" substituterHygieneFailures;
       wireguard-lan = mkAssertionCheck "wireguard-lan" wireguardLanFailures;
       secret-refs = mkAssertionCheck "secret-refs" secretRefFailures;
     };
