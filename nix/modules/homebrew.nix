@@ -54,6 +54,7 @@
       pathsToLink = ["/bin"];
     };
   in {
+    key = "hoenn.nixosModules.homebrew";
     imports = [self.nixosModules.nixLd];
 
     options.hoenn.features.homebrew = {

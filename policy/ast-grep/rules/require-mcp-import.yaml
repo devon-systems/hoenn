@@ -1,0 +1,26 @@
+id: require-mcp-import
+language: nix
+severity: error
+message: Modules enabling MCP integration must import self.homeModules.mcp.
+files:
+  - nix/modules/**/*.nix
+ignores:
+  - nix/modules/mcp.nix
+rule:
+  kind: binding
+  all:
+    - has:
+        field: attrpath
+        regex: (^|\.)enableMcpIntegration$
+    - has:
+        field: expression
+        kind: variable_expression
+        regex: ^true$
+    - inside:
+        kind: source_code
+        stopBy: end
+        not:
+          has:
+            kind: select_expression
+            regex: ^self\.homeModules\.mcp$
+            stopBy: end

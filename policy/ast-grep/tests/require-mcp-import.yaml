@@ -1,0 +1,30 @@
+id: require-mcp-import
+valid:
+  - |
+    {self, ...}: {
+      flake.homeModules.claudeCode = {
+        imports = [self.homeModules.mcp];
+        programs.claude-code.enableMcpIntegration = true;
+      };
+    }
+  - |
+    _: {
+      flake.homeModules.claudeCode = {
+        programs.claude-code.enableMcpIntegration = false;
+      };
+    }
+invalid:
+  - |
+    _: {
+      flake.homeModules.claudeCode = {
+        programs.claude-code.enableMcpIntegration = true;
+      };
+    }
+  - |
+    _: {
+      flake.homeModules.vscode = {
+        programs.vscode.profiles.default = {
+          enableMcpIntegration = true;
+        };
+      };
+    }

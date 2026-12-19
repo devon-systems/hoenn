@@ -1,7 +1,7 @@
 id: require-nix-ld-import
 language: nix
 severity: error
-message: Modules setting programs.nix-ld.libraries must enable programs.nix-ld or import self.nixosModules.nixLd.
+message: Modules configuring programs.nix-ld must import self.nixosModules.nixLd.
 files:
   - nix/modules/**/*.nix
 ignores:
@@ -12,27 +12,15 @@ rule:
       all:
         - has:
             field: attrpath
-            regex: (^|\.)programs\.nix-ld\.libraries$
+            regex: (^|\.)programs\.nix-ld\.(enable|libraries)$
         - inside:
             kind: source_code
             stopBy: end
             not:
-              any:
-                - has:
-                    kind: select_expression
-                    regex: ^self\.nixosModules\.nixLd$
-                    stopBy: end
-                - has:
-                    kind: binding
-                    stopBy: end
-                    all:
-                      - has:
-                          field: attrpath
-                          regex: (^|\.)programs\.nix-ld\.enable$
-                      - has:
-                          field: expression
-                          kind: variable_expression
-                          regex: ^true$
+              has:
+                kind: select_expression
+                regex: ^self\.nixosModules\.nixLd$
+                stopBy: end
     - kind: binding
       all:
         - has:
@@ -44,20 +32,7 @@ rule:
             kind: binding
             has:
               field: attrpath
-              regex: ^libraries$
-        - not:
-            has:
-              field: expression
-              stopBy: end
-              kind: binding
-              all:
-                - has:
-                    field: attrpath
-                    regex: ^enable$
-                - has:
-                    field: expression
-                    kind: variable_expression
-                    regex: ^true$
+              regex: ^(enable|libraries)$
         - inside:
             kind: source_code
             stopBy: end

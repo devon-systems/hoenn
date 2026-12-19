@@ -7,6 +7,13 @@ valid:
         programs.nix-ld.libraries = [pkgs.glib];
       };
     }
+invalid:
+  - |
+    _: {
+      flake.nixosModules.t3codeCli = {pkgs, ...}: {
+        programs.nix-ld.libraries = [pkgs.glib];
+      };
+    }
   - |
     _: {
       flake.nixosModules.homebrew = {pkgs, ...}: {
@@ -14,13 +21,6 @@ valid:
           enable = true;
           libraries = [pkgs.glib];
         };
-      };
-    }
-invalid:
-  - |
-    _: {
-      flake.nixosModules.t3codeCli = {pkgs, ...}: {
-        programs.nix-ld.libraries = [pkgs.glib];
       };
     }
   - |
