@@ -13,6 +13,8 @@
     qwen4ModelDirectory = "${qwen4Snapshot}/UD-Q4_K_XL";
     qwen4Mmproj = "${qwen4Snapshot}/mmproj-BF16.gguf";
 
+    amdAiPkgs = inputs.nix-amd-ai.overlays.default {} pkgs;
+
     gufoPkg = pkgs.callPackage ./_gufo.nix {};
     gufoLemondShim = gufoPkg.mkLemondShim {
       servedModelNames = [
@@ -22,7 +24,9 @@
       ];
     };
   in {
-    imports = [inputs.nix-amd-ai.nixosModules.default];
+    # Import the module directly without nix-amd-ai's nixpkgs overlay so
+    # lavaridge shares sharedPackageSets with the other NixOS hosts.
+    imports = ["${inputs.nix-amd-ai}/modules/amd-npu.nix"];
 
     # Route Lemonade's unused llamacpp-vulkan slot to Gufo so Qwen4-35B-A3B
     # shares lemond's max_loaded_models = 1 exclusivity with Flash-Next while
@@ -41,9 +45,12 @@
       gpuMemory.ttmSizeGiB = 44;
       # GSQHalo's gfx1151 kernels beat stock ROCm and Vulkan on prompt
       # processing for the two dense GGUFs served below.
-      llamaCppRocmPackage = pkgs.llama-cpp-rocm-gsqhalo;
+      llamaCppCpuPackage = amdAiPkgs.llama-cpp-cpu;
+      llamaCppRocmPackage = amdAiPkgs.llama-cpp-rocm-gsqhalo;
+      whisperCppCpuPackage = amdAiPkgs.whisper-cpp-cpu;
 
       lemonade = {
+        package = amdAiPkgs.lemonade;
         user = "lemonade";
         cacheDir = "/var/lib/lemonade/models";
         desktopApp.enable = false;
@@ -131,6 +138,7 @@
 
       strata = {
         enable = true;
+        package = amdAiPkgs.strata;
         model = "${modelDirectory}/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf";
         profile = "fast";
         # The pinned engine cannot expand IQ2_XS's draft head in place to Q4_0.
@@ -232,8 +240,8 @@
     ];
 
     nix.settings = {
-      substituters = ["https://nix-amd-ai.cachix.org"];
-      trusted-public-keys = ["nix-amd-ai.cachix.org-1:F4OU4vw/lV2oiG6SBHZ+nqjl4EFJuqI4X9A7pvaBmhQ="];
+      extra-substituters = ["https://nix-amd-ai.cachix.org"];
+      extra-trusted-public-keys = ["nix-amd-ai.cachix.org-1:F4OU4vw/lV2oiG6SBHZ+nqjl4EFJuqI4X9A7pvaBmhQ="];
     };
   };
 }
