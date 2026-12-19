@@ -260,11 +260,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797658482,
-        "narHash": "sha256-tH3uwooYXzJ0VmWMMQ3yh0ANYX3r5xuH1j0V7d69hTM=",
+        "lastModified": 1797658968,
+        "narHash": "sha256-PxlmV79WKPaVMXr4zki4chTgUYdWHxmoJ7fw739GSjI=",
         "owner": "alyraffauf",
         "repo": "blzrd",
-        "rev": "cd326f65909cff664c3fb3da0cdd2093c4697dcf",
+        "rev": "2d1834af17353ef81acd2a5d5c6dfa3efa152278",
         "type": "github"
       },
       "original": {
