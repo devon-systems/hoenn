@@ -1,9 +1,5 @@
-_: {
-  flake.homeModules.rustboro = {
-    config,
-    self,
-    ...
-  }: {
+{self, ...}: {
+  flake.homeModules.rustboro = {config, ...}: {
     imports = [self.homeModules.syncthing];
 
     home.packages = [config.programs.home-manager.package];

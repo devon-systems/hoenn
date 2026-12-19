@@ -1,4 +1,4 @@
-_: let
+{self, ...}: let
   domain = "narwhal-snapper.ts.net";
   builders = [
     {
@@ -18,11 +18,7 @@ _: let
   ];
   remoteBuilders = hostName: builtins.filter (builder: builder.name != hostName) builders;
 in {
-  flake.nixosModules.remoteBuilds = {
-    config,
-    self,
-    ...
-  }: let
+  flake.nixosModules.remoteBuilds = {config, ...}: let
     remote = remoteBuilders config.networking.hostName;
   in {
     nix.distributedBuilds = true;

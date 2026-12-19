@@ -1,15 +1,10 @@
-{
-  inputs,
-  self,
-  ...
-}: let
+{inputs, ...}: let
   module = key: integration: {
     inherit key;
     imports = [integration];
 
     home-manager = {
       backupFileExtension = "backup";
-      extraSpecialArgs = {inherit self;};
       useGlobalPkgs = true;
       useUserPackages = true;
 
@@ -38,7 +33,6 @@ in {
         # Keep the ~/.nix-profile path used by Aly's login shell.
         enableLegacyProfileManagement = true;
         backupFileExtension = "before-home-manager";
-        extraSpecialArgs = {inherit self;};
       };
     };
 

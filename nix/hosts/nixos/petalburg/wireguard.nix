@@ -1,8 +1,12 @@
-{inputs, ...}: let
+{
+  inputs,
+  self,
+  ...
+}: let
   peer = inputs.wg-hoenn.lib.network.nodes.mauville;
   desktopPeer = inputs.wg-hoenn.lib.network.nodes.lavaridge;
 in {
-  flake.nixosModules.petalburg = {self, ...}: {
+  flake.nixosModules.petalburg = {
     imports = [self.nixosModules.wireguardHoennLan];
 
     # Use a distinct UDP port from Mauville behind the shared NAT.

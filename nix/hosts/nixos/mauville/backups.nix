@@ -1,8 +1,7 @@
-_: {
+{self, ...}: {
   flake.nixosModules.mauville = {
     config,
     pkgs,
-    self,
     ...
   }: let
     resticPasswordFile = config.sops.secrets.restic-password.path;

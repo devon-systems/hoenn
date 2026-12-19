@@ -5,7 +5,6 @@
 }: {
   flake.nixosConfigurations.lavaridge = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
-    specialArgs = {inherit self;};
     modules = [self.nixosModules.lavaridge];
   };
 

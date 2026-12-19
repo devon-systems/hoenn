@@ -1,5 +1,3 @@
 _: {
-  flake.nixosModules.lilycove = {self, ...}: {
-    hardware.facter.reportPath = self + "/nix/hosts/nixos/lilycove/facter.json";
-  };
+  flake.nixosModules.lilycove.hardware.facter.reportPath = ./facter.json;
 }

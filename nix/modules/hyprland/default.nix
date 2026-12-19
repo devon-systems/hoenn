@@ -1,9 +1,5 @@
-_: let
-  mkHyprlandModule = packageName: {
-    pkgs,
-    self,
-    ...
-  }: {
+{self, ...}: let
+  mkHyprlandModule = packageName: {pkgs, ...}: {
     environment.systemPackages = [
       pkgs.adwaita-icon-theme
       pkgs.ddcutil

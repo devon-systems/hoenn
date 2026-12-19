@@ -50,7 +50,6 @@
 
   flake.nixosConfigurations.petalburg = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
-    specialArgs = {inherit self;};
     modules = with self.nixosModules; [
       inputs.determinate.nixosModules.default
       nixpkgs

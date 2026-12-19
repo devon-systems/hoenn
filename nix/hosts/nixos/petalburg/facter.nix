@@ -1,5 +1,3 @@
 _: {
-  flake.nixosModules.petalburg = {self, ...}: {
-    hardware.facter.reportPath = self + "/nix/hosts/nixos/petalburg/facter.json";
-  };
+  flake.nixosModules.petalburg.hardware.facter.reportPath = ./facter.json;
 }

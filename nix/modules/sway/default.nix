@@ -1,9 +1,5 @@
-_: {
-  flake.nixosModules.sway = {
-    pkgs,
-    self,
-    ...
-  }: {
+{self, ...}: {
+  flake.nixosModules.sway = {pkgs, ...}: {
     environment.systemPackages = [
       pkgs.adwaita-icon-theme
       pkgs.ddcutil

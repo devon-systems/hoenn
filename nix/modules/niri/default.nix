@@ -1,9 +1,5 @@
-_: let
-  mkNiriModule = packageName: {
-    pkgs,
-    self,
-    ...
-  }: {
+{self, ...}: let
+  mkNiriModule = packageName: {pkgs, ...}: {
     environment.systemPackages = [
       pkgs.adwaita-icon-theme
       pkgs.ddcutil
@@ -69,11 +65,7 @@ in {
       };
     };
 
-    homeModules.niri = {
-      pkgs,
-      self,
-      ...
-    }: {
+    homeModules.niri = {pkgs, ...}: {
       wayland.windowManager.niri = {
         enable = true;
         package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;

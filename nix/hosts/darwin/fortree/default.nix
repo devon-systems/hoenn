@@ -68,7 +68,6 @@
   };
 
   flake.darwinConfigurations.fortree = inputs.nix-darwin.lib.darwinSystem {
-    specialArgs = {inherit self;};
     modules = with self.darwinModules; [
       nixpkgs
       authorizedKeys
