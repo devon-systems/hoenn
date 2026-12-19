@@ -8,7 +8,6 @@ _: {
       packages = [
         inputs'.blzrd.packages.blzrd
         pkgs.age
-        pkgs.bun
         pkgs.fluxcd
         pkgs.git
         pkgs.just
@@ -17,6 +16,7 @@ _: {
         pkgs.kustomize
         pkgs.nh
         pkgs.nixd
+        pkgs.python3
         pkgs.sops
         pkgs.ssh-to-age
       ];

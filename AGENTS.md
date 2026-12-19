@@ -26,9 +26,9 @@ After `facter.json` or `system-profiler.json` changes, run `nix run github:devon
 After compositor keybinding changes, edit the compositor config and regenerate the references:
 
 ```sh
-bun scripts/generate-niri-keybindings.ts
-bun scripts/generate-sway-keybindings.ts
-bun scripts/generate-hyprland-keybindings.ts
+python3 scripts/generate-niri-keybindings.py
+python3 scripts/generate-sway-keybindings.py
+python3 scripts/generate-hyprland-keybindings.py
 ```
 
 Use `--check` on each command to verify committed references. Never edit generated Markdown.

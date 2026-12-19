@@ -2,8 +2,8 @@
 .bootstrap/
 .direnv
 .helix/
-node_modules/
 .pre-commit-config.yaml
 .vscode/
 .zed/
 result
+scripts/__pycache__/
