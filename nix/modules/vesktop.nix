@@ -1,40 +1,52 @@
-_: {
-  flake.homeModules.vesktop = {
-    programs.vesktop = {
-      enable = true;
-      mutableSettings = true;
-
-      vencord = {
+{self, ...}: {
+  flake = {
+    homeModules.vesktop = {
+      lib,
+      pkgs,
+      ...
+    }: {
+      programs.vesktop = {
+        enable = true;
+        package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
         mutableSettings = true;
 
-        settings = {
-          autoUpdate = true;
-          autoUpdateNotification = false;
-          disableMinSize = true;
-          notifyAboutUpdates = false;
+        vencord = {
+          mutableSettings = true;
 
-          plugins = {
-            AlwaysTrust.enabled = true;
-            BetterFolders = true;
-            BlurNSFW.enabled = true;
-            ClearURLs.enabled = true;
-            FakeNitro.enabled = true;
-            PinDMs.enabled = true;
-            WebKeybinds.enabled = true;
-            WebScreenShareFixes.enabled = true;
+          settings = {
+            autoUpdate = true;
+            autoUpdateNotification = false;
+            disableMinSize = true;
+            notifyAboutUpdates = false;
+
+            plugins = {
+              AlwaysTrust.enabled = true;
+              BetterFolders = true;
+              BlurNSFW.enabled = true;
+              ClearURLs.enabled = true;
+              FakeNitro.enabled = true;
+              PinDMs.enabled = true;
+              WebKeybinds.enabled = true;
+              WebScreenShareFixes.enabled = true;
+            };
+
+            useQuickCss = true;
           };
 
-          useQuickCss = true;
+          useSystem = true;
         };
 
-        useSystem = true;
+        settings = {
+          arRPC = true;
+          checkUpdates = false;
+          enableSplashScreen = false;
+        };
       };
+    };
 
-      settings = {
-        arRPC = true;
-        checkUpdates = false;
-        enableSplashScreen = false;
-      };
+    darwinModules.vesktop = {
+      imports = [self.darwinModules.homebrew];
+      homebrew.casks = ["vesktop"];
     };
   };
 }

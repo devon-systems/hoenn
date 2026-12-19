@@ -87,6 +87,9 @@
       signalDesktop
       slack
       t3code
+      vesktop
+      vscode
+      zedEditor
       zen
       macosDefaults
       homebrew

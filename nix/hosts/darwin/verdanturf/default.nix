@@ -68,6 +68,8 @@
       openlogi
       slack
       t3code
+      vesktop
+      zedEditor
       zen
       macosDefaults
       homebrew
