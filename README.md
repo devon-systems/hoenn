@@ -39,7 +39,6 @@ update the `wg-hoenn` input in both Hoenn and Sinnoh.
 ```text
 nix/
 ├── hosts/<platform>/  Host configuration and hardware state
-├── hosts/features.nix Shared module lists
 ├── modules/           One module per feature
 ├── devShells.nix      Development tools
 └── treefmt.nix        Formatting and linting
@@ -56,8 +55,7 @@ live in `k8s/secrets/`.
 Keep each feature's platform implementations together. For example,
 [`fish.nix`](nix/modules/fish.nix) exports `nixosModules.fish`,
 `darwinModules.fish`, and `homeModules.fish`. Use a feature directory when a
-module needs extra files. Select modules in the host's `default.nix` or add
-them to a shared list in [`features.nix`](nix/hosts/features.nix).
+module needs extra files. Select modules directly in each host's `default.nix`.
 
 ## Development
 

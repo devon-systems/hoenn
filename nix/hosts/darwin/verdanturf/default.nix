@@ -1,5 +1,4 @@
 {
-  features,
   inputs,
   self,
   ...
@@ -13,11 +12,95 @@
       localHostName = hostName;
     };
     system.stateVersion = 6;
-    home-manager.users.aly.imports = features.home ++ features.desktopHome ++ [self.homeModules.himalaya];
+    home-manager.users.aly.imports = with self.homeModules; [
+      antigravityCli
+      astral
+      bun
+      cargo
+      claudeCode
+      codex
+      homeManager
+      direnv
+      eza
+      fd
+      fish
+      fonts
+      fzf
+      gh
+      git
+      go
+      herdr
+      htop
+      sops
+      kubernetes
+      lazygit
+      mcp
+      neovim
+      nixYourShell
+      npm
+      opencode
+      petal
+      rbw
+      ripgrep
+      shellTools
+      skills
+      starship
+      t3codeCli
+      tg
+      tmux
+      zoxide
+      nh
+      appherder
+      chatgpt
+      ghostty
+      grokBot
+      orca
+      signalDesktop
+      slack
+      switchyard
+      t3code
+      vesktop
+      vicinae
+      vscode
+      zedEditor
+      himalaya
+    ];
   };
 
   flake.darwinConfigurations.verdanturf = inputs.nix-darwin.lib.darwinSystem {
     specialArgs = {inherit self;};
-    modules = features.darwin ++ [self.darwinModules.verdanturf];
+    modules = with self.darwinModules; [
+      nixpkgs
+      authorizedKeys
+      nh
+      nix
+      sudo
+      sshd
+      sops
+      chatgpt
+      ghostty
+      helium
+      openlogi
+      signalDesktop
+      slack
+      t3code
+      zen
+      macosDefaults
+      homebrew
+      mas
+      firewall
+      bitwarden
+      mCli
+      navibeat
+      podman
+      fish
+      fonts
+      aly
+      homeManager
+      syncthing
+      tailscale
+      wireguardHoenn
+      verdanturf
+    ];
   };
 }

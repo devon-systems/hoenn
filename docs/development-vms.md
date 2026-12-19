@@ -9,10 +9,11 @@ For [Dewford](../nix/hosts/nixos/dewford/README.md), these are `dewford`,
 
 Keep the guest's configuration under `nix/hosts/nixos/<guest>/`:
 
-- Assemble `nixosConfigurations.<guest>` in `default.nix` using
-  `features.nixos`, `features.devVm`, and the host's module.
-- Set `home-manager.users.<user>.imports` in the host's module. Both existing
-  guests use `features.home ++ [self.homeModules.neovimLight]`.
+- Assemble `nixosConfigurations.<guest>` in `default.nix` by listing its NixOS
+  modules explicitly, including `incusGuest`, `headless`, `vmMemory`, and the
+  host's module.
+- Set `home-manager.users.<user>.imports` in the host's module, including
+  `neovimLight`.
 - Define the Incus resource profile in `incus.nix` with
   `security.secureboot = "false"` and import that module on the hypervisor.
 - Keep the creation package (`<guest>-create`) in `provision.nix`.
@@ -94,7 +95,7 @@ local to the hypervisor's bridge unless routing is configured separately.
 
 ## Set up T3 Code manually
 
-Home Manager installs the T3 CLI through the shared user profile. After
+Home Manager installs the T3 CLI through the `t3codeCli` module. After
 activation, run as `<user>` to let T3 install its own user service:
 
 ```sh
