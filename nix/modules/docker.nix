@@ -1,9 +1,12 @@
 _: {
   flake.nixosModules.docker = {
     config,
+    lib,
     pkgs,
     ...
   }: {
+    users.users.aly.extraGroups = lib.mkIf (config.users.users ? aly) ["docker"];
+
     virtualisation.docker = {
       enable = true;
       enableOnBoot = false;

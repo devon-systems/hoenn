@@ -1,11 +1,10 @@
-{
-  flake.nixosModules.devTools = {pkgs, ...}: {
+_: {
+  flake.nixosModules.cBuildTools = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       file
       gcc
       gnumake
       pkg-config
-      rsync
     ];
   };
 }

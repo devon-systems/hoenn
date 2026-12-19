@@ -27,7 +27,7 @@
     ...
   }: let
     brewPrefix = "/home/linuxbrew/.linuxbrew";
-    brewUser = config.hoenn.features.homebrew.user;
+    brewUser = config.hoenn.homebrew.user;
     brewGroup = config.users.users.${brewUser}.group;
 
     homebrewPackages = with pkgs; [
@@ -57,7 +57,7 @@
     key = "hoenn.nixosModules.homebrew";
     imports = [self.nixosModules.nixLd];
 
-    options.hoenn.features.homebrew = {
+    options.hoenn.homebrew = {
       user = lib.mkOption {
         type = lib.types.str;
         default = "aly";
@@ -69,7 +69,7 @@
       assertions = [
         {
           assertion = builtins.hasAttr brewUser config.users.users;
-          message = "hoenn.features.homebrew.user must name an existing user.";
+          message = "hoenn.homebrew.user must name an existing user.";
         }
       ];
 

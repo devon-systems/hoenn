@@ -12,7 +12,6 @@ name: build-nix
       - scripts/ci-paths.py
       - keys/**
       - nix/**
-      - scripts/ci-plan.py
       - secrets/**
   workflow_dispatch:
     inputs:
@@ -78,7 +77,6 @@ jobs:
             secrets/ \
             keys/ \
             scripts/ci-paths.py \
-            scripts/ci-plan.py \
             .github/workflows/build-nix.yml
       - name: Install Nix
         if: steps.paths.outputs.eval == 'true'
@@ -117,7 +115,7 @@ jobs:
           elif [[ -n "$BASE_SHA" ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
             args+=(--base "$BASE_SHA" --workflow .github/workflows/build-nix.yml)
           fi
-          python3 scripts/ci-plan.py all "${args[@]}" \
+          nix run --no-update-lock-file --inputs-from . dvnpkgs#dvn-ci-plan -- all "${args[@]}" \
             --github-output "$GITHUB_OUTPUT" \
             --summary "$GITHUB_STEP_SUMMARY"
 

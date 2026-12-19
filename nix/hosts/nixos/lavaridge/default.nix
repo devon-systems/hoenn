@@ -11,7 +11,7 @@
   flake.nixosModules.lavaridge = {
     networking.hostName = "lavaridge";
     # Keep build/check toolchains warm longer on the 2 TB primary workstation.
-    nix.gc.options = "--delete-older-than 30d";
+    hoenn.nix.gcMaxAge = "30d";
     system.stateVersion = "26.05";
     home-manager.users.aly.imports = with self.homeModules; [
       albedo
@@ -103,6 +103,7 @@
       avahi
       fwupd
       networkmanager
+      wifi
       btrfsScrub
       tuned
       swap
@@ -119,6 +120,7 @@
       steamHardware
       appimage
       flatpak
+      xdgPortal
       pipewire
       printing
       upower

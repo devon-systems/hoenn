@@ -5,6 +5,12 @@
 }: {
   flake.nixosModules.oldale = {
     networking.hostName = "oldale";
+    # Keep Nix downloads and store retention tight on 8 GiB / 150 GiB VMs.
+    hoenn.nix = {
+      gcMaxAge = "3d";
+      downloadBufferSize = 128 * 1024 * 1024;
+      keepOutputs = false;
+    };
     system.stateVersion = "26.05";
     home-manager.users.aly.imports = with self.homeModules; [
       antigravityCli
@@ -73,7 +79,8 @@
       tailscale
       headless
       incusGuest
-      devTools
+      cBuildTools
+      rsync
       vmMemory
       remoteBuilds
       linger

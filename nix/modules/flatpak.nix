@@ -1,18 +1,18 @@
-{inputs, ...}: {
-  flake.nixosModules.flatpak = {pkgs, ...}: {
-    imports = [inputs.nix-flatpak.nixosModules.nix-flatpak];
+{
+  inputs,
+  self,
+  ...
+}: {
+  flake.nixosModules.flatpak = {
+    imports = [
+      inputs.nix-flatpak.nixosModules.nix-flatpak
+      self.nixosModules.xdgPortal
+    ];
 
     services.flatpak = {
       enable = true;
 
       update.auto.enable = true;
-    };
-
-    xdg.portal = {
-      enable = true;
-      config.common.default = "*";
-      extraPortals = [pkgs.xdg-desktop-portal-gtk];
-      xdgOpenUsePortal = true;
     };
   };
 }

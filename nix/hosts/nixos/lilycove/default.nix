@@ -97,6 +97,7 @@
       avahi
       fwupd
       networkmanager
+      wifi
       btrfsScrub
       tuned
       swap
@@ -113,6 +114,7 @@
       steamHardware
       appimage
       flatpak
+      xdgPortal
       pipewire
       printing
       upower

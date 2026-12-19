@@ -22,19 +22,7 @@
 
         users.aly = {
           description = "Aly Raffauf";
-          extraGroups = [
-            "cdrom"
-            "dialout"
-            "docker"
-            "libvirtd"
-            "lp"
-            "networkmanager"
-            "plugdev"
-            "scanner"
-            "transmission"
-            "video"
-            "wheel"
-          ];
+          extraGroups = ["wheel"] ++ lib.optional config.networking.networkmanager.enable "networkmanager";
           group = "aly";
           hashedPasswordFile = config.sops.secrets.aly-password.path;
           home = "/home/aly";

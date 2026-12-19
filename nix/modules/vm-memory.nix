@@ -1,27 +1,12 @@
-{
+_: {
   flake.nixosModules.vmMemory = {
     config,
     lib,
     ...
   }: {
-    documentation.man.cache = {
-      # NixOS enables the man-db cache by default; disable it to save VM RAM.
-      enable = lib.mkForce false;
-      generateAtRuntime = false;
-    };
-
-    # Keep Nix downloads and store retention tight on 8 GiB / 150 GiB VMs.
-    nix = {
-      gc.options = lib.mkIf (config.nix.gc.automatic or false) "--delete-older-than 3d";
-      settings = {
-        download-buffer-size = 128 * 1024 * 1024;
-        keep-outputs = false;
-      };
-    };
-
     systemd.oomd.enableUserSlices = true;
 
-    # Keep SSH, Tailscale, and the user session manager alive under heavy agent memory pressure
+    # Keep SSH, Tailscale, and user sessions alive under memory pressure
     # without pinning excess cold page cache, and keep background Comin deploys within VM RAM.
     systemd.services = lib.mkMerge [
       (lib.mkIf (config.services.comin.enable or false) {
@@ -53,15 +38,15 @@
     systemd.slices.user.sliceConfig.MemoryLow = "1G";
 
     systemd.units = {
-      "system.slice.d/90-t3code-protect.conf".text = ''
+      "system.slice.d/90-vm-memory-protect.conf".text = ''
         [Slice]
         MemoryLow=192M
       '';
-      "user-1000.slice.d/90-t3code-protect.conf".text = ''
+      "user-.slice.d/90-vm-memory-protect.conf".text = ''
         [Slice]
         MemoryLow=1G
       '';
-      "user@1000.service.d/90-t3code-protect.conf".text = ''
+      "user@.service.d/90-vm-memory-protect.conf".text = ''
         [Service]
         ManagedOOMPreference=avoid
         MemoryLow=1G
