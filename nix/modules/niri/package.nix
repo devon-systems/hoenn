@@ -3,8 +3,12 @@
   lib,
   ...
 }: {
-  perSystem = {pkgs, ...}: {
-    packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux (let
+  perSystem = {
+    pkgs,
+    system,
+    ...
+  }: {
+    packages = lib.optionalAttrs (lib.hasSuffix "-linux" system) (let
       commonConfig = pkgs.writeText "niri-common-config.kdl" (builtins.readFile ./config.kdl);
 
       mkNiri = {

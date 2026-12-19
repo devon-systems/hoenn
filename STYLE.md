@@ -101,7 +101,7 @@ Declare rather than lump. Do not create shared profile modules, `_module.args.fe
 
 ## Packages, checks, and Kubernetes layout
 
-- Define exported packages in `nix/packages/<name>/default.nix` under `perSystem.packages`, guarded by `lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux` or `isDarwin`.
+- Define exported packages in `nix/packages/<name>/default.nix` under `perSystem.packages`, guarded by `lib.optionalAttrs (lib.hasSuffix "-linux" system)` or `(lib.hasSuffix "-darwin" system)` so cross-platform evaluations do not force `pkgs`.
 - Store upstream versions and hashes in `sources.json` alongside `_package.nix` and `_unwrapped.nix`.
 - Wrap Nix-packaged shell tools with `pkgs.writeShellApplication` and explicit `runtimeInputs`.
 - Keep flake checks in `perSystem.checks` and domain-focused `nix/check-*.nix` files. Put formatter and linter configuration in `nix/treefmt.nix` and Rego policies in `policy/`.

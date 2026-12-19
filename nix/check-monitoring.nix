@@ -2,6 +2,7 @@
   perSystem = {
     lib,
     pkgs,
+    system,
     ...
   }: let
     hosts = lib.mapAttrs (_: host: host.config) self.nixosConfigurations;
@@ -19,7 +20,7 @@
         }) (lib.filterAttrs (name: file: file.enable && lib.hasPrefix "alloy/" name && lib.hasSuffix ".alloy" name) config.environment.etc)))
       alloyHosts;
   in {
-    checks = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+    checks = lib.optionalAttrs (lib.hasSuffix "-linux" system) {
       prometheus-rules =
         pkgs.runCommand "prometheus-rules" {
           nativeBuildInputs = [pkgs.prometheus.cli];

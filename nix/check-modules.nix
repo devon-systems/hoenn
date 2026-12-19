@@ -1,8 +1,42 @@
 {
+  config,
   inputs,
+  lib,
   self,
   ...
-}: {
+}: let
+  # Evaluate system-manager modules without makeSystemConfig's returnIfNoAssertions
+  # wrapper so checks do not force unrelated Home Manager assertions (e.g. mcp).
+  evalSystemConfig = modules:
+    inputs.nixpkgs.lib.evalModules {
+      specialArgs.nixosModulesPath = "${inputs.nixpkgs}/nixos/modules";
+      modules =
+        [
+          "${inputs.system-manager}/nix/modules"
+          (
+            moduleArgs: {
+              _module.args = {
+                utils = import "${inputs.nixpkgs}/nixos/lib/utils.nix" {
+                  inherit (moduleArgs) config lib pkgs;
+                };
+                system-manager = inputs.system-manager.packages.${moduleArgs.pkgs.stdenv.hostPlatform.system}.default;
+                userborn = null;
+              };
+            }
+          )
+        ]
+        ++ modules;
+    };
+
+  systemConfigEvals =
+    lib.mapAttrs (
+      hostName: host:
+        if config.hoenn.systemConfigModules ? ${hostName}
+        then evalSystemConfig config.hoenn.systemConfigModules.${hostName}
+        else host
+    )
+    (self.systemConfigs or {});
+in {
   perSystem = {
     lib,
     pkgs,
@@ -206,7 +240,7 @@
         prefix = "systemConfigs.${hostName}";
       in
         checkHomeUsers prefix cfg)
-      (self.systemConfigs or {}));
+      systemConfigEvals);
 
     hostDedupFailures = nixosDedupFailures ++ darwinDedupFailures ++ systemDedupFailures;
 
@@ -310,7 +344,7 @@
     referencedSopsFiles = lib.unique (lib.concatLists (
       lib.mapAttrsToList (_: host: sopsFilesFromCfg host.config) (self.nixosConfigurations or {})
       ++ lib.mapAttrsToList (_: host: sopsFilesFromCfg host.config) (self.darwinConfigurations or {})
-      ++ lib.mapAttrsToList (_: host: sopsFilesFromCfg host.config) (self.systemConfigs or {})
+      ++ lib.mapAttrsToList (_: host: sopsFilesFromCfg host.config) systemConfigEvals
       ++ lib.mapAttrsToList (_: home: sopsFilesFromCfg home.config) (self.homeConfigurations or {})
     ));
 

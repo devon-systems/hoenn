@@ -3,11 +3,15 @@
   lib,
   ...
 }: {
-  perSystem = {pkgs, ...}: let
-    patchedSway = inputs.dvnpkgs.packages.${pkgs.stdenv.hostPlatform.system}.sway;
-    swayValidator = patchedSway.override {withBaseWrapper = false;};
-  in {
-    packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+  perSystem = {
+    pkgs,
+    system,
+    ...
+  }: {
+    packages = lib.optionalAttrs (lib.hasSuffix "-linux" system) (let
+      patchedSway = inputs.dvnpkgs.packages.${system}.sway;
+      swayValidator = patchedSway.override {withBaseWrapper = false;};
+    in {
       sway = inputs.nix-wrapper-modules.lib.wrapPackage (
         {
           config,
@@ -56,6 +60,6 @@
           passthru.providedSessions = patchedSway.passthru.providedSessions;
         }
       );
-    };
+    });
   };
 }

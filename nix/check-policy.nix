@@ -2,8 +2,10 @@
   perSystem = {
     lib,
     pkgs,
+    system,
     ...
   }: let
+    isLinux = lib.hasSuffix "-linux" system;
     activeHosts = lib.sort builtins.lessThan (lib.unique (
       builtins.attrNames (self.nixosConfigurations or {})
       ++ builtins.attrNames (self.darwinConfigurations or {})
@@ -115,7 +117,7 @@
       pkgs.runCommand "ci-policy" {
         nativeBuildInputs =
           [pkgs.conftest]
-          ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.zizmor;
+          ++ lib.optional isLinux pkgs.zizmor;
         ciData = builtins.toJSON {ci = ciHosts;};
         passAsFile = ["ciData"];
       } ''
@@ -123,7 +125,7 @@
         cp "$ciDataPath" "$TMPDIR/ci.json"
         conftest verify --policy policy/ci
         conftest test --combine --policy policy/ci --data "$TMPDIR/ci.json" .github/workflows/*.yml
-        ${lib.optionalString pkgs.stdenv.hostPlatform.isLinux "zizmor --offline .github/workflows"}
+        ${lib.optionalString isLinux "zizmor --offline .github/workflows"}
         touch "$out"
       '';
 
