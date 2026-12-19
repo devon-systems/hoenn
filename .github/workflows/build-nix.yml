@@ -9,8 +9,10 @@ name: build-nix
       - .github/workflows/build-nix.yml
       - flake.lock
       - flake.nix
+      - keys/**
       - nix/**
       - scripts/ci-plan.py
+      - secrets/**
   workflow_dispatch:
     inputs:
       force:
@@ -29,13 +31,28 @@ env:
   NIX_CONFIG: |
     access-tokens = github.com=${{ github.token }}
     accept-flake-config = true
+    connect-timeout = 5
+    download-buffer-size = 268435456
+    fallback = true
+    http-connections = 64
+    max-substitution-jobs = 32
 
 jobs:
   plan:
-    name: Plan devShell build
+    name: Plan Nix builds
     runs-on: ubuntu-latest
     outputs:
-      default: ${{ steps.plan.outputs.default || 'false' }}
+      devshell: ${{ steps.plan.outputs.devshell || 'false' }}
+      dewford: ${{ steps.plan.outputs.dewford || 'false' }}
+      fallarbor: ${{ steps.plan.outputs.fallarbor || 'false' }}
+      fortree: ${{ steps.plan.outputs.fortree || 'false' }}
+      lavaridge: ${{ steps.plan.outputs.lavaridge || 'false' }}
+      lilycove: ${{ steps.plan.outputs.lilycove || 'false' }}
+      mauville: ${{ steps.plan.outputs.mauville || 'false' }}
+      oldale: ${{ steps.plan.outputs.oldale || 'false' }}
+      petalburg: ${{ steps.plan.outputs.petalburg || 'false' }}
+      rustboro: ${{ steps.plan.outputs.rustboro || 'false' }}
+      verdanturf: ${{ steps.plan.outputs.verdanturf || 'false' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,13 +79,15 @@ jobs:
             flake.nix \
             flake.lock \
             nix/ \
+            secrets/ \
+            keys/ \
             scripts/ci-plan.py \
             .github/workflows/build-nix.yml)
           if [[ -n "$changed" ]]; then
             echo "eval=true" >> "$GITHUB_OUTPUT"
           else
             echo "eval=false" >> "$GITHUB_OUTPUT"
-            echo "Skipped devShell evaluation (no Nix or workflow changes)." >> "$GITHUB_STEP_SUMMARY"
+            echo "Skipped Nix build planning (no Nix, secret, key, or workflow changes)." >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Install Nix
         if: steps.paths.outputs.eval == 'true'
@@ -84,7 +103,16 @@ jobs:
           key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
           restore-keys: |
             nix-inputs-v2-
-      - name: Select uncached devShell build
+      - name: Cache Nix eval cache
+        if: steps.paths.outputs.eval == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/nix/eval-cache-v*
+          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
+          restore-keys: |
+            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+            nix-eval-v1-${{ runner.os }}-
+      - name: Select uncached Nix builds
         id: plan
         if: steps.paths.outputs.eval == 'true'
         env:
@@ -98,13 +126,18 @@ jobs:
           elif [[ -n "$BASE_SHA" ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
             args+=(--base "$BASE_SHA" --workflow .github/workflows/build-nix.yml)
           fi
-          python3 scripts/ci-plan.py devshell "${args[@]}" \
+          python3 scripts/ci-plan.py all "${args[@]}" \
             --github-output "$GITHUB_OUTPUT" \
             --summary "$GITHUB_STEP_SUMMARY"
 
-  build-devShell-default:
+  build-linux-vms:
+    name: Build Linux VMs, system-manager, and devShell
     needs: plan
-    if: needs.plan.outputs.default == 'true'
+    if: >-
+      needs.plan.outputs.dewford == 'true' ||
+      needs.plan.outputs.oldale == 'true' ||
+      needs.plan.outputs.rustboro == 'true' ||
+      needs.plan.outputs.devshell == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -124,11 +157,254 @@ jobs:
           key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
           restore-keys: |
             nix-inputs-v2-
+      - name: Cache Nix eval cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/nix/eval-cache-v*
+          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
+          restore-keys: |
+            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+            nix-eval-v1-${{ runner.os }}-
       - name: Cachix
         uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
         continue-on-error: true
         with:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           name: alyraffauf
-      - name: Build devShell default
-        run: nix build --no-update-lock-file --print-out-paths .#devShells.x86_64-linux.default
+      - name: Build selected Linux targets
+        env:
+          BUILD_DEWFORD: ${{ needs.plan.outputs.dewford }}
+          BUILD_OLDALE: ${{ needs.plan.outputs.oldale }}
+          BUILD_RUSTBORO: ${{ needs.plan.outputs.rustboro }}
+          BUILD_DEVSHELL: ${{ needs.plan.outputs.devshell }}
+        run: |
+          set -euo pipefail
+          targets=()
+          if [[ "$BUILD_DEWFORD" == "true" ]]; then
+            targets+=(.#nixosConfigurations.dewford.config.system.build.toplevel)
+          fi
+          if [[ "$BUILD_OLDALE" == "true" ]]; then
+            targets+=(.#nixosConfigurations.oldale.config.system.build.toplevel)
+          fi
+          if [[ "$BUILD_RUSTBORO" == "true" ]]; then
+            targets+=(.#systemConfigs.rustboro)
+          fi
+          if [[ "$BUILD_DEVSHELL" == "true" ]]; then
+            targets+=(.#devShells.x86_64-linux.default)
+          fi
+          nix build --no-update-lock-file --print-out-paths "${targets[@]}"
+
+  build-linux-servers:
+    name: Build Linux servers
+    needs:
+      - plan
+      - build-linux-vms
+    if: >-
+      always() && !cancelled() &&
+      needs.plan.result == 'success' &&
+      (needs.build-linux-vms.result == 'success' || needs.build-linux-vms.result == 'skipped') &&
+      (needs.plan.outputs.mauville == 'true' || needs.plan.outputs.petalburg == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
+      - name: Cache Nix eval cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/nix/eval-cache-v*
+          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
+          restore-keys: |
+            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+            nix-eval-v1-${{ runner.os }}-
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build selected server hosts
+        env:
+          BUILD_MAUVILLE: ${{ needs.plan.outputs.mauville }}
+          BUILD_PETALBURG: ${{ needs.plan.outputs.petalburg }}
+        run: |
+          set -euo pipefail
+          targets=()
+          if [[ "$BUILD_MAUVILLE" == "true" ]]; then
+            targets+=(.#nixosConfigurations.mauville.config.system.build.toplevel)
+          fi
+          if [[ "$BUILD_PETALBURG" == "true" ]]; then
+            targets+=(.#nixosConfigurations.petalburg.config.system.build.toplevel)
+          fi
+          nix build --no-update-lock-file --print-out-paths "${targets[@]}"
+
+  build-lilycove:
+    name: Build lilycove
+    needs:
+      - plan
+      - build-linux-vms
+    if: >-
+      always() && !cancelled() &&
+      needs.plan.result == 'success' &&
+      (needs.build-linux-vms.result == 'success' || needs.build-linux-vms.result == 'skipped') &&
+      needs.plan.outputs.lilycove == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
+      - name: Cache Nix eval cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/nix/eval-cache-v*
+          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
+          restore-keys: |
+            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+            nix-eval-v1-${{ runner.os }}-
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build NixOS host
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          .#nixosConfigurations.lilycove.config.system.build.toplevel
+
+  build-lavaridge:
+    name: Build lavaridge
+    needs:
+      - plan
+      - build-linux-vms
+      - build-lilycove
+    if: >-
+      always() && !cancelled() &&
+      needs.plan.result == 'success' &&
+      (needs.build-linux-vms.result == 'success' || needs.build-linux-vms.result == 'skipped') &&
+      (needs.build-lilycove.result == 'success' || needs.build-lilycove.result == 'skipped') &&
+      needs.plan.outputs.lavaridge == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
+      - name: Cache Nix eval cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/nix/eval-cache-v*
+          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
+          restore-keys: |
+            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+            nix-eval-v1-${{ runner.os }}-
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build NixOS host
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          .#nixosConfigurations.lavaridge.config.system.build.toplevel
+
+  build-darwin:
+    name: Build Darwin hosts
+    needs: plan
+    if: >-
+      needs.plan.outputs.fallarbor == 'true' ||
+      needs.plan.outputs.fortree == 'true' ||
+      needs.plan.outputs.verdanturf == 'true'
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Cache Nix flake inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
+            ~/.cache/nix/tarball-cache-v2
+            ~/.cache/nix/gitv3
+          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
+          restore-keys: |
+            nix-inputs-v2-
+      - name: Cache Nix eval cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/nix/eval-cache-v*
+          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
+          restore-keys: |
+            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+            nix-eval-v1-${{ runner.os }}-
+      - name: Cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        continue-on-error: true
+        with:
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          name: alyraffauf
+      - name: Build selected Darwin hosts
+        env:
+          BUILD_FALLARBOR: ${{ needs.plan.outputs.fallarbor }}
+          BUILD_FORTREE: ${{ needs.plan.outputs.fortree }}
+          BUILD_VERDANTURF: ${{ needs.plan.outputs.verdanturf }}
+        run: |
+          set -euo pipefail
+          targets=()
+          if [[ "$BUILD_FALLARBOR" == "true" ]]; then
+            targets+=(.#darwinConfigurations.fallarbor.config.system.build.toplevel)
+          fi
+          if [[ "$BUILD_FORTREE" == "true" ]]; then
+            targets+=(.#darwinConfigurations.fortree.config.system.build.toplevel)
+          fi
+          if [[ "$BUILD_VERDANTURF" == "true" ]]; then
+            targets+=(.#darwinConfigurations.verdanturf.config.system.build.toplevel)
+          fi
+          nix build --no-update-lock-file --print-out-paths "${targets[@]}"
