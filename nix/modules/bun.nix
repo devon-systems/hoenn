@@ -7,6 +7,8 @@ _: {
   }: let
     bun = config.programs.bun;
   in {
+    key = "hoenn.homeModules.bun";
+
     options.programs.bun.packages = lib.mkOption {
       type = lib.types.listOf lib.types.nonEmptyStr;
       default = [];

@@ -1,7 +1,9 @@
 {self, ...}: let
-  module = {config, ...}: let
+  module = hostImports: {config, ...}: let
     sopsFile = self.lib.repoFile "secrets/syncthing-${config.networking.hostName}.yaml";
   in {
+    imports = hostImports;
+
     sops.secrets = {
       syncthing-cert = {
         inherit sopsFile;
@@ -27,7 +29,13 @@
   };
 in {
   flake = {
-    nixosModules.syncthing = module;
-    darwinModules.syncthing = module;
+    nixosModules.syncthing = module [
+      self.nixosModules.homeManager
+      self.nixosModules.sops
+    ];
+    darwinModules.syncthing = module [
+      self.darwinModules.homeManager
+      self.darwinModules.sops
+    ];
   };
 }

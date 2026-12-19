@@ -1,4 +1,4 @@
-_: {
+{self, ...}: {
   flake = {
     homeModules.grokBot = {
       lib,
@@ -11,6 +11,8 @@ _: {
       };
       inherit (pkgs.stdenv.hostPlatform) system;
     in {
+      imports = [self.homeModules.appherder];
+
       # Name=Grok Bot in the AppImage desktop file, so the managed name is grok_bot.
       programs.appherder = lib.mkIf (builtins.hasAttr system feedArch) {
         enable = true;

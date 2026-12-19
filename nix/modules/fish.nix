@@ -1,11 +1,12 @@
 _: let
-  module = {
+  module = key: {
+    inherit key;
     programs.fish.enable = true;
   };
 in {
   flake = {
-    nixosModules.fish = module;
-    darwinModules.fish = module;
+    nixosModules.fish = module "hoenn.nixosModules.fish";
+    darwinModules.fish = module "hoenn.darwinModules.fish";
 
     homeModules.fish = {
       programs.fish = {

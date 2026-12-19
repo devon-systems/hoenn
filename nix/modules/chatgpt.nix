@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake = {
     homeModules.chatgpt = {
       lib,
@@ -9,6 +9,7 @@
     };
 
     darwinModules.chatgpt = {
+      imports = [self.darwinModules.homebrew];
       homebrew.casks = ["chatgpt"];
     };
   };

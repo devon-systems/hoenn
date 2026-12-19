@@ -1,9 +1,10 @@
-_: {
-  flake.homeModules.opencode = {
-    config,
-    self,
-    ...
-  }: {
+{self, ...}: {
+  flake.homeModules.opencode = {config, ...}: {
+    imports = [
+      self.homeModules.bun
+      self.homeModules.sops
+    ];
+
     programs.bun.packages = ["@opencode/cli@latest"];
 
     sops.secrets.openwebui = {

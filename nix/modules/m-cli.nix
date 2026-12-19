@@ -1,3 +1,6 @@
-{
-  flake.darwinModules.mCli.homebrew.brews = ["m-cli"];
+{self, ...}: {
+  flake.darwinModules.mCli = {
+    imports = [self.darwinModules.homebrew];
+    homebrew.brews = ["m-cli"];
+  };
 }

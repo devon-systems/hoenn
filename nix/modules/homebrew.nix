@@ -5,6 +5,7 @@ _: {
       HOMEBREW_CLEANUP_PERIODIC_FULL_DAYS = "14";
     };
   in {
+    key = "hoenn.darwinModules.homebrew";
     environment.variables = cleanupEnv;
 
     homebrew = {

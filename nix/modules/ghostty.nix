@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake = {
     homeModules.ghostty = {
       pkgs,
@@ -30,6 +30,7 @@
     };
 
     darwinModules.ghostty = {
+      imports = [self.darwinModules.homebrew];
       homebrew.casks = ["ghostty"];
     };
   };

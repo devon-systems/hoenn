@@ -1,4 +1,4 @@
-_: {
+{self, ...}: {
   flake = {
     homeModules.t3code = {
       config,
@@ -12,6 +12,8 @@ _: {
       };
       inherit (pkgs.stdenv.hostPlatform) system;
     in {
+      imports = [self.homeModules.appherder];
+
       programs.appherder = lib.mkIf (builtins.hasAttr system appImageArch) {
         enable = true;
 
@@ -29,6 +31,7 @@ _: {
       };
     };
     darwinModules.t3code = {
+      imports = [self.darwinModules.homebrew];
       homebrew.casks = ["t3-code"];
     };
   };

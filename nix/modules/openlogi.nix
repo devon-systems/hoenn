@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake = {
     nixosModules.openlogi = {
       config,
@@ -21,6 +21,7 @@
     };
 
     darwinModules.openlogi = {
+      imports = [self.darwinModules.homebrew];
       homebrew.casks = ["openlogi"];
     };
   };

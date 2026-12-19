@@ -1,11 +1,15 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake = {
-    darwinModules.wireguardHoenn = {
-      config,
-      self,
-      ...
-    }: {
-      imports = [inputs.wg-hoenn.darwinModules.default];
+    darwinModules.wireguardHoenn = {config, ...}: {
+      key = "hoenn.darwinModules.wireguardHoenn";
+      imports = [
+        inputs.wg-hoenn.darwinModules.default
+        self.darwinModules.sops
+      ];
 
       sops.secrets.wireguard-hoenn-private = {
         sopsFile = self.lib.repoFile "secrets/wireguard-hoenn.yaml";
@@ -13,12 +17,12 @@
       };
       wg-hoenn.privateKeyFile = config.sops.secrets.wireguard-hoenn-private.path;
     };
-    nixosModules.wireguardHoenn = {
-      config,
-      self,
-      ...
-    }: {
-      imports = [inputs.wg-hoenn.nixosModules.client];
+    nixosModules.wireguardHoenn = {config, ...}: {
+      key = "hoenn.nixosModules.wireguardHoenn";
+      imports = [
+        inputs.wg-hoenn.nixosModules.client
+        self.nixosModules.sops
+      ];
       sops.secrets.wireguard-hoenn-private = {
         sopsFile = self.lib.repoFile "secrets/wireguard-hoenn.yaml";
         key = config.wg-hoenn.nodeName;

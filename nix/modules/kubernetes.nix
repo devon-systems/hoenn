@@ -1,10 +1,11 @@
-_: {
+{self, ...}: {
   flake.homeModules.kubernetes = {
     config,
     pkgs,
-    self,
     ...
   }: {
+    imports = [self.homeModules.sops];
+
     sops.secrets = {
       kube-hoenn = {
         key = "";

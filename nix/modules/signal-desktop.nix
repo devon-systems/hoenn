@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake = {
     homeModules.signalDesktop = {
       lib,
@@ -9,6 +9,7 @@
     };
 
     darwinModules.signalDesktop = {
+      imports = [self.darwinModules.homebrew];
       homebrew.casks = ["signal"];
     };
   };

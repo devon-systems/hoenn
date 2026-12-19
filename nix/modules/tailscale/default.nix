@@ -1,4 +1,4 @@
-_: {
+{self, ...}: {
   flake = {
     darwinModules.tailscale = {
       networking = {
@@ -18,9 +18,10 @@ _: {
     nixosModules.tailscale = {
       config,
       lib,
-      self,
       ...
     }: {
+      imports = [self.nixosModules.sops];
+
       networking.firewall = {
         allowedUDPPorts = [config.services.tailscale.port];
         trustedInterfaces = [config.services.tailscale.interfaceName];

@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake = {
     nixosModules.helium = {
       imports = [inputs.helium-browser.nixosModules.default];
@@ -7,6 +11,7 @@
     };
 
     darwinModules.helium = {
+      imports = [self.darwinModules.homebrew];
       homebrew.casks = ["helium-browser"];
     };
   };

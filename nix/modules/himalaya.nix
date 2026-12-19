@@ -1,10 +1,11 @@
-_: {
+{self, ...}: {
   flake.homeModules.himalaya = {
     config,
     pkgs,
-    self,
     ...
   }: {
+    imports = [self.homeModules.sops];
+
     sops.secrets = {
       fastmail.sopsFile = self.lib.repoFile "secrets/aly-himalaya.yaml";
       gmail.sopsFile = self.lib.repoFile "secrets/aly-himalaya.yaml";

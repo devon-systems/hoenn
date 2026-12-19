@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake = {
     homeModules.slack = {
       lib,
@@ -9,6 +9,7 @@
     };
 
     darwinModules.slack = {
+      imports = [self.darwinModules.homebrew];
       homebrew.casks = ["slack"];
     };
   };

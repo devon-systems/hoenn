@@ -1,4 +1,4 @@
-_: {
+{self, ...}: {
   flake = {
     homeModules.orca = {
       lib,
@@ -11,6 +11,8 @@ _: {
       };
       inherit (pkgs.stdenv.hostPlatform) system;
     in {
+      imports = [self.homeModules.appherder];
+
       programs.appherder = lib.mkIf (builtins.hasAttr system appImagePattern) {
         enable = true;
 

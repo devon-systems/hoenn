@@ -1,3 +1,6 @@
-{
-  flake.darwinModules.podman.homebrew.brews = ["podman"];
+{self, ...}: {
+  flake.darwinModules.podman = {
+    imports = [self.darwinModules.homebrew];
+    homebrew.brews = ["podman"];
+  };
 }

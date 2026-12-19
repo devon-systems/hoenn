@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake = {
     nixosModules.zen = {pkgs, ...}: {
       environment.systemPackages = [
@@ -16,6 +20,7 @@
     };
 
     darwinModules.zen = {
+      imports = [self.darwinModules.homebrew];
       homebrew.casks = ["zen"];
     };
   };

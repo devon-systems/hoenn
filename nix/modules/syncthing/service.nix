@@ -16,6 +16,8 @@ _: {
         };
       };
   in {
+    key = "hoenn.homeModules.syncthing.service";
+
     config = mkIf cfg.enable {
       assertions = [
         {

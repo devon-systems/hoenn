@@ -77,6 +77,8 @@ _: {
         };
       });
   in {
+    key = "hoenn.homeModules.syncthing.options";
+
     options.hoenn.syncthing = {
       enable = mkEnableOption "Syncthing with Hoenn's shared folders";
 
