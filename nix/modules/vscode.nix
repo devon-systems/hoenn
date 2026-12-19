@@ -1,9 +1,11 @@
-_: {
+{self, ...}: {
   flake.homeModules.vscode = {
     lib,
     pkgs,
     ...
   }: {
+    imports = [self.homeModules.mcp];
+
     home.packages = with pkgs; [alejandra nixd];
 
     programs.vscode = {

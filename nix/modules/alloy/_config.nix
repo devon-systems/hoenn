@@ -1,6 +1,7 @@
 {
   hostName,
   isLinux,
+  smartctlEnabled ? false,
   cominPort ? null,
   server ? "mauville.hoenn",
 }: let
@@ -150,55 +151,62 @@ in
   )
   + (
     if isLinux
-    then ''
-      prometheus.scrape "smartctl" {
-        targets = [{
-          __address__ = "127.0.0.1:9633",
-          instance    = "${hostName}",
-          host        = "${hostName}",
-          os          = "linux",
-        }]
-        job_name        = "smartctl"
-        scrape_interval = "60s"
-        scrape_timeout  = "30s"
-        forward_to      = [prometheus.remote_write.mauville.receiver]
-      }
+    then
+      (
+        if smartctlEnabled
+        then ''
+          prometheus.scrape "smartctl" {
+            targets = [{
+              __address__ = "127.0.0.1:9633",
+              instance    = "${hostName}",
+              host        = "${hostName}",
+              os          = "linux",
+            }]
+            job_name        = "smartctl"
+            scrape_interval = "60s"
+            scrape_timeout  = "30s"
+            forward_to      = [prometheus.remote_write.mauville.receiver]
+          }
+        ''
+        else ""
+      )
+      + ''
 
-      loki.relabel "journal" {
-        forward_to = []
-        rule {
-          source_labels = ["__journal__systemd_unit"]
-          target_label  = "unit"
+          loki.relabel "journal" {
+          forward_to = []
+          rule {
+            source_labels = ["__journal__systemd_unit"]
+            target_label  = "unit"
+          }
+          rule {
+            source_labels = ["__journal__systemd_unit"]
+            regex         = "(comin|observability-canary)[.]service"
+            target_label  = "service"
+            replacement   = "$1"
+          }
+          rule {
+            source_labels = ["__journal__systemd_user_unit"]
+            target_label  = "user_unit"
+          }
+          rule {
+            source_labels = ["__journal_priority_keyword"]
+            target_label  = "level"
+          }
         }
-        rule {
-          source_labels = ["__journal__systemd_unit"]
-          regex         = "(comin|observability-canary)[.]service"
-          target_label  = "service"
-          replacement   = "$1"
-        }
-        rule {
-          source_labels = ["__journal__systemd_user_unit"]
-          target_label  = "user_unit"
-        }
-        rule {
-          source_labels = ["__journal_priority_keyword"]
-          target_label  = "level"
-        }
-      }
 
-      loki.source.journal "desktop" {
-        forward_to    = [loki.process.redact.receiver]
-        relabel_rules = loki.relabel.journal.rules
-        max_age       = "720h"
-        labels        = {
-          job  = "systemd-journal",
-          host = "${hostName}",
-          node = "${hostName}",
-          cluster = "hoenn",
-          os   = "linux",
+        loki.source.journal "desktop" {
+          forward_to    = [loki.process.redact.receiver]
+          relabel_rules = loki.relabel.journal.rules
+          max_age       = "720h"
+          labels        = {
+            job  = "systemd-journal",
+            host = "${hostName}",
+            node = "${hostName}",
+            cluster = "hoenn",
+            os   = "linux",
+          }
         }
-      }
-    ''
+      ''
     else
       ''
         local.file_match "system" {

@@ -1,5 +1,11 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake.homeModules.antigravityCli = {pkgs, ...}: {
+    imports = [self.homeModules.mcp];
+
     programs.antigravity-cli = {
       enable = true;
       enableMcpIntegration = true;

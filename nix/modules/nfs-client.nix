@@ -1,4 +1,4 @@
-_: {
+{self, ...}: {
   flake.nixosModules.nfsClient = {pkgs, ...}: let
     nfsOptions = [
       "default"
@@ -22,6 +22,8 @@ _: {
       options = nfsOptions;
     };
   in {
+    imports = [self.nixosModules.tailscale];
+
     environment.systemPackages = [pkgs.nfs-utils];
 
     fileSystems = {

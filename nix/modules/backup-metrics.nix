@@ -1,4 +1,8 @@
-{inputs, ...}: let
+{
+  inputs,
+  self,
+  ...
+}: let
   backupReporter = pkgs:
     inputs.dvnpkgs.packages.${pkgs.stdenv.hostPlatform.system}.backup-metrics;
 in {
@@ -13,6 +17,8 @@ in {
     reporter = backupReporter pkgs;
     command = "${lib.getExe reporter} --directory ${directory} --scope system --owner root --file-prefix backup-";
   in {
+    imports = [self.nixosModules.alloy];
+
     systemd.services = lib.mkMerge [
       # Report after the complete unit, including Restic's cleanup commands.
       (lib.mapAttrs' (job: _:

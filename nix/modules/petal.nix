@@ -1,6 +1,13 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake.homeModules.petal = {
-    imports = [inputs.petal.homeManagerModules.default];
+    imports = [
+      inputs.petal.homeManagerModules.default
+      self.homeModules.mcp
+    ];
 
     programs.petal = {
       enable = true;

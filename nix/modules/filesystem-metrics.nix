@@ -1,5 +1,11 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake.nixosModules.filesystemMetrics = {pkgs, ...}: {
+    imports = [self.nixosModules.alloy];
+
     systemd.services.hoenn-btrfs-metrics = {
       description = "Publish Btrfs scrub results and device error counters";
       wantedBy = ["multi-user.target"];

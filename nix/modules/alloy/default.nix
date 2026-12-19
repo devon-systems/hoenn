@@ -1,8 +1,15 @@
-{lib, ...}: let
+{
+  lib,
+  self,
+  ...
+}: let
   alloyConfig = import ./_config.nix;
 in {
   flake = {
     nixosModules.alloy = {config, ...}: {
+      key = "hoenn.nixosModules.alloy";
+      imports = [self.nixosModules.wireguardHoenn];
+
       services.alloy = {
         enable = true;
         extraFlags = [
@@ -14,6 +21,7 @@ in {
       environment.etc."alloy/config.alloy".text = alloyConfig {
         hostName = config.networking.hostName;
         isLinux = true;
+        smartctlEnabled = config.services.prometheus.exporters.smartctl.enable or false;
         cominPort =
           if config.services.comin.enable or false
           then config.services.comin.exporter.port
@@ -40,6 +48,8 @@ in {
           else null;
       });
     in {
+      imports = [self.darwinModules.tailscale];
+
       launchd.daemons.alloy = {
         script = ''
           /bin/mkdir -p /var/lib/alloy

@@ -1,6 +1,7 @@
 _: {
   flake = {
     nixosModules.nix = {lib, ...}: {
+      key = "hoenn.nixosModules.nix";
       nix.daemonCPUSchedPolicy = "idle";
 
       nix.settings = {
@@ -87,6 +88,8 @@ _: {
       lib,
       ...
     }: {
+      key = "hoenn.darwinModules.nix";
+
       options.hoenn.nix.gcMaxAge = lib.mkOption {
         type = lib.types.nonEmptyStr;
         default = "14d";

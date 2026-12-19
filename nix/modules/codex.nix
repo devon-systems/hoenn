@@ -1,6 +1,9 @@
 {self, ...}: {
   flake.homeModules.codex = {
-    imports = [self.homeModules.bun];
+    imports = [
+      self.homeModules.bun
+      self.homeModules.mcp
+    ];
 
     programs.bun.packages = ["@openai/codex@latest"];
 

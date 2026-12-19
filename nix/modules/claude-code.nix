@@ -1,6 +1,9 @@
 {self, ...}: {
   flake.homeModules.claudeCode = {
-    imports = [self.homeModules.bun];
+    imports = [
+      self.homeModules.bun
+      self.homeModules.mcp
+    ];
 
     programs.bun.packages = ["@anthropic-ai/claude-code@latest"];
 

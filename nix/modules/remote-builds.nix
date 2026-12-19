@@ -57,6 +57,8 @@ in {
     nixosModules.remoteBuilds = {config, ...}: let
       remote = remoteBuilders config.networking.hostName;
     in {
+      imports = [self.nixosModules.tailscale];
+
       nix.distributedBuilds = true;
       nix.settings.builders-use-substitutes = true;
 
@@ -77,6 +79,11 @@ in {
     darwinModules.remoteBuilds = {config, ...}: let
       remote = darwinRemoteBuilders config.networking.hostName;
     in {
+      imports = [
+        self.darwinModules.nix
+        self.darwinModules.tailscale
+      ];
+
       # Determinate manages Nix on macOS (nix.enable = false), so write
       # /etc/nix/machines directly; Nix reads it via the default builders setting.
       environment.etc."nix/machines" = lib.mkIf (remote != []) {

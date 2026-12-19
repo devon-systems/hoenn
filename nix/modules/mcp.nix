@@ -4,6 +4,8 @@
     pkgs,
     ...
   }: {
+    key = "hoenn.homeModules.mcp";
+
     programs.mcp = {
       enable = true;
 

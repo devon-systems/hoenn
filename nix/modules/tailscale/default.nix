@@ -1,6 +1,8 @@
 {self, ...}: {
   flake = {
     darwinModules.tailscale = {
+      key = "hoenn.darwinModules.tailscale.default";
+
       networking = {
         knownNetworkServices = [
           "Wi-Fi"
@@ -20,6 +22,7 @@
       lib,
       ...
     }: {
+      key = "hoenn.nixosModules.tailscale";
       imports = [self.nixosModules.sops];
 
       networking.firewall = {

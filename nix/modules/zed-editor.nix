@@ -1,5 +1,7 @@
-_: {
+{self, ...}: {
   flake.homeModules.zedEditor = {pkgs, ...}: {
+    imports = [self.homeModules.mcp];
+
     programs.zed-editor = {
       enable = true;
       enableMcpIntegration = true;

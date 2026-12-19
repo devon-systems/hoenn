@@ -9,6 +9,8 @@ _: {
     cargoHome = config.home.sessionVariables.CARGO_HOME or "${config.home.homeDirectory}/.cargo";
     installRoot = config.home.sessionVariables.CARGO_INSTALL_ROOT or (cargo.settings.install.root or cargoHome);
   in {
+    key = "hoenn.homeModules.cargo";
+
     options.programs.cargo.packages = lib.mkOption {
       type = lib.types.listOf lib.types.nonEmptyStr;
       default = [];

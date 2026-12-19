@@ -19,13 +19,20 @@ in {
     nixosModules.homeManager = module "hoenn.nixosModules.homeManager" inputs.home-manager.nixosModules.home-manager;
     darwinModules.homeManager = module "hoenn.darwinModules.homeManager" inputs.home-manager.darwinModules.home-manager;
     systemModules.homeManager = {
+      config,
+      lib,
+      ...
+    }: {
+      key = "hoenn.systemModules.homeManager";
       imports = [inputs.home-manager.nixosModules.home-manager];
 
       # The activation login shell needs Ubuntu's profile tools and native Nix.
-      systemd.services.home-manager-aly.path = [
-        "/usr"
-        "/nix/var/nix/profiles/default"
-      ];
+      systemd.services = lib.mkIf ((config.home-manager.users or {}) ? aly) {
+        home-manager-aly.path = [
+          "/usr"
+          "/nix/var/nix/profiles/default"
+        ];
+      };
 
       home-manager = {
         useGlobalPkgs = true;

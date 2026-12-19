@@ -2,6 +2,7 @@
   flake.homeModules.opencode = {config, ...}: {
     imports = [
       self.homeModules.bun
+      self.homeModules.mcp
       self.homeModules.sops
     ];
 

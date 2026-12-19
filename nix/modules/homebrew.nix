@@ -1,4 +1,4 @@
-_: {
+{self, ...}: {
   flake.darwinModules.homebrew = let
     cleanupEnv = {
       HOMEBREW_CLEANUP_MAX_AGE_DAYS = "30";
@@ -54,6 +54,8 @@ _: {
       pathsToLink = ["/bin"];
     };
   in {
+    imports = [self.nixosModules.nixLd];
+
     options.hoenn.features.homebrew = {
       user = lib.mkOption {
         type = lib.types.str;
@@ -90,67 +92,63 @@ _: {
         fish_add_path ${brewPrefix}/bin ${brewPrefix}/sbin
       '';
 
-      programs.nix-ld = {
-        enable = true;
-
-        libraries = with pkgs; [
-          alsa-lib
-          at-spi2-atk
-          at-spi2-core
-          atk
-          bash
-          cairo
-          cups
-          curl
-          dbus
-          expat
-          fontconfig
-          freetype
-          fuse3
-          gdk-pixbuf
-          glib
-          gtk3
-          icu
-          libGL
-          libappindicator-gtk3
-          libdrm
-          libgcrypt
-          libglvnd
-          libnotify
-          libpulseaudio
-          libsecret
-          libunwind
-          libusb1
-          libuuid
-          libx11
-          libxcb
-          libxcomposite
-          libxcursor
-          libxdamage
-          libxext
-          libxfixes
-          libgbm
-          libxi
-          libxkbcommon
-          libxkbfile
-          libxrandr
-          libxrender
-          libxscrnsaver
-          libxshmfence
-          libxtst
-          mesa
-          nspr
-          nss
-          openssl
-          pango
-          pipewire
-          stdenv.cc.cc
-          systemd
-          vulkan-loader
-          wayland
-          zlib
-        ];
-      };
+      programs.nix-ld.libraries = with pkgs; [
+        alsa-lib
+        at-spi2-atk
+        at-spi2-core
+        atk
+        bash
+        cairo
+        cups
+        curl
+        dbus
+        expat
+        fontconfig
+        freetype
+        fuse3
+        gdk-pixbuf
+        glib
+        gtk3
+        icu
+        libGL
+        libappindicator-gtk3
+        libdrm
+        libgcrypt
+        libglvnd
+        libnotify
+        libpulseaudio
+        libsecret
+        libunwind
+        libusb1
+        libuuid
+        libx11
+        libxcb
+        libxcomposite
+        libxcursor
+        libxdamage
+        libxext
+        libxfixes
+        libgbm
+        libxi
+        libxkbcommon
+        libxkbfile
+        libxrandr
+        libxrender
+        libxscrnsaver
+        libxshmfence
+        libxtst
+        mesa
+        nspr
+        nss
+        openssl
+        pango
+        pipewire
+        stdenv.cc.cc
+        systemd
+        vulkan-loader
+        wayland
+        zlib
+      ];
 
       system.activationScripts.linuxbrew = {
         deps = ["users"];

@@ -11,6 +11,8 @@ _: {
       chmod +x "$out/bin/tailscaled"
     '';
   in {
+    key = "hoenn.darwinModules.tailscale.darwin";
+
     services.tailscale.package = import ../_darwin-local-daemon.nix {
       inherit pkgs package executable directory;
       name = "tailscaled";

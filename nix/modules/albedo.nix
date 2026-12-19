@@ -1,8 +1,15 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake.homeModules.albedo = let
     lavaridgeUrl = "http://lavaridge.narwhal-snapper.ts.net:13305/api/v1";
   in {
-    imports = [inputs.albedo.homeModules.default];
+    imports = [
+      inputs.albedo.homeModules.default
+      self.homeModules.mcp
+    ];
 
     programs.albedo.enable = true;
 

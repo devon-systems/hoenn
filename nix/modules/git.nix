@@ -1,5 +1,7 @@
-_: {
+{self, ...}: {
   flake.homeModules.git = {pkgs, ...}: {
+    imports = [self.homeModules.tg];
+
     programs.delta = {
       enable = true;
       enableGitIntegration = true;
