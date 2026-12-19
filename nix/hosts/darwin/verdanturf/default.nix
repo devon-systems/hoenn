@@ -16,8 +16,6 @@
       antigravityCli
       astral
       bun
-      cargo
-      claudeCode
       codex
       homeManager
       direnv
@@ -28,42 +26,30 @@
       fzf
       gh
       git
-      go
       herdr
       htop
       sops
-      kubernetes
       lazygit
       mcp
-      neovim
+      neovimLight
       nixYourShell
       npm
-      opencode
-      petal
       rbw
       ripgrep
       shellTools
       skills
       starship
-      t3codeCli
       tg
-      tmux
       zoxide
       nh
-      appherder
       chatgpt
       ghostty
       grokBot
       orca
-      signalDesktop
       slack
       switchyard
-      t3code
       vesktop
-      vicinae
-      vscode
       zedEditor
-      himalaya
     ];
   };
 
@@ -78,9 +64,7 @@
       sops
       chatgpt
       ghostty
-      helium
       openlogi
-      signalDesktop
       slack
       t3code
       zen
