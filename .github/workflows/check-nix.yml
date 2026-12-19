@@ -51,7 +51,7 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          changed=$(git diff --name-only "$PR_BASE" HEAD -- . ':!*.md' ':!**/*.md' ':!_img/**')
+          changed=$(git diff --name-only "$PR_BASE" HEAD -- . ':(exclude)*.md' ':(exclude)_img/')
           if [[ -n "$changed" ]]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
