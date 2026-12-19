@@ -48,7 +48,6 @@
       shellTools
       skills
       starship
-      t3codeCli
       tg
       tmux
       zoxide
@@ -58,7 +57,6 @@
       ghostty
       grokBot
       orca
-      signalDesktop
       slack
       switchyard
       t3code

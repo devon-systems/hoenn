@@ -36,7 +36,7 @@
         kubernetes
         lazygit
         mcp
-        neovim
+        neovimLight
         nixYourShell
         npm
         opencode
@@ -46,7 +46,6 @@
         shellTools
         skills
         starship
-        t3codeCli
         tg
         tmux
         zoxide

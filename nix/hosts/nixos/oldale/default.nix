@@ -35,7 +35,6 @@
       kubernetes
       lazygit
       mcp
-      neovim
       nixYourShell
       npm
       opencode

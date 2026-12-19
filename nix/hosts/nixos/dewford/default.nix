@@ -35,7 +35,7 @@
       kubernetes
       lazygit
       mcp
-      neovim
+      neovimLight
       nixYourShell
       npm
       opencode
@@ -50,7 +50,6 @@
       tmux
       zoxide
       nh
-      neovimLight
     ];
   };
 

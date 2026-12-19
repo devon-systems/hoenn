@@ -57,7 +57,6 @@
       ghostty
       grokBot
       orca
-      signalDesktop
       slack
       switchyard
       t3code
@@ -65,7 +64,6 @@
       vicinae
       vscode
       zedEditor
-      himalaya
     ];
 
     imports = with self.nixosModules; [

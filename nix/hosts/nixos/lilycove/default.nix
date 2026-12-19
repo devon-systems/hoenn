@@ -29,7 +29,7 @@
       kubernetes
       lazygit
       mcp
-      neovim
+      neovimLight
       nixYourShell
       npm
       opencode
@@ -39,7 +39,6 @@
       shellTools
       skills
       starship
-      t3codeCli
       tg
       tmux
       zoxide
@@ -48,8 +47,6 @@
       chatgpt
       ghostty
       grokBot
-      orca
-      signalDesktop
       slack
       switchyard
       t3code
@@ -57,7 +54,6 @@
       vicinae
       vscode
       zedEditor
-      himalaya
     ];
   };
 

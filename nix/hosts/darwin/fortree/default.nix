@@ -45,7 +45,6 @@
       shellTools
       skills
       starship
-      t3codeCli
       tg
       tmux
       zoxide
