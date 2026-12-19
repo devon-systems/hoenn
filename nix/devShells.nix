@@ -7,6 +7,8 @@ _: {
     devShells.default = pkgs.mkShell {
       packages = [
         inputs'.blzrd.packages.blzrd
+        inputs'.dvnpkgs.packages.dvn-k8s
+        inputs'.dvnpkgs.packages.dvn-sops
         pkgs.age
         pkgs.fluxcd
         pkgs.git

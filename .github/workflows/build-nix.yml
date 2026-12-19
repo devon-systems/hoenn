@@ -9,6 +9,7 @@ name: build-nix
       - .github/workflows/build-nix.yml
       - flake.lock
       - flake.nix
+      - scripts/ci-paths.py
       - keys/**
       - nix/**
       - scripts/ci-plan.py
@@ -66,29 +67,19 @@ jobs:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           FORCE: ${{ inputs.force || false }}
         run: |
-          set -euo pipefail
-          if [[ "$FORCE" == "true" || "$EVENT_NAME" != "pull_request" || -z "$PR_BASE" ]]; then
-            echo "eval=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if ! git fetch --no-tags --depth=1 origin "$PR_BASE" 2>/dev/null; then
-            echo "eval=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          changed=$(git diff --name-only "$PR_BASE" HEAD -- \
+          python3 scripts/ci-paths.py \
+            --output-key eval \
+            --label 'Nix build planning' \
+            --skip-reason 'no Nix, secret, key, or workflow changes' \
+            -- \
             flake.nix \
             flake.lock \
             nix/ \
             secrets/ \
             keys/ \
+            scripts/ci-paths.py \
             scripts/ci-plan.py \
-            .github/workflows/build-nix.yml)
-          if [[ -n "$changed" ]]; then
-            echo "eval=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "eval=false" >> "$GITHUB_OUTPUT"
-            echo "Skipped Nix build planning (no Nix, secret, key, or workflow changes)." >> "$GITHUB_STEP_SUMMARY"
-          fi
+            .github/workflows/build-nix.yml
       - name: Install Nix
         if: steps.paths.outputs.eval == 'true'
         uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23

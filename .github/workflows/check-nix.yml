@@ -42,22 +42,14 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          set -euo pipefail
-          if [[ "$EVENT_NAME" != "pull_request" || -z "$PR_BASE" ]]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if ! git fetch --no-tags --depth=1 origin "$PR_BASE" 2>/dev/null; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          changed=$(git diff --name-only "$PR_BASE" HEAD -- . ':(exclude)*.md' ':(exclude)_img/')
-          if [[ -n "$changed" ]]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Skipped flake checks (Markdown or image changes only)." >> "$GITHUB_STEP_SUMMARY"
-          fi
+          python3 scripts/ci-paths.py \
+            --output-key run \
+            --label 'flake checks' \
+            --skip-reason 'Markdown or image changes only' \
+            -- \
+            . \
+            ':(exclude)*.md' \
+            ':(exclude)_img/'
       - name: Install Nix
         if: steps.paths.outputs.run == 'true'
         uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23

@@ -53,9 +53,17 @@ has_pull_request_trigger(contents) if {
 	"pull_request" in triggers
 }
 
+step_checks_paths(step) if {
+	contains(object.get(step, "run", ""), "scripts/ci-paths.py")
+}
+
+step_checks_paths(step) if {
+	contains(object.get(step, "run", ""), "git diff --name-only")
+}
+
 job_has_path_check(job) if {
 	some step in object.get(job, "steps", [])
-	contains(object.get(step, "run", ""), "git diff --name-only")
+	step_checks_paths(step)
 }
 
 job_needs_set(job) := {need | some need in job.needs} if {
@@ -69,7 +77,7 @@ job_needs_set(job) := {job.needs} if {
 nix_install_gated_in_job(job) if {
 	steps := object.get(job, "steps", [])
 	some check_idx, check_step in steps
-	contains(object.get(check_step, "run", ""), "git diff --name-only")
+	step_checks_paths(check_step)
 	some install_idx, install_step in steps
 	startswith(object.get(install_step, "uses", ""), "DeterminateSystems/nix-installer-action@")
 	check_idx < install_idx

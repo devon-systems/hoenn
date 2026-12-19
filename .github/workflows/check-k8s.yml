@@ -9,6 +9,7 @@ name: check-k8s
       - .github/workflows/check-k8s.yml
       - flake.lock
       - flake.nix
+      - scripts/ci-paths.py
       - k8s/**
       - nix/check-k8s.nix
   workflow_dispatch: {}
@@ -49,34 +50,19 @@ jobs:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
         run: |
-          set -euo pipefail
-          base=""
-          if [[ "$EVENT_NAME" == "pull_request" && -n "$PR_BASE" ]]; then
-            base="$PR_BASE"
-          elif [[ "$EVENT_NAME" == "push" && -n "$PUSH_BEFORE" && "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]]; then
-            base="$PUSH_BEFORE"
-          fi
-          if [[ -z "$base" ]] || ! git fetch --no-tags --depth=1 origin "$base" 2>/dev/null; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Running check-k8s (no comparable base commit)." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          changed=$(git diff --name-only "$base" HEAD -- \
+          python3 scripts/ci-paths.py \
+            --output-key run \
+            --label 'check-k8s' \
+            --skip-reason 'no Kubernetes or flake input changes' \
+            --check-push \
+            --list-changed \
+            -- \
             k8s/ \
             flake.nix \
             flake.lock \
             nix/check-k8s.nix \
-            .github/workflows/check-k8s.yml)
-          if [[ -n "$changed" ]]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            {
-              echo "Running check-k8s for changed paths:"
-              echo "$changed" | sed 's/^/- `/' | sed 's/$/`/'
-            } >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Skipped check-k8s (no Kubernetes or flake input changes)." >> "$GITHUB_STEP_SUMMARY"
-          fi
+            scripts/ci-paths.py \
+            .github/workflows/check-k8s.yml
 
   check-k8s:
     needs: changes
