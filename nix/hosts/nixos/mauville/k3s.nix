@@ -31,11 +31,15 @@ in {
       pruneOpts = ["--keep-daily 7" "--keep-weekly 4" "--keep-monthly 12"];
       rcloneConfigFile = config.sops.secrets.rclone-b2.path;
       timerConfig = {
+        FixedRandomDelay = true;
         OnCalendar = "daily";
         Persistent = true;
         RandomizedDelaySec = "3h";
       };
     };
+
+    # Avoid snapshotting etcd while k3s is restarting during a switch.
+    systemd.services.restic-backups-k3s.after = ["k3s.service"];
 
     services.restic.backups.k3s-local-path = {
       paths = ["/var/lib/rancher/k3s/storage" "/mnt/Storage/terrarium"];
