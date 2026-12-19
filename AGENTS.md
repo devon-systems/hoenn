@@ -7,7 +7,7 @@ Hoenn configures personal machines with NixOS, nix-darwin, Home Manager, and sys
 - Maintenance tools: `scripts/`
 - Host secrets: `secrets/`; Kubernetes secrets: `k8s/secrets/`; public SOPS recipients: `keys/`
 
-`flake.nix` imports Nix files under `nix/`. Keep platform implementations together under the same feature name. Select features in each host's `default.nix`.
+`flake.nix` imports Nix files under `nix/`. Keep platform implementations together under the same feature name. Select features in each host's `default.nix`. Follow [`STYLE.md`](STYLE.md) for architecture, Nix module design, and repository style.
 
 Mauville runs the k3s server. Internal cluster traffic uses Hoenn WireGuard. Flux manages household services in `k8s/`. See `docs/kubernetes.md` for bootstrap, operations, and updates.
 
