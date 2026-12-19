@@ -75,6 +75,7 @@
       incusGuest
       devTools
       vmMemory
+      remoteBuilds
       linger
       docker
       oldale
