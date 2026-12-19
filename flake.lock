@@ -32,11 +32,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797570518,
-        "narHash": "sha256-2aEjhdbyp+DJN8hjx77hVNpwVFDQcd5ZFgPTKHd4qZ0=",
+        "lastModified": 1797626203,
+        "narHash": "sha256-bthWPQYYbncf4jWloM3Ht0gNqGleX808lXEbs6d7fqI=",
         "ref": "main",
-        "rev": "a0b916a774fb517e0cc2fe144b3d84b5b87f7c71",
-        "revCount": 4823,
+        "rev": "43cba4bb6789577ce82bfcefcc8a337358606e78",
+        "revCount": 4827,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
@@ -254,11 +254,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795807883,
-        "narHash": "sha256-Jm+0p2s2UQpOBs6VcCh0+le43AwbavNg/wQUDyC+ngk=",
+        "lastModified": 1797655873,
+        "narHash": "sha256-9br5hu+hYHTa9gf8k4oUX+Zy5U68Crbgsdewirq6uUc=",
         "owner": "alyraffauf",
         "repo": "blzrd",
-        "rev": "36e7a73a92f8cba363f609b26b47b210398bac21",
+        "rev": "c5f6a0ae9d801de3b479e09503dd895ffe1d8671",
         "type": "github"
       },
       "original": {
@@ -539,11 +539,11 @@
         "uv2nix": "uv2nix_2"
       },
       "locked": {
-        "lastModified": 1797315803,
-        "narHash": "sha256-PVqfJK4HJb3f22aHcS40z9C0qzzr+BmLZlIE8TemQEY=",
+        "lastModified": 1797649678,
+        "narHash": "sha256-/z1jUsKnWh8rUuapKzKln/XObppYoFJuiop7cnkMMNs=",
         "owner": "devon-systems",
         "repo": "dvnpkgs",
-        "rev": "bb622809059ad4b31b5973cdd15964a0fcd8c98c",
+        "rev": "9e328b18e800cac2d78988a17e5d7563776e49d8",
         "type": "github"
       },
       "original": {
@@ -1168,11 +1168,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797519174,
-        "narHash": "sha256-Udxm9R4F2FGZHZj6xGcEOGFhpZh9qHBOAFd82Um/tmY=",
+        "lastModified": 1797604894,
+        "narHash": "sha256-gfy0WLkhKqyWZ35ar75zTik7xpjmbXxo1ZGZ1Xa2Rjk=",
         "owner": "oxcl",
         "repo": "nix-flake-helium-browser",
-        "rev": "81975f35db51b9eada15fa515158d01dc06310d5",
+        "rev": "9db24f88937943a467cf628b225264df0947555b",
         "type": "github"
       },
       "original": {
@@ -1209,11 +1209,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797414674,
-        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
+        "lastModified": 1797631142,
+        "narHash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
+        "rev": "6249d08823f93dc35cb6fdfaeab58acce9de216a",
         "type": "github"
       },
       "original": {
@@ -1365,11 +1365,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797575222,
-        "narHash": "sha256-1eJ/zJMx6BCLiOOa3lARjYCdCuYdCVzQfoimg0XJK+M=",
+        "lastModified": 1797654968,
+        "narHash": "sha256-h08YA2cjM8vuHrilpfy0pElgF+sleyO4tg/0AeLjbFE=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "3d6255d718dd9b524da748c34378cb5c4a875e3b",
+        "rev": "556c16fbbf65fad13c359d1009e64dab0f280e8d",
         "type": "github"
       },
       "original": {
@@ -2354,35 +2354,6 @@
         "type": "github"
       }
     },
-    "pyproject-build-systems_3": {
-      "inputs": {
-        "nixpkgs": [
-          "tg",
-          "nixpkgs"
-        ],
-        "pyproject-nix": [
-          "tg",
-          "pyproject-nix"
-        ],
-        "uv2nix": [
-          "tg",
-          "uv2nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794012432,
-        "narHash": "sha256-zBKFTg7tEGApNt+CEKI5+WNNomD5MZqYNBr+r6/Bmdg=",
-        "owner": "pyproject-nix",
-        "repo": "build-system-pkgs",
-        "rev": "bdbc5f8dd2ad6136bb2ccecb14f6ec343965b194",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "build-system-pkgs",
-        "type": "github"
-      }
-    },
     "pyproject-nix": {
       "inputs": {
         "nixpkgs": [
@@ -2408,27 +2379,6 @@
       "inputs": {
         "nixpkgs": [
           "dvnpkgs",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793820880,
-        "narHash": "sha256-NUMabnvaL/0Ah9WM9pBMXEp+dQjMSYjezZ/fNjXouLQ=",
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "rev": "d43f0e74444c1f266c640fc49ce6ce6fb69d33c3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "type": "github"
-      }
-    },
-    "pyproject-nix_3": {
-      "inputs": {
-        "nixpkgs": [
-          "tg",
           "nixpkgs"
         ]
       },
@@ -2695,16 +2645,16 @@
     "tg": {
       "flake": false,
       "locked": {
-        "lastModified": 1796927581,
-        "narHash": "sha256-f9jfk1e7V4NRlfeh3KVgtbYdK++hQA72FmeQJMlBLTc=",
-        "ref": "refs/tags/v0.11.0",
-        "rev": "eef2136022568791bcc31af0383cabacf96c7d95",
-        "revCount": 241,
+        "lastModified": 1797614123,
+        "narHash": "sha256-bSZQvDrLNNAJDj2T8JcylPHiF3U7lmCiNUJD1rG3W9c=",
+        "ref": "refs/tags/v0.13.0",
+        "rev": "e4c034597154419d8075dad98e8c92352815cce0",
+        "revCount": 347,
         "type": "git",
         "url": "https://tangled.org/aly.codes/tg"
       },
       "original": {
-        "ref": "refs/tags/v0.11.0",
+        "ref": "refs/tags/v0.13.0",
         "type": "git",
         "url": "https://tangled.org/aly.codes/tg"
       }
@@ -2719,19 +2669,16 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "pyproject-build-systems": "pyproject-build-systems_3",
-        "pyproject-nix": "pyproject-nix_3",
         "treefmt-nix": [
           "treefmt-nix"
-        ],
-        "uv2nix": "uv2nix_3"
+        ]
       },
       "locked": {
-        "lastModified": 1797618935,
-        "narHash": "sha256-7mPKhYfrYcLI2imPbgeaV9knnnj4W+Duj5qtTsqN7HY=",
+        "lastModified": 1797653604,
+        "narHash": "sha256-dKfe+V5wY4bAXiIW2cHmvGInHj0lI9RLVF5M17g40I8=",
         "ref": "refs/heads/master",
-        "rev": "636187f55281fa645b90d37736dd863648a2c866",
-        "revCount": 348,
+        "rev": "ab2e7ad171bd9639ccd2bc36696a64a7b7fd7a05",
+        "revCount": 378,
         "type": "git",
         "url": "https://tangled.org/aly.codes/tg"
       },
@@ -3009,31 +2956,6 @@
         "type": "github"
       }
     },
-    "uv2nix_3": {
-      "inputs": {
-        "nixpkgs": [
-          "tg",
-          "nixpkgs"
-        ],
-        "pyproject-nix": [
-          "tg",
-          "pyproject-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793272761,
-        "narHash": "sha256-3CE1CEwprYlHRlRVkXDkhqec0jjF9Cti7tdk8vVDsCM=",
-        "owner": "pyproject-nix",
-        "repo": "uv2nix",
-        "rev": "c361746c7d630d98b972378290547c8d35542a7a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "uv2nix",
-        "type": "github"
-      }
-    },
     "venvSelectorNvim": {
       "flake": false,
       "locked": {
@@ -3069,11 +2991,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797542166,
-        "narHash": "sha256-F/cLWaPKjgwZeeu3UGYEFU5rOm52uAPqfDTrDvRCGqI=",
+        "lastModified": 1797649746,
+        "narHash": "sha256-utZ0M27A6tvvPpVV3YY4qVBLi9iZJmhqp0AFgI0IjGY=",
         "owner": "devon-systems",
         "repo": "wg-hoenn",
-        "rev": "9633f899e1aba3c127435dae139da9aab88ffe92",
+        "rev": "acff2626871149f269885ce88fbf8ed19d670777",
         "type": "github"
       },
       "original": {
