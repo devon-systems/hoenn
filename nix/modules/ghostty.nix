@@ -11,7 +11,6 @@
 
         settings =
           {
-            theme = "Catppuccin Frappe";
             notify-on-command-finish = "unfocused";
             tab-inherit-working-directory = false;
             window-inherit-working-directory = false;
