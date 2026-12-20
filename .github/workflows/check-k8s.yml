@@ -22,6 +22,6 @@ concurrency:
 
 jobs:
   check:
-    uses: devon-systems/.github/.github/workflows/check-k8s.yml@de50e91b14b9298d76f2ec0b9113d0ab5703801a
+    uses: devon-systems/.github/.github/workflows/check-k8s.yml@687c2358c30b1e9a1ba397404b6f92b9e9027e20
     secrets:
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}

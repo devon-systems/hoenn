@@ -60,7 +60,7 @@ jobs:
           persist-credentials: false
       - name: Check relevant paths
         id: paths
-        uses: devon-systems/.github/actions/ci-paths@de50e91b14b9298d76f2ec0b9113d0ab5703801a
+        uses: devon-systems/.github/actions/ci-paths@687c2358c30b1e9a1ba397404b6f92b9e9027e20
         with:
           paths: |
             flake.nix
@@ -74,7 +74,7 @@ jobs:
           force: ${{ inputs.force || false }}
       - name: Setup Nix
         if: steps.paths.outputs.run == 'true'
-        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
+        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
       - name: Select uncached Nix builds
         id: plan
         if: steps.paths.outputs.run == 'true'
@@ -109,7 +109,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Setup Nix
-        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
+        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -154,7 +154,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Setup Nix
-        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
+        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -191,7 +191,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Setup Nix
-        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
+        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -218,7 +218,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Setup Nix
-        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
+        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -242,7 +242,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Setup Nix
-        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
+        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
