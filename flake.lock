@@ -319,13 +319,13 @@
       "locked": {
         "lastModified": 1797736012,
         "narHash": "sha256-BaeaXTdZfYN0/kfak4mlgZq0maHZgDTVySFhjr9jpYQ=",
-        "owner": "alyraffauf",
+        "owner": "devon-systems",
         "repo": "eevee",
         "rev": "1415f515d8536d26a6548804191b431bd01db3fb",
         "type": "github"
       },
       "original": {
-        "owner": "alyraffauf",
+        "owner": "devon-systems",
         "repo": "eevee",
         "type": "github"
       }
