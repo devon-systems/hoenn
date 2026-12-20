@@ -34,7 +34,7 @@
   in {
     checks = {
       sops-recipients = inputs.dvnpkgs.lib.hygiene.mkSopsPolicyCheck {
-        inherit lib pkgs activeHosts;
+        inherit lib pkgs self activeHosts;
         dvnSops = inputs'.dvnpkgs.packages.dvn-sops;
         root = ../.;
         flux = true;
@@ -70,6 +70,11 @@
         inherit lib pkgs;
         src = scriptsSource;
         python = pkgs.python3.withPackages (python: [python.pyyaml python.yamllint]);
+      };
+
+      renovate-config = inputs.dvnpkgs.lib.hygiene.mkRenovateCheck {
+        inherit pkgs;
+        renovateConfig = ../renovate.json;
       };
     };
   };

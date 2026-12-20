@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   check:
-    uses: devon-systems/.github/.github/workflows/check-nix.yml@687c2358c30b1e9a1ba397404b6f92b9e9027e20
+    uses: devon-systems/.github/.github/workflows/check-nix.yml@8932f4901feb8810198e89a8f561c052025ad18b
     with:
       paths: |
         .
