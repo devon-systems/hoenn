@@ -21,11 +21,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797743523,
-        "narHash": "sha256-GnzsbUNx5v5lhhUNBawwgqqJ4DanSZ2fs/9wVWw1c6U=",
+        "lastModified": 1797746221,
+        "narHash": "sha256-V66ZtGb6KM1SUHL3a5a67aKaAOYVGIzlfcc9QrMXLzU=",
         "ref": "main",
-        "rev": "17c50928064365f1f0f2d7f20eaa3c03e419d64f",
-        "revCount": 4847,
+        "rev": "cbd6b10e6555b292e3eded466413bb34737fc744",
+        "revCount": 4848,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
@@ -320,11 +320,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797747431,
-        "narHash": "sha256-kRmcqHm35KIM2HSMI3cjZQLc/w1+ipsmRS8Oez/Bm18=",
+        "lastModified": 1797749832,
+        "narHash": "sha256-Ey6Qe/ErzNO4bZH1ijxK/O4AQKaK+f94T4tVmbfejg0=",
         "owner": "devon-systems",
         "repo": "eevee",
-        "rev": "376c931d0886fabe2f55a6c0c07dca9accb82664",
+        "rev": "36f3e188315c5b604e15297789414dcfc5431c6d",
         "type": "github"
       },
       "original": {
