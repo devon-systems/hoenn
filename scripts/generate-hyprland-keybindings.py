@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from _keybindings import (  # noqa: PLC2701
+from keybindings import (
     Keybinding,
     render_sections,
     sync_reference,

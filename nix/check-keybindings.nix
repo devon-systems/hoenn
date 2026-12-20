@@ -7,7 +7,7 @@ _: {
     keybindingsSource = lib.fileset.toSource {
       root = ../.;
       fileset = lib.fileset.unions [
-        ../scripts/_keybindings.py
+        ../scripts/keybindings.py
         ../scripts/generate-hyprland-keybindings.py
         ../scripts/generate-niri-keybindings.py
         ../scripts/generate-sway-keybindings.py
