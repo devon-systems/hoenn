@@ -23,11 +23,21 @@ in {
       # Report after the complete unit, including Restic's cleanup commands.
       (lib.mapAttrs' (job: _:
           lib.nameValuePair "restic-backups-${job}" {
+            wants = ["hoenn-backup-metrics-start-${job}.service"];
+            after = ["hoenn-backup-metrics-start-${job}.service"];
             onSuccess = ["hoenn-backup-metrics-${job}.service"];
             onFailure = ["hoenn-backup-metrics-${job}.service"];
-            serviceConfig.ExecStartPre = lib.mkBefore ["-${command} --start ${lib.escapeShellArg job}"];
           })
         config.services.restic.backups)
+      (lib.listToAttrs (map (job:
+          lib.nameValuePair "hoenn-backup-metrics-start-${job}" {
+            description = "Record backup start for ${job}";
+            serviceConfig = {
+              Type = "oneshot";
+              ExecStart = "-${command} --start ${lib.escapeShellArg job}";
+            };
+          })
+        jobs))
       (lib.listToAttrs (map (job:
           lib.nameValuePair "hoenn-backup-metrics-${job}" {
             description = "Publish completed backup result for ${job}";
@@ -68,14 +78,23 @@ in {
       systemd.user.services = lib.mkMerge [
         (lib.mapAttrs' (job: _:
             lib.nameValuePair "restic-backups-${job}" {
-              # Home Manager's Restic module owns ExecStartPre.
-              Service.ExecCondition = "-${command} --start ${lib.escapeShellArg job}";
               Unit = {
+                Wants = ["hoenn-backup-metrics-start-${job}.service"];
+                After = ["hoenn-backup-metrics-start-${job}.service"];
                 OnSuccess = ["hoenn-backup-metrics-${job}.service"];
                 OnFailure = ["hoenn-backup-metrics-${job}.service"];
               };
             })
           config.services.restic.backups)
+        (lib.listToAttrs (map (job:
+            lib.nameValuePair "hoenn-backup-metrics-start-${job}" {
+              Unit.Description = "Record backup start for ${job}";
+              Service = {
+                Type = "oneshot";
+                ExecStart = "-${command} --start ${lib.escapeShellArg job}";
+              };
+            })
+          jobs))
         (lib.listToAttrs (map (job:
             lib.nameValuePair "hoenn-backup-metrics-${job}" {
               Unit.Description = "Publish completed backup result for ${job}";
