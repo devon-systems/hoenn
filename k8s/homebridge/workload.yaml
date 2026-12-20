@@ -28,7 +28,9 @@ spec:
       labels:
         app: homebridge
       annotations:
+        security.aly.codes/exception-drop-all: Homebridge s6-overlay init requires default Linux capabilities to initialize services and volume permissions.
         security.aly.codes/exception-host-network: HomeKit discovery uses Mauville's physical LAN.
+        security.aly.codes/exception-non-root: Homebridge s6-overlay entrypoint starts as root before dropping privileges.
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false

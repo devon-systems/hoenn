@@ -289,11 +289,11 @@
         "uv2nix": "uv2nix_2"
       },
       "locked": {
-        "lastModified": 1797747425,
-        "narHash": "sha256-Tzz6FtF74UMITAm36z4+QACffbiIlxREsZckh0yspM8=",
+        "lastModified": 1797750333,
+        "narHash": "sha256-uvizgaE3hOWTqP3IyVUE7P2svazuM0KRf1GtOHA94TY=",
         "owner": "devon-systems",
         "repo": "dvnpkgs",
-        "rev": "4fa9773c736b26df3895b6b84dab374fe2310d2d",
+        "rev": "5c51542b20d3fcaa856654089d22b553928a79dd",
         "type": "github"
       },
       "original": {
@@ -893,16 +893,16 @@
     },
     "nix-flatpak": {
       "locked": {
-        "lastModified": 1790428548,
-        "narHash": "sha256-OsZ/I7v3ArCrk0XOUvkiU1dFtGtE1qZTHRGjvBXIKUU=",
+        "lastModified": 1791644091,
+        "narHash": "sha256-nw4/Nzl13+A45km82FF4rXo9O7fGfXNk98UqyTRozog=",
         "owner": "gmodena",
         "repo": "nix-flatpak",
-        "rev": "f1f045fc8b35ff59f88982c1752d3f3a42ca6a61",
+        "rev": "7c7c1739cf476c2f85642f441f967cd91f479d2c",
         "type": "github"
       },
       "original": {
         "owner": "gmodena",
-        "ref": "latest",
+        "ref": "v0.8.0",
         "repo": "nix-flatpak",
         "type": "github"
       }
@@ -1697,11 +1697,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797744962,
-        "narHash": "sha256-OJGydJAq/ni+u3NmAKMAAQEyCWOJ0INVNaPK/cW9yAY=",
+        "lastModified": 1797749828,
+        "narHash": "sha256-sa33nJezECugf1A+TvHncmdJSFbgRYaiLcDvIQGAFjI=",
         "owner": "devon-systems",
         "repo": "wg-hoenn",
-        "rev": "4450f6d23c178d2dccefa9959a75b2a10f0ca5c0",
+        "rev": "6165eea8e52c524f037828b9edd6cb3c8e6de27c",
         "type": "github"
       },
       "original": {

@@ -84,7 +84,7 @@
 
     lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
 
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
 
     nix-wrapper-modules = {
       url = "github:BirdeeHub/nix-wrapper-modules";
