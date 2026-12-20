@@ -76,6 +76,13 @@
         inherit pkgs;
         renovateConfig = ../renovate.json;
       };
+
+      host-readmes = inputs.dvnpkgs.lib.hygiene.mkHostReadmesCheck {
+        inherit pkgs;
+        generateHostReadmes = inputs'.dvnpkgs.packages.generate-host-readmes;
+        root = ../.;
+        repoName = "hoenn";
+      };
     };
   };
 }
