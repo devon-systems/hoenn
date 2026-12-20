@@ -205,12 +205,10 @@ jobs:
     needs:
       - plan
       - build-linux-vms
-      - build-lilycove
     if: >-
       always() && !cancelled() &&
       needs.plan.result == 'success' &&
       (needs.build-linux-vms.result == 'success' || needs.build-linux-vms.result == 'skipped') &&
-      (needs.build-lilycove.result == 'success' || needs.build-lilycove.result == 'skipped') &&
       needs.plan.outputs.lavaridge == 'true'
     runs-on: ubuntu-latest
     steps:
