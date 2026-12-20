@@ -48,6 +48,7 @@
         extraOptions = ["rclone.program=${pkgs.rclone}/bin/rclone"];
         initialize = true;
         extraBackupArgs = ["--cleanup-cache"];
+        checkOpts = ["--with-cache" "--read-data-subset=1/30"];
         pruneOpts = ["--keep-daily 7" "--keep-weekly 4" "--keep-monthly 3"];
         timerConfig = {
           OnCalendar = schedule;

@@ -28,6 +28,7 @@ in {
       extraBackupArgs = ["--cleanup-cache"];
       initialize = true;
       passwordFile = config.sops.secrets.restic-password.path;
+      checkOpts = ["--with-cache" "--read-data-subset=1/30"];
       pruneOpts = ["--keep-daily 7" "--keep-weekly 4" "--keep-monthly 12"];
       rcloneConfigFile = config.sops.secrets.rclone-b2.path;
       timerConfig = {
@@ -47,6 +48,7 @@ in {
       extraBackupArgs = ["--cleanup-cache"];
       initialize = true;
       passwordFile = config.sops.secrets.restic-password.path;
+      checkOpts = ["--with-cache" "--read-data-subset=1/30"];
       pruneOpts = ["--keep-daily 7" "--keep-weekly 4" "--keep-monthly 12"];
       rcloneConfigFile = config.sops.secrets.rclone-b2.path;
       timerConfig = {
@@ -55,6 +57,8 @@ in {
         RandomizedDelaySec = "3h";
       };
     };
+
+    systemd.services.restic-backups-k3s-local-path.unitConfig.RequiresMountsFor = ["/mnt/Storage"];
 
     # Keep volume backups valid before the first local-path PVC is created.
     systemd.tmpfiles.rules = ["d /var/lib/rancher/k3s/storage 0755 root root -"];
