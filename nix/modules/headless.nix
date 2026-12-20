@@ -7,5 +7,15 @@ _: {
     };
 
     systemd.enableEmergencyMode = false;
+
+    # gtk+3 (via tuned) and gtk4 (via ripgrep-all -> ffmpeg -> sdl3 -> zenity) are pulled transitively.
+    system.forbiddenDependenciesRegexes = [
+      "chromium"
+      "electron"
+      "firefox"
+      "qtbase"
+      "texlive"
+      "webkitgtk"
+    ];
   };
 }
