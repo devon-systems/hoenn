@@ -11,6 +11,7 @@
         "albedo"
         "determinate"
         "dvnpkgs"
+        "eevee"
         "lanzaboote"
         "llm-agents"
         "nix-amd-ai"

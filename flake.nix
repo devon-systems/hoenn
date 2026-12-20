@@ -68,7 +68,6 @@
       url = "github:alyraffauf/eevee";
       inputs.flake-parts.follows = "flake-parts";
       inputs.import-tree.follows = "import-tree";
-      inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
