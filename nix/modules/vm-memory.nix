@@ -33,6 +33,13 @@ _: {
           OOMScoreAdjust = -900;
         };
       })
+      {
+        "user@".serviceConfig = {
+          ManagedOOMPreference = "avoid";
+          MemoryLow = "1G";
+          OOMScoreAdjust = -900;
+        };
+      }
     ];
 
     systemd.slices.user.sliceConfig.MemoryLow = "1G";
@@ -45,12 +52,6 @@ _: {
       "user-.slice.d/90-vm-memory-protect.conf".text = ''
         [Slice]
         MemoryLow=1G
-      '';
-      "user@.service.d/90-vm-memory-protect.conf".text = ''
-        [Service]
-        ManagedOOMPreference=avoid
-        MemoryLow=1G
-        OOMScoreAdjust=-900
       '';
     };
   };
