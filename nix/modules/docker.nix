@@ -23,38 +23,45 @@ _: {
 
     # Stop dockerd/containerd once idle after socket activation or scheduled pruning.
     # Bound to docker.service so the timer does not run while Docker is dormant.
-    systemd.services.docker-idle-stop = {
+    systemd.services.docker-idle-stop = let
+      dockerIdleStop = pkgs.writeShellApplication {
+        name = "docker-idle-stop";
+        runtimeInputs = [
+          config.virtualisation.docker.package
+          pkgs.gnugrep
+          pkgs.iproute2
+          pkgs.systemd
+        ];
+        text = ''
+          if ! systemctl is-active --quiet docker.service; then
+            exit 0
+          fi
+
+          if systemctl is-active --quiet docker-prune.service; then
+            exit 0
+          fi
+
+          if ss -Hx state connected | grep -Eq '(^|[[:space:]])(/var)?/run/docker\.sock([[:space:]]|$)'; then
+            exit 0
+          fi
+
+          if [ -n "$(docker ps -q)" ]; then
+            exit 0
+          fi
+
+          if [ -n "$(docker events --since 15m --until 0s)" ]; then
+            exit 0
+          fi
+
+          systemctl stop docker.service
+        '';
+      };
+    in {
       description = "Stop Docker daemon when idle";
-      path = [
-        config.virtualisation.docker.package
-        pkgs.iproute2
-      ];
-      serviceConfig.Type = "oneshot";
-      script = ''
-        set -euo pipefail
-
-        if ! systemctl is-active --quiet docker.service; then
-          exit 0
-        fi
-
-        if systemctl is-active --quiet docker-prune.service; then
-          exit 0
-        fi
-
-        if ss -Hx state connected | grep -Eq '(^|[[:space:]])(/var)?/run/docker\.sock([[:space:]]|$)'; then
-          exit 0
-        fi
-
-        if [ -n "$(docker ps -q)" ]; then
-          exit 0
-        fi
-
-        if [ -n "$(docker events --since 15m --until 0s)" ]; then
-          exit 0
-        fi
-
-        systemctl stop docker.service
-      '';
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = lib.getExe dockerIdleStop;
+      };
     };
 
     systemd.timers.docker-idle-stop = {

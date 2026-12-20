@@ -113,6 +113,7 @@ _: {
     darwinModules.nix = {
       config,
       lib,
+      pkgs,
       ...
     }: {
       key = "hoenn.darwinModules.nix";
@@ -127,18 +128,22 @@ _: {
         nix.enable = false;
 
         # Determinate manages Nix; the built-in maintenance services require nix.enable.
-        launchd.daemons.nix-maintenance = {
-          script = ''
-            set -eu
-            export PATH=/nix/var/nix/profiles/default/bin:/usr/bin:/bin:/usr/sbin:/sbin
-            printf '\nNix maintenance started: '
-            date
-            nix-collect-garbage --delete-older-than ${lib.escapeShellArg config.hoenn.nix.gcMaxAge}
-            nix-store --optimise
-            printf 'Nix maintenance completed: '
-            date
-          '';
+        launchd.daemons.nix-maintenance = let
+          nixMaintenance = pkgs.writeShellApplication {
+            name = "hoenn-nix-maintenance";
+            text = ''
+              export PATH=/nix/var/nix/profiles/default/bin:/usr/bin:/bin:/usr/sbin:/sbin
+              printf '\nNix maintenance started: '
+              date
+              nix-collect-garbage --delete-older-than ${lib.escapeShellArg config.hoenn.nix.gcMaxAge}
+              nix-store --optimise
+              printf 'Nix maintenance completed: '
+              date
+            '';
+          };
+        in {
           serviceConfig = {
+            ProgramArguments = [(lib.getExe nixMaintenance)];
             StartCalendarInterval = {
               Hour = 3;
               Minute = 0;

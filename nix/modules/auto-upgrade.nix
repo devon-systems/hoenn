@@ -37,20 +37,19 @@ in {
     darwinModules.autoUpgrade = {
       config,
       lib,
+      pkgs,
       ...
     }: let
       maxAttempts = 3;
       randomizedDelaySeconds = 45 * 60;
       retryDelaySeconds = 15 * 60;
-    in {
-      launchd.daemons.nix-darwin-upgrade = {
-        script = ''
-          set -eu
-
+      darwinUpgrade = pkgs.writeShellApplication {
+        name = "nix-darwin-upgrade";
+        text = ''
           random_delay="$(( $(/usr/bin/printf '%s' ${lib.escapeShellArg config.networking.hostName} | /usr/bin/cksum | /usr/bin/awk '{ print $1 }') % ${toString randomizedDelaySeconds} ))"
           /bin/sleep "$random_delay"
 
-          for attempt in $(/usr/bin/jot 1 ${toString maxAttempts}); do
+          for ((attempt = 1; attempt <= ${toString maxAttempts}; attempt++)); do
             if ${config.system.build.darwin-rebuild}/bin/darwin-rebuild switch --accept-flake-config --flake ${lib.escapeShellArg "github:devon-systems/hoenn#${config.networking.hostName}"} --refresh; then
               exit 0
             fi
@@ -62,8 +61,11 @@ in {
 
           exit 1
         '';
-
+      };
+    in {
+      launchd.daemons.nix-darwin-upgrade = {
         serviceConfig = {
+          ProgramArguments = [(lib.getExe darwinUpgrade)];
           ProcessType = "Background";
           RunAtLoad = false;
           StandardErrorPath = "/var/log/nix-darwin-upgrade.log";

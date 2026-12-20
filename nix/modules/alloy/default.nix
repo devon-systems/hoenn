@@ -50,15 +50,20 @@ in {
     in {
       imports = [self.darwinModules.tailscale];
 
-      launchd.daemons.alloy = {
-        script = ''
-          /bin/mkdir -p /var/lib/alloy
-          exec ${lib.getExe pkgs.grafana-alloy} run ${configuration} \
-            --storage.path=/var/lib/alloy \
-            --server.http.listen-addr=127.0.0.1:12345 \
-            --disable-reporting
-        '';
+      launchd.daemons.alloy = let
+        alloyRunner = pkgs.writeShellApplication {
+          name = "alloy-darwin-run";
+          text = ''
+            /bin/mkdir -p /var/lib/alloy
+            exec ${lib.getExe pkgs.grafana-alloy} run ${configuration} \
+              --storage.path=/var/lib/alloy \
+              --server.http.listen-addr=127.0.0.1:12345 \
+              --disable-reporting
+          '';
+        };
+      in {
         serviceConfig = {
+          ProgramArguments = [(lib.getExe alloyRunner)];
           KeepAlive = true;
           RunAtLoad = true;
           ProcessType = "Background";
