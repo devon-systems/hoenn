@@ -9,7 +9,6 @@ name: build-nix
       - .github/workflows/build-nix.yml
       - flake.lock
       - flake.nix
-      - scripts/ci-paths.py
       - keys/**
       - nix/**
       - secrets/**
@@ -61,49 +60,24 @@ jobs:
           persist-credentials: false
       - name: Check relevant paths
         id: paths
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          FORCE: ${{ inputs.force || false }}
-        run: |
-          python3 scripts/ci-paths.py \
-            --output-key eval \
-            --label 'Nix build planning' \
-            --skip-reason 'no Nix, secret, key, or workflow changes' \
-            -- \
-            flake.nix \
-            flake.lock \
-            nix/ \
-            secrets/ \
-            keys/ \
-            scripts/ci-paths.py \
+        uses: devon-systems/.github/actions/ci-paths@de50e91b14b9298d76f2ec0b9113d0ab5703801a
+        with:
+          paths: |
+            flake.nix
+            flake.lock
+            nix/
+            secrets/
+            keys/
             .github/workflows/build-nix.yml
-      - name: Install Nix
-        if: steps.paths.outputs.eval == 'true'
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-      - name: Cache Nix flake inputs
-        if: steps.paths.outputs.eval == 'true'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
-            ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/gitv3
-          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
-          restore-keys: |
-            nix-inputs-v2-
-      - name: Cache Nix eval cache
-        if: steps.paths.outputs.eval == 'true'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/nix/eval-cache-v*
-          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
-          restore-keys: |
-            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
-            nix-eval-v1-${{ runner.os }}-
+          label: Nix build planning
+          skip-reason: no Nix, secret, key, or workflow changes
+          force: ${{ inputs.force || false }}
+      - name: Setup Nix
+        if: steps.paths.outputs.run == 'true'
+        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
       - name: Select uncached Nix builds
         id: plan
-        if: steps.paths.outputs.eval == 'true'
+        if: steps.paths.outputs.run == 'true'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           FORCE: ${{ inputs.force || false }}
@@ -134,32 +108,11 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-      - name: Cache Nix flake inputs
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Setup Nix
+        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
         with:
-          path: |
-            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
-            ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/gitv3
-          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
-          restore-keys: |
-            nix-inputs-v2-
-      - name: Cache Nix eval cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/nix/eval-cache-v*
-          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
-          restore-keys: |
-            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
-            nix-eval-v1-${{ runner.os }}-
-      - name: Cachix
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        continue-on-error: true
-        with:
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          name: alyraffauf
+          cachix-name: alyraffauf
+          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Build selected Linux targets
         env:
           BUILD_DEWFORD: ${{ needs.plan.outputs.dewford }}
@@ -200,32 +153,11 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-      - name: Cache Nix flake inputs
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Setup Nix
+        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
         with:
-          path: |
-            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
-            ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/gitv3
-          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
-          restore-keys: |
-            nix-inputs-v2-
-      - name: Cache Nix eval cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/nix/eval-cache-v*
-          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
-          restore-keys: |
-            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
-            nix-eval-v1-${{ runner.os }}-
-      - name: Cachix
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        continue-on-error: true
-        with:
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          name: alyraffauf
+          cachix-name: alyraffauf
+          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Build selected server hosts
         env:
           BUILD_MAUVILLE: ${{ needs.plan.outputs.mauville }}
@@ -258,32 +190,11 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-      - name: Cache Nix flake inputs
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Setup Nix
+        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
         with:
-          path: |
-            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
-            ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/gitv3
-          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
-          restore-keys: |
-            nix-inputs-v2-
-      - name: Cache Nix eval cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/nix/eval-cache-v*
-          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
-          restore-keys: |
-            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
-            nix-eval-v1-${{ runner.os }}-
-      - name: Cachix
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        continue-on-error: true
-        with:
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          name: alyraffauf
+          cachix-name: alyraffauf
+          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Build NixOS host
         run: >-
           nix build --no-update-lock-file --print-out-paths
@@ -308,32 +219,11 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-      - name: Cache Nix flake inputs
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Setup Nix
+        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
         with:
-          path: |
-            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
-            ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/gitv3
-          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
-          restore-keys: |
-            nix-inputs-v2-
-      - name: Cache Nix eval cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/nix/eval-cache-v*
-          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
-          restore-keys: |
-            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
-            nix-eval-v1-${{ runner.os }}-
-      - name: Cachix
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        continue-on-error: true
-        with:
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          name: alyraffauf
+          cachix-name: alyraffauf
+          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Build NixOS host
         run: >-
           nix build --no-update-lock-file --print-out-paths
@@ -353,32 +243,11 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-      - name: Cache Nix flake inputs
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Setup Nix
+        uses: devon-systems/.github/actions/setup-nix@de50e91b14b9298d76f2ec0b9113d0ab5703801a
         with:
-          path: |
-            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
-            ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/gitv3
-          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
-          restore-keys: |
-            nix-inputs-v2-
-      - name: Cache Nix eval cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/nix/eval-cache-v*
-          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
-          restore-keys: |
-            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
-            nix-eval-v1-${{ runner.os }}-
-      - name: Cachix
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        continue-on-error: true
-        with:
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          name: alyraffauf
+          cachix-name: alyraffauf
+          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Build selected Darwin hosts
         env:
           BUILD_FALLARBOR: ${{ needs.plan.outputs.fallarbor }}

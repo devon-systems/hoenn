@@ -9,7 +9,6 @@ name: check-k8s
       - .github/workflows/check-k8s.yml
       - flake.lock
       - flake.nix
-      - scripts/ci-paths.py
       - k8s/**
       - nix/check-k8s.nix
   workflow_dispatch: {}
@@ -21,84 +20,8 @@ concurrency:
   cancel-in-progress: true
   group: ${{ github.workflow }}-${{ github.ref }}
 
-env:
-  NIX_CONFIG: |
-    access-tokens = github.com=${{ github.token }}
-    accept-flake-config = true
-    connect-timeout = 5
-    download-buffer-size = 268435456
-    fallback = true
-    http-connections = 64
-    max-substitution-jobs = 32
-
 jobs:
-  changes:
-    name: Detect Kubernetes changes
-    runs-on: ubuntu-latest
-    outputs:
-      run: ${{ steps.filter.outputs.run }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-      - name: Check relevant paths
-        id: filter
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
-        run: |
-          python3 scripts/ci-paths.py \
-            --output-key run \
-            --label 'check-k8s' \
-            --skip-reason 'no Kubernetes or flake input changes' \
-            --check-push \
-            --list-changed \
-            -- \
-            k8s/ \
-            flake.nix \
-            flake.lock \
-            nix/check-k8s.nix \
-            scripts/ci-paths.py \
-            .github/workflows/check-k8s.yml
-
-  check-k8s:
-    needs: changes
-    if: needs.changes.outputs.run == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-      - name: Cache Nix flake inputs
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.cache/nix/tarball-cache-detsys-v1.sqlite*
-            ~/.cache/nix/tarball-cache-v2
-            ~/.cache/nix/gitv3
-          key: nix-inputs-v2-${{ hashFiles('flake.lock') }}
-          restore-keys: |
-            nix-inputs-v2-
-      - name: Cache Nix eval cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/nix/eval-cache-v*
-          key: nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'nix/**') }}
-          restore-keys: |
-            nix-eval-v1-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
-            nix-eval-v1-${{ runner.os }}-
-      - name: Cachix
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        continue-on-error: true
-        with:
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          name: alyraffauf
-      - name: Render and validate Kubernetes resources
-        run: nix run --no-update-lock-file .#check-k8s
+  check:
+    uses: devon-systems/.github/.github/workflows/check-k8s.yml@de50e91b14b9298d76f2ec0b9113d0ab5703801a
+    secrets:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
