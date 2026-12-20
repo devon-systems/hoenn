@@ -138,14 +138,10 @@ jobs:
 
   build-linux-servers:
     name: Build Linux servers
-    needs:
-      - plan
-      - build-linux-vms
+    needs: plan
     if: >-
-      always() && !cancelled() &&
-      needs.plan.result == 'success' &&
-      (needs.build-linux-vms.result == 'success' || needs.build-linux-vms.result == 'skipped') &&
-      (needs.plan.outputs.mauville == 'true' || needs.plan.outputs.petalburg == 'true')
+      needs.plan.outputs.mauville == 'true' ||
+      needs.plan.outputs.petalburg == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -175,14 +171,8 @@ jobs:
 
   build-lilycove:
     name: Build lilycove
-    needs:
-      - plan
-      - build-linux-vms
-    if: >-
-      always() && !cancelled() &&
-      needs.plan.result == 'success' &&
-      (needs.build-linux-vms.result == 'success' || needs.build-linux-vms.result == 'skipped') &&
-      needs.plan.outputs.lilycove == 'true'
+    needs: plan
+    if: needs.plan.outputs.lilycove == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -202,14 +192,8 @@ jobs:
 
   build-lavaridge:
     name: Build lavaridge
-    needs:
-      - plan
-      - build-linux-vms
-    if: >-
-      always() && !cancelled() &&
-      needs.plan.result == 'success' &&
-      (needs.build-linux-vms.result == 'success' || needs.build-linux-vms.result == 'skipped') &&
-      needs.plan.outputs.lavaridge == 'true'
+    needs: plan
+    if: needs.plan.outputs.lavaridge == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
