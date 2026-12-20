@@ -1,5 +1,5 @@
 _: {
   flake.nixosModules.lavaridge = {pkgs, ...}: {
-    environment.systemPackages = [pkgs.nvtopPackages.amd];
+    environment.systemPackages = [pkgs.nvtop];
   };
 }
