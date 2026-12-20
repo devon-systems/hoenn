@@ -30,6 +30,7 @@ env:
   NIX_CONFIG: |
     access-tokens = github.com=${{ github.token }}
     accept-flake-config = true
+    allow-import-from-derivation = false
     connect-timeout = 5
     download-buffer-size = 268435456
     fallback = true
@@ -40,6 +41,7 @@ jobs:
   plan:
     name: Plan Nix builds
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       devshell: ${{ steps.plan.outputs.devshell || 'false' }}
       dewford: ${{ steps.plan.outputs.dewford || 'false' }}
@@ -60,7 +62,7 @@ jobs:
           persist-credentials: false
       - name: Check relevant paths
         id: paths
-        uses: devon-systems/.github/actions/ci-paths@687c2358c30b1e9a1ba397404b6f92b9e9027e20
+        uses: devon-systems/.github/actions/ci-paths@8932f4901feb8810198e89a8f561c052025ad18b
         with:
           paths: |
             flake.nix
@@ -74,7 +76,7 @@ jobs:
           force: ${{ inputs.force || false }}
       - name: Setup Nix
         if: steps.paths.outputs.run == 'true'
-        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
+        uses: devon-systems/.github/actions/setup-nix@8932f4901feb8810198e89a8f561c052025ad18b
       - name: Select uncached Nix builds
         id: plan
         if: steps.paths.outputs.run == 'true'
@@ -102,6 +104,7 @@ jobs:
       needs.plan.outputs.rustboro == 'true' ||
       needs.plan.outputs.devshell == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -109,7 +112,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Setup Nix
-        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
+        uses: devon-systems/.github/actions/setup-nix@8932f4901feb8810198e89a8f561c052025ad18b
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -143,6 +146,7 @@ jobs:
       needs.plan.outputs.mauville == 'true' ||
       needs.plan.outputs.petalburg == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -150,7 +154,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Setup Nix
-        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
+        uses: devon-systems/.github/actions/setup-nix@8932f4901feb8810198e89a8f561c052025ad18b
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -174,6 +178,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.lilycove == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -181,7 +186,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Setup Nix
-        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
+        uses: devon-systems/.github/actions/setup-nix@8932f4901feb8810198e89a8f561c052025ad18b
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -195,6 +200,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.lavaridge == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -202,7 +208,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Setup Nix
-        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
+        uses: devon-systems/.github/actions/setup-nix@8932f4901feb8810198e89a8f561c052025ad18b
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -219,6 +225,7 @@ jobs:
       needs.plan.outputs.fortree == 'true' ||
       needs.plan.outputs.verdanturf == 'true'
     runs-on: macos-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -226,7 +233,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Setup Nix
-        uses: devon-systems/.github/actions/setup-nix@687c2358c30b1e9a1ba397404b6f92b9e9027e20
+        uses: devon-systems/.github/actions/setup-nix@8932f4901feb8810198e89a8f561c052025ad18b
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
