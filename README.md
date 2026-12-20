@@ -50,8 +50,7 @@ scripts/              Maintenance tools
 ```
 
 `flake.nix` recursively imports the Nix files under `nix/`. Kubernetes secrets
-live in `k8s/secrets/`. See [`STYLE.md`](STYLE.md) for repository architecture
-and style conventions.
+live in `k8s/secrets/`.
 
 Keep each feature's platform implementations together. For example,
 [`fish.nix`](nix/modules/fish.nix) exports `nixosModules.fish`,
