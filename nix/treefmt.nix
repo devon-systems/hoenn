@@ -8,7 +8,7 @@ _: {
   in {
     treefmt.config = {
       programs = {
-        actionlint.enable = isLinux;
+        actionlint.enable = true;
         alejandra.enable = true;
         deadnix.enable = true;
         opa.enable = isLinux;
