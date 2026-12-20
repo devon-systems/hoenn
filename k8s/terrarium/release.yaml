@@ -16,12 +16,15 @@ spec:
     createNamespace: false
     remediation:
       retries: 3
+      remediateLastFailure: true
   interval: 30m
   releaseName: terrarium
   targetNamespace: helix
   upgrade:
+    cleanupOnFail: true
     remediation:
       retries: 3
+      strategy: rollback
   values:
     image:
       tag: sha-3a4f2c075f2b26b49109dd0bf7353d26b76878bf@sha256:4a23ff313ee066f4a5b9e92ec000775e30052880cf922d2d16b6d842567af17a

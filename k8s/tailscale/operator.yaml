@@ -22,9 +22,17 @@ spec:
       version: 1.106.6
   install:
     createNamespace: false
+    remediation:
+      retries: 3
+      remediateLastFailure: true
   interval: 30m
   releaseName: tailscale-operator
   targetNamespace: tailscale
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+      strategy: rollback
   values:
     operatorConfig:
       hostname: hoenn-operator

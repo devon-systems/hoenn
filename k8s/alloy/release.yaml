@@ -16,12 +16,15 @@ spec:
     createNamespace: false
     remediation:
       retries: 3
+      remediateLastFailure: true
   interval: 30m
   releaseName: alloy
   targetNamespace: alloy-system
   upgrade:
+    cleanupOnFail: true
     remediation:
       retries: 3
+      strategy: rollback
   valuesFrom:
     - kind: ConfigMap
       name: alloy-config-values

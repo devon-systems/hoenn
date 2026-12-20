@@ -157,4 +157,5 @@ spec:
           persistentVolumeClaim:
             claimName: {{ default (printf "%v-terrarium" .Release.Name) .Values.persistence.existingClaim }}
         - name: tmp
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 256Mi
