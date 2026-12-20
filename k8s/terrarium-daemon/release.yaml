@@ -280,6 +280,8 @@ spec:
       - at://did:plc:yv4g3qpmt6god5zaiqwsu3uq/app.bsky.feed.post/3n3cegc6t6k2m
       # https://bsky.app/profile/mady.cat/post/3n54k2v4a4s26
       - at://did:plc:3qydk2zg25crp4yalkdvbzc4/app.bsky.feed.post/3n54k2v4a4s26
+      # https://bsky.app/profile/bella.meangirls.online/post/3n537i23nj22p
+      - at://did:plc:bucg2dsfr66ecm7kc3bmepwv/app.bsky.feed.post/3n537i23nj22p
     image:
       tag: sha-5ad7e7dc97360240856d5ce2a4460baed04f2778@sha256:2086f3922338421b388ee2492e3e9e6f0eb5956ec2423e8e64ddc5b1be01fbc7
       pullPolicy: IfNotPresent
