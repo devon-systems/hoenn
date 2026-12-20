@@ -55,6 +55,7 @@ creation_rules:
           - *host_rustboro
           - *host_verdanturf
   - path_regex: ^k8s/secrets/.*\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
     key_groups:
       - age:
           - *user_aly_dewford
