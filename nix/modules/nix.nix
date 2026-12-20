@@ -73,11 +73,13 @@ _: {
         nix.gc = {
           automatic = true;
           options = "--delete-older-than ${config.hoenn.nix.gcMaxAge}";
+          persistent = true;
           randomizedDelaySec = "60min";
         };
 
         nix.optimise = {
           automatic = true;
+          persistent = true;
           randomizedDelaySec = "60min";
         };
       };

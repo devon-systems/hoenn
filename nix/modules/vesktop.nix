@@ -21,7 +21,7 @@
 
             plugins = {
               AlwaysTrust.enabled = true;
-              BetterFolders = true;
+              BetterFolders.enabled = true;
               BlurNSFW.enabled = true;
               ClearURLs.enabled = true;
               FakeNitro.enabled = true;

@@ -1,7 +1,7 @@
 {self, ...}: {
   flake.nixosModules.nfsClient = {pkgs, ...}: let
     nfsOptions = [
-      "default"
+      "defaults"
       "fsc"
       "noatime"
       "nofail"
