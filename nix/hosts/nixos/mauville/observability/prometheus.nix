@@ -4,7 +4,10 @@ _: {
       enable = true;
       port = 3020;
       retentionTime = "30d";
-      extraFlags = ["--web.enable-remote-write-receiver"];
+      extraFlags = [
+        "--web.enable-remote-write-receiver"
+        "--storage.tsdb.retention.size=20GB"
+      ];
       globalConfig = {
         scrape_interval = "60s";
         evaluation_interval = "60s";
