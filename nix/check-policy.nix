@@ -66,7 +66,7 @@
         extraTestsDir = ../policy/ast-grep/tests;
       };
 
-      scripts-typecheck = inputs.dvnpkgs.lib.hygiene.mkScriptsTypecheck {
+      python-quality = inputs.dvnpkgs.lib.hygiene.mkPythonCheck {
         inherit lib pkgs;
         src = scriptsSource;
         python = pkgs.python3.withPackages (python: [python.pyyaml python.yamllint]);

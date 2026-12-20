@@ -289,11 +289,11 @@
         "uv2nix": "uv2nix_2"
       },
       "locked": {
-        "lastModified": 1797744961,
-        "narHash": "sha256-DU8Mun6xzQiTOHun3/LvmnIfQViHlclMyQSc3ngnl+s=",
+        "lastModified": 1797746743,
+        "narHash": "sha256-yeJorZCDOi4ZdunTiZ/msSKDODoAbDTr9ifcH1i3FAM=",
         "owner": "devon-systems",
         "repo": "dvnpkgs",
-        "rev": "08e3627c748fa001e77d5273be639be416048971",
+        "rev": "14d11bc650502edadfac9791f87242577e909058",
         "type": "github"
       },
       "original": {
@@ -320,11 +320,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797745819,
-        "narHash": "sha256-DaOIYOJlU0G2elE16d4BRXXeymJGWTKFnjdiIKTu7t0=",
+        "lastModified": 1797746783,
+        "narHash": "sha256-xgPEdzbrRnD43MhLiNhPeTOOxs7fWQO9h164K7z5szg=",
         "owner": "devon-systems",
         "repo": "eevee",
-        "rev": "da80f57b6c7c38af46e53e02ea31b37a93c3ffd1",
+        "rev": "2950dcd2a2ca1d0a43e30aa0c4a396c483d8e04a",
         "type": "github"
       },
       "original": {

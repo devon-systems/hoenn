@@ -36,7 +36,8 @@ def check(path: Path) -> str:
     skill_name: str = fields["name"].strip()
     if skill_name != path.parent.name:
         raise ValueError(
-            f"frontmatter name {skill_name!r} does not match directory {path.parent.name!r}"
+            f"frontmatter name {skill_name!r} does not match directory "
+            f"{path.parent.name!r}"
         )
 
     # YAML discards trailing comments before the skill loader sees the description.
@@ -62,7 +63,8 @@ def main(argv: Sequence[str]) -> None:
             skill_name = check(path)
             if skill_name in seen_names:
                 raise ValueError(
-                    f"duplicate skill name {skill_name!r} (also in {seen_names[skill_name]})"
+                    f"duplicate skill name {skill_name!r} "
+                    f"(also in {seen_names[skill_name]})"
                 )
             seen_names[skill_name] = path
         except (ValueError, yaml.YAMLError) as error:

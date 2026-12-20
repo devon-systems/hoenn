@@ -6,7 +6,11 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from _keybindings import Keybinding, render_sections, sync_reference
+from _keybindings import (  # noqa: PLC2701
+    Keybinding,
+    render_sections,
+    sync_reference,
+)
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIRECTORY = REPOSITORY_ROOT / "nix/modules/niri"
@@ -40,6 +44,101 @@ class KdlNode:
     leading_comments: tuple[str, ...]
 
 
+STRING_ESCAPES: dict[str, str] = {
+    "n": "\n",
+    "r": "\r",
+    "t": "\t",
+    '"': '"',
+    "\\": "\\",
+}
+
+
+def _read_line_comment(text: str, index: int) -> tuple[KdlToken, int]:
+    end = text.find("\n", index)
+    if end == -1:
+        end = len(text)
+    return KdlToken("COMMENT", text[index:end]), end
+
+
+def _skip_block_comment(text: str, index: int, config_path: Path) -> int:
+    depth = 1
+    index += 2
+    length = len(text)
+    while index < length and depth > 0:
+        if text.startswith("/*", index):
+            depth += 1
+            index += 2
+        elif text.startswith("*/", index):
+            depth -= 1
+            index += 2
+        else:
+            index += 1
+    if depth != 0:
+        raise ValueError(f"Unclosed block comment in {config_path}")
+    return index
+
+
+def _read_raw_string(
+    text: str, index: int, config_path: Path
+) -> tuple[KdlToken, int] | None:
+    length = len(text)
+    if index + 1 >= length or text[index + 1] not in '#"':
+        return None
+    cursor = index + 1
+    while cursor < length and text[cursor] == "#":
+        cursor += 1
+    if cursor >= length or text[cursor] != '"':
+        return None
+    hashes = cursor - (index + 1)
+    closing = '"' + "#" * hashes
+    end = text.find(closing, cursor + 1)
+    if end == -1:
+        raise ValueError(f"Unclosed raw string in {config_path}")
+    return KdlToken("STRING", text[cursor + 1 : end]), end + len(closing)
+
+
+def _read_quoted_string(
+    text: str, index: int, config_path: Path
+) -> tuple[KdlToken, int]:
+    index += 1
+    length = len(text)
+    chars: list[str] = []
+    while index < length and text[index] != '"':
+        if text[index] == "\\":
+            index += 1
+            if index >= length:
+                raise ValueError(f"Unclosed escape in {config_path}")
+            escaped = text[index]
+            chars.append(STRING_ESCAPES.get(escaped, escaped))
+        else:
+            chars.append(text[index])
+        index += 1
+    if index >= length:
+        raise ValueError(f"Unclosed string in {config_path}")
+    return KdlToken("STRING", "".join(chars)), index + 1
+
+
+def _read_atom(text: str, index: int) -> tuple[KdlToken, int]:
+    start = index
+    length = len(text)
+    while index < length and text[index] not in ' \t\r\n{};="':
+        if text.startswith("//", index) or text.startswith("/*", index):
+            break
+        index += 1
+    return KdlToken("ATOM", text[start:index]), index
+
+
+def _read_value_token(text: str, index: int, config_path: Path) -> tuple[KdlToken, int]:
+    char = text[index]
+    if char in "{};=":
+        return KdlToken(char, char), index + 1
+    if char == "r" and (raw := _read_raw_string(text, index, config_path)) is not None:
+        return raw
+    if char == '"':
+        return _read_quoted_string(text, index, config_path)
+    return _read_atom(text, index)
+
+
 def tokenize_kdl(text: str, config_path: Path) -> list[KdlToken]:
     """Tokenize the KDL subset used by Niri configuration files."""
     tokens: list[KdlToken] = []
@@ -48,89 +147,93 @@ def tokenize_kdl(text: str, config_path: Path) -> list[KdlToken]:
 
     while index < length:
         char = text[index]
-
         if char in " \t\r":
             index += 1
-            continue
-
-        if char == "\n":
+        elif char == "\n":
             tokens.append(KdlToken("NEWLINE", "\n"))
             index += 1
-            continue
-
-        if text.startswith("//", index):
-            end = text.find("\n", index)
-            if end == -1:
-                end = length
-            tokens.append(KdlToken("COMMENT", text[index:end]))
-            index = end
-            continue
-
-        if text.startswith("/*", index):
-            depth = 1
-            index += 2
-            while index < length and depth > 0:
-                if text.startswith("/*", index):
-                    depth += 1
-                    index += 2
-                elif text.startswith("*/", index):
-                    depth -= 1
-                    index += 2
-                else:
-                    index += 1
-            if depth != 0:
-                raise ValueError(f"Unclosed block comment in {config_path}")
-            continue
-
-        if char in "{};=":
-            tokens.append(KdlToken(char, char))
-            index += 1
-            continue
-
-        if char == "r" and index + 1 < length and text[index + 1] in '#"':
-            hashes = 0
-            cursor = index + 1
-            while cursor < length and text[cursor] == "#":
-                hashes += 1
-                cursor += 1
-            if cursor < length and text[cursor] == '"':
-                cursor += 1
-                closing = '"' + "#" * hashes
-                end = text.find(closing, cursor)
-                if end == -1:
-                    raise ValueError(f"Unclosed raw string in {config_path}")
-                tokens.append(KdlToken("STRING", text[cursor:end]))
-                index = end + len(closing)
-                continue
-
-        if char == '"':
-            index += 1
-            chars: list[str] = []
-            while index < length and text[index] != '"':
-                if text[index] == "\\":
-                    index += 1
-                    if index >= length:
-                        raise ValueError(f"Unclosed escape in {config_path}")
-                    escaped = text[index]
-                    escapes = {"n": "\n", "r": "\r", "t": "\t", '"': '"', "\\": "\\"}
-                    chars.append(escapes.get(escaped, escaped))
-                else:
-                    chars.append(text[index])
-                index += 1
-            if index >= length:
-                raise ValueError(f"Unclosed string in {config_path}")
-            index += 1
-            tokens.append(KdlToken("STRING", "".join(chars)))
-            continue
-
-        start = index
-        while index < length and text[index] not in ' \t\r\n{};="':
-            if text.startswith("//", index) or text.startswith("/*", index):
-                break
-            index += 1
-        tokens.append(KdlToken("ATOM", text[start:index]))
+        elif text.startswith("//", index):
+            token, index = _read_line_comment(text, index)
+            tokens.append(token)
+        elif text.startswith("/*", index):
+            index = _skip_block_comment(text, index, config_path)
+        else:
+            token, index = _read_value_token(text, index, config_path)
+            tokens.append(token)
 
     return tokens
+
+
+def _parse_kdl_node_entry(
+    tokens: list[KdlToken],
+    index: int,
+    config_path: Path,
+    *,
+    arguments: list[str],
+    properties: dict[str, str],
+) -> int:
+    current = tokens[index]
+    if index + 1 < len(tokens) and tokens[index + 1].kind == "=":
+        if index + 2 >= len(tokens) or tokens[index + 2].kind not in (
+            "ATOM",
+            "STRING",
+        ):
+            raise ValueError(f"Expected value after {current.value}= in {config_path}")
+        properties[current.value] = tokens[index + 2].value
+        return index + 3
+    arguments.append(current.value)
+    return index + 1
+
+
+def _parse_kdl_node(
+    tokens: list[KdlToken],
+    index: int,
+    config_path: Path,
+    leading_comments: tuple[str, ...],
+) -> tuple[KdlNode, int]:
+    node_name = tokens[index].value
+    index += 1
+    length = len(tokens)
+    arguments: list[str] = []
+    properties: dict[str, str] = {}
+    children: list[KdlNode] = []
+
+    while index < length:
+        current = tokens[index]
+        if current.kind in ("NEWLINE", ";"):
+            index += 1
+            break
+        if current.kind == "COMMENT":
+            index += 1
+            continue
+        if current.kind == "}":
+            break
+        if current.kind == "{":
+            children, index = parse_kdl_nodes(
+                tokens,
+                index + 1,
+                config_path,
+                stop_on_close_brace=True,
+            )
+            break
+        if current.kind not in ("ATOM", "STRING"):
+            raise ValueError(f"Unexpected token {current.value!r} in {config_path}")
+        index = _parse_kdl_node_entry(
+            tokens,
+            index,
+            config_path,
+            arguments=arguments,
+            properties=properties,
+        )
+
+    node = KdlNode(
+        name=node_name,
+        arguments=tuple(arguments),
+        properties=properties,
+        children=tuple(children),
+        leading_comments=leading_comments,
+    )
+    return node, index
 
 
 def parse_kdl_nodes(
@@ -165,59 +268,9 @@ def parse_kdl_nodes(
         if token.kind not in ("ATOM", "STRING"):
             raise ValueError(f"Unexpected token {token.value!r} in {config_path}")
 
-        node_name = token.value
-        node_comments = tuple(comments)
+        node, index = _parse_kdl_node(tokens, index, config_path, tuple(comments))
         comments.clear()
-        index += 1
-
-        arguments: list[str] = []
-        properties: dict[str, str] = {}
-        children: list[KdlNode] = []
-
-        while index < length:
-            current = tokens[index]
-            if current.kind in ("NEWLINE", ";"):
-                index += 1
-                break
-            if current.kind == "COMMENT":
-                index += 1
-                continue
-            if current.kind == "}":
-                break
-            if current.kind == "{":
-                children, index = parse_kdl_nodes(
-                    tokens,
-                    index + 1,
-                    config_path,
-                    stop_on_close_brace=True,
-                )
-                break
-            if current.kind in ("ATOM", "STRING"):
-                if index + 1 < length and tokens[index + 1].kind == "=":
-                    if index + 2 >= length or tokens[index + 2].kind not in (
-                        "ATOM",
-                        "STRING",
-                    ):
-                        raise ValueError(
-                            f"Expected value after {current.value}= in {config_path}"
-                        )
-                    properties[current.value] = tokens[index + 2].value
-                    index += 3
-                else:
-                    arguments.append(current.value)
-                    index += 1
-                continue
-            raise ValueError(f"Unexpected token {current.value!r} in {config_path}")
-
-        nodes.append(
-            KdlNode(
-                name=node_name,
-                arguments=tuple(arguments),
-                properties=properties,
-                children=tuple(children),
-                leading_comments=node_comments,
-            )
-        )
+        nodes.append(node)
 
     if stop_on_close_brace:
         raise ValueError(f"Unclosed '{{' in {config_path}")
@@ -278,9 +331,11 @@ def read_keybindings(config: str, config_path: Path) -> list[Keybinding]:
 def render_reference(name: str, keybindings: list[Keybinding]) -> str:
     rendered_sections = render_sections(keybindings, format_shortcut)
     return (
-        f"<!-- This file is generated by {SCRIPT_RELPATH}. Do not edit it directly. -->\n\n"
+        f"<!-- This file is generated by {SCRIPT_RELPATH}. "
+        "Do not edit it directly. -->\n\n"
         f"# {name} keyboard reference\n\n"
-        "`Mod` is Super in a normal Niri session and Alt when Niri runs in a nested window.\n\n"
+        "`Mod` is Super in a normal Niri session and Alt when Niri runs in a "
+        "nested window.\n\n"
         f"{rendered_sections}\n"
     )
 
