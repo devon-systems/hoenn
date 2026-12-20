@@ -66,6 +66,7 @@
 
     eevee = {
       url = "github:devon-systems/eevee";
+      inputs.dvnpkgs.follows = "dvnpkgs";
       inputs.flake-parts.follows = "flake-parts";
       inputs.import-tree.follows = "import-tree";
       inputs.treefmt-nix.follows = "treefmt-nix";
