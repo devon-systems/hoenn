@@ -27,6 +27,14 @@ in {
             after = ["hoenn-backup-metrics-start-${job}.service"];
             onSuccess = ["hoenn-backup-metrics-${job}.service"];
             onFailure = ["hoenn-backup-metrics-${job}.service"];
+            unitConfig = {
+              StartLimitBurst = 2;
+              StartLimitIntervalSec = "6h";
+            };
+            serviceConfig = {
+              Restart = "on-failure";
+              RestartSec = "2m";
+            };
           })
         config.services.restic.backups)
       (lib.listToAttrs (map (job:
@@ -83,6 +91,12 @@ in {
                 After = ["hoenn-backup-metrics-start-${job}.service"];
                 OnSuccess = ["hoenn-backup-metrics-${job}.service"];
                 OnFailure = ["hoenn-backup-metrics-${job}.service"];
+                StartLimitBurst = 2;
+                StartLimitIntervalSec = "6h";
+              };
+              Service = {
+                Restart = "on-failure";
+                RestartSec = "2m";
               };
             })
           config.services.restic.backups)
