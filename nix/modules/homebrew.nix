@@ -32,17 +32,20 @@ in {
     brewGroup = (config.users.users.${brewUser} or {}).group or "users";
     hasBundle = cfg.taps != [] || cfg.brews != [];
 
+    # Omit curl and git from the envfs fallback path: brew's select_tool prefers
+    # /usr/bin/{curl,git} over HOMEBREW_{CURL,GIT}_PATH when present, and inside
+    # Ruby PATH starts with shims/shared, causing envfs to resolve /usr/bin/{curl,git}
+    # back to the shim itself and trip safe_exec's recursion guard.
     homebrewCompatPackages = with pkgs; [
       bash
       coreutils
-      curl
       file
       findutils
       gawk
       gcc
-      git
       glibc.bin
       gnugrep
+      gnumake
       gnused
       gnutar
       gzip
@@ -175,23 +178,28 @@ in {
         # Brew sanitizes PATH to /usr/bin:/bin:/usr/sbin:/sbin before execing brew.sh,
         # so expose its required POSIX utilities in envfs's fallback path without
         # replacing NixOS's managed sh, env, or setuid-wrapped system tools.
+        # Indirect through /etc/homebrew/compat so package updates take effect on
+        # nixos-rebuild switch without remounting /usr/bin.
         extraFallbackPathCommands = ''
           for source in ${compatibilityCommands}/bin/*; do
             name="$(basename "$source")"
             case "$name" in
               chfn|chsh|env|login|mount|newgrp|sh|su|umount) continue ;;
             esac
-            if [ ! -e "$out/$name" ]; then
-              ln -s "$source" "$out/$name"
+            if [ ! -e "$out/$name" ] && [ ! -L "$out/$name" ]; then
+              ln -s "/etc/homebrew/compat/$name" "$out/$name"
             fi
           done
         '';
       };
 
       environment = {
-        etc."homebrew/brew.env".text =
-          lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "${name}=${value}") brewEnv)
-          + "\n";
+        etc = {
+          "homebrew/brew.env".text =
+            lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "${name}=${value}") brewEnv)
+            + "\n";
+          "homebrew/compat".source = "${compatibilityCommands}/bin";
+        };
 
         sessionVariables = {
           HOMEBREW_PREFIX = brewPrefix;
@@ -323,6 +331,7 @@ in {
               Type = "exec";
               User = brewUser;
               Group = brewGroup;
+              Environment = ["NONINTERACTIVE=1"];
               ExecStart = lib.getExe homebrewBundle;
             };
           };
@@ -337,6 +346,7 @@ in {
               Type = "oneshot";
               User = brewUser;
               Group = brewGroup;
+              Environment = ["NONINTERACTIVE=1"];
               ExecStart = lib.getExe homebrewUpgrade;
             };
           };
