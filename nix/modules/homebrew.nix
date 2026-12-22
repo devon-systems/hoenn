@@ -28,6 +28,7 @@ in {
   }: let
     cfg = config.hoenn.homebrew;
     brewPrefix = "/home/linuxbrew/.linuxbrew";
+    brewReal = "${brewPrefix}/libexec/brew";
     brewUser = cfg.user;
     brewGroup = (config.users.users.${brewUser} or {}).group or "users";
     hasBundle = cfg.taps != [] || cfg.brews != [] || cfg.casks != [];
@@ -42,18 +43,18 @@ in {
     homebrewExec = pkgs.writeShellApplication {
       name = "homebrew-exec";
       text = ''
-        if [ ! -x "${brewPrefix}/bin/brew" ]; then
-          echo "Homebrew is not installed at ${brewPrefix}/bin/brew yet." >&2
+        if [ ! -x "${brewReal}" ]; then
+          echo "Homebrew is not installed at ${brewPrefix}/Homebrew/bin/brew yet." >&2
           echo "Run: sudo systemctl start homebrew-bootstrap.service" >&2
           exit 1
         fi
 
         export HOMEBREW_IN_FHS=1
         if [ "''${1-}" != "shellenv" ]; then
-          export PATH="${brewPrefix}/bin:${brewPrefix}/sbin:$PATH"
+          export PATH="${brewPrefix}/libexec:${brewPrefix}/bin:${brewPrefix}/sbin:$PATH"
         fi
 
-        exec "${brewPrefix}/bin/brew" "$@"
+        exec "${brewReal}" "$@"
       '';
     };
 
@@ -98,7 +99,7 @@ in {
       name = "brew";
       text = ''
         if [ -n "''${HOMEBREW_IN_FHS:-}" ]; then
-          exec "${brewPrefix}/bin/brew" "$@"
+          exec "${brewReal}" "$@"
         fi
 
         exec "${lib.getExe homebrewFhs}" "$@"
@@ -130,6 +131,7 @@ in {
           "$brew_prefix/etc" \
           "$brew_prefix/include" \
           "$brew_prefix/lib" \
+          "$brew_prefix/libexec" \
           "$brew_prefix/opt" \
           "$brew_prefix/sbin" \
           "$brew_prefix/share" \
@@ -142,14 +144,15 @@ in {
           mv "$staging_dir" "$repo_dir"
         fi
 
-        ln -sfn ../Homebrew/bin/brew "$brew_prefix/bin/brew"
+        ln -sfn ../Homebrew/bin/brew "$brew_prefix/libexec/brew"
+        ln -sfn /run/current-system/sw/bin/brew "$brew_prefix/bin/brew"
       '';
     };
 
     homebrewBundle = pkgs.writeShellApplication {
       name = "homebrew-bundle";
       text = ''
-        if [ ! -x "${brewPrefix}/bin/brew" ]; then
+        if [ ! -x "${brewReal}" ]; then
           exit 0
         fi
         exec "${lib.getExe homebrewFhs}" bundle --file="${brewfile}" --no-upgrade
@@ -159,7 +162,7 @@ in {
     homebrewUpgrade = pkgs.writeShellApplication {
       name = "homebrew-upgrade";
       text = ''
-        if [ ! -x "${brewPrefix}/bin/brew" ]; then
+        if [ ! -x "${brewReal}" ]; then
           exit 0
         fi
         "${lib.getExe homebrewFhs}" update
@@ -339,7 +342,7 @@ in {
             after = ["network-online.target" "systemd-tmpfiles-setup.service"];
             wants = ["network-online.target"];
             wantedBy = ["multi-user.target"];
-            unitConfig.ConditionPathExists = "!${brewPrefix}/bin/brew";
+            unitConfig.ConditionPathExists = "!${brewReal}";
             serviceConfig = {
               Type = "oneshot";
               User = brewUser;
@@ -355,7 +358,7 @@ in {
             wants = ["network-online.target" "homebrew-bootstrap.service"];
             wantedBy = ["multi-user.target"];
             restartTriggers = [brewfile];
-            unitConfig.ConditionPathExists = "${brewPrefix}/bin/brew";
+            unitConfig.ConditionPathExists = "${brewReal}";
             serviceConfig = {
               Type = "exec";
               User = brewUser;
@@ -369,7 +372,7 @@ in {
             description = "Update, upgrade, and clean up Homebrew";
             after = ["network-online.target" "homebrew-bootstrap.service"];
             wants = ["network-online.target"];
-            unitConfig.ConditionPathExists = "${brewPrefix}/bin/brew";
+            unitConfig.ConditionPathExists = "${brewReal}";
             serviceConfig = {
               Type = "oneshot";
               User = brewUser;
