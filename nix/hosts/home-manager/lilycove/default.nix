@@ -52,6 +52,7 @@
             username = "aly";
             homeDirectory = "/home/aly";
             stateVersion = "26.05";
+            backupFileExtension = "backup";
           };
 
           fonts.fontconfig.enable = true;
