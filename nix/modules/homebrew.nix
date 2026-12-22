@@ -30,34 +30,7 @@ in {
     brewPrefix = "/home/linuxbrew/.linuxbrew";
     brewUser = cfg.user;
     brewGroup = (config.users.users.${brewUser} or {}).group or "users";
-    hasBundle = cfg.taps != [] || cfg.brews != [];
-
-    # Omit curl and git from the envfs fallback path: brew's select_tool prefers
-    # /usr/bin/{curl,git} over HOMEBREW_{CURL,GIT}_PATH when present, and inside
-    # Ruby PATH starts with shims/shared, causing envfs to resolve /usr/bin/{curl,git}
-    # back to the shim itself and trip safe_exec's recursion guard.
-    homebrewCompatPackages = with pkgs; [
-      bash
-      coreutils
-      file
-      findutils
-      gawk
-      gcc
-      glibc.bin
-      gnugrep
-      gnumake
-      gnused
-      gnutar
-      gzip
-      procps
-      util-linux
-    ];
-
-    compatibilityCommands = pkgs.buildEnv {
-      name = "linuxbrew-compat";
-      paths = homebrewCompatPackages;
-      pathsToLink = ["/bin"];
-    };
+    hasBundle = cfg.taps != [] || cfg.brews != [] || cfg.casks != [];
 
     brewEnv =
       cleanupEnv
@@ -66,10 +39,77 @@ in {
         HOMEBREW_GIT_PATH = lib.getExe pkgs.git;
       };
 
+    homebrewExec = pkgs.writeShellApplication {
+      name = "homebrew-exec";
+      text = ''
+        if [ ! -x "${brewPrefix}/bin/brew" ]; then
+          echo "Homebrew is not installed at ${brewPrefix}/bin/brew yet." >&2
+          echo "Run: sudo systemctl start homebrew-bootstrap.service" >&2
+          exit 1
+        fi
+
+        export HOMEBREW_IN_FHS=1
+        if [ "''${1-}" != "shellenv" ]; then
+          export PATH="${brewPrefix}/bin:${brewPrefix}/sbin:$PATH"
+        fi
+
+        exec "${brewPrefix}/bin/brew" "$@"
+      '';
+    };
+
+    # Run brew itself inside an FHS mount namespace so its shims (curl, git, make,
+    # cc) see real static /usr/bin tools instead of looping back through envfs,
+    # and glibc's ld.so.conf exposes host libstdc++ so formulae skip brewing gcc.
+    homebrewFhs = pkgs.buildFHSEnv {
+      name = "homebrew-fhs";
+      targetPkgs = fhsPkgs:
+        with fhsPkgs; [
+          bash
+          bzip2
+          coreutils
+          curl
+          diffutils
+          file
+          findutils
+          gawk
+          gcc
+          git
+          glibc.bin
+          gnugrep
+          gnumake
+          gnupatch
+          gnused
+          gnutar
+          gzip
+          pkg-config
+          procps
+          systemd
+          unzip
+          util-linux
+          which
+          xz
+          zstd
+        ];
+      extraBwrapArgs = ["--ro-bind-try" "/etc/homebrew" "/etc/homebrew"];
+      runScript = lib.getExe homebrewExec;
+    };
+
+    homebrewBrew = pkgs.writeShellApplication {
+      name = "brew";
+      text = ''
+        if [ -n "''${HOMEBREW_IN_FHS:-}" ]; then
+          exec "${brewPrefix}/bin/brew" "$@"
+        fi
+
+        exec "${lib.getExe homebrewFhs}" "$@"
+      '';
+    };
+
     brewfile = pkgs.writeText "Brewfile" (
       lib.concatStringsSep "\n" (
         map (tap: "tap ${builtins.toJSON tap}") cfg.taps
         ++ map (brew: "brew ${builtins.toJSON brew}") cfg.brews
+        ++ map (cask: "cask ${builtins.toJSON cask}") cfg.casks
       )
       + "\n"
     );
@@ -112,7 +152,7 @@ in {
         if [ ! -x "${brewPrefix}/bin/brew" ]; then
           exit 0
         fi
-        exec "${brewPrefix}/bin/brew" bundle --file="${brewfile}" --no-upgrade
+        exec "${lib.getExe homebrewFhs}" bundle --file="${brewfile}" --no-upgrade
       '';
     };
 
@@ -122,9 +162,9 @@ in {
         if [ ! -x "${brewPrefix}/bin/brew" ]; then
           exit 0
         fi
-        "${brewPrefix}/bin/brew" update
-        "${brewPrefix}/bin/brew" upgrade
-        "${brewPrefix}/bin/brew" cleanup
+        "${lib.getExe homebrewFhs}" update
+        "${lib.getExe homebrewFhs}" upgrade
+        "${lib.getExe homebrewFhs}" cleanup
       '';
     };
   in {
@@ -150,6 +190,12 @@ in {
         description = "Homebrew formulae to install declaratively via brew bundle.";
       };
 
+      casks = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [];
+        description = "Homebrew casks to install declaratively via brew bundle.";
+      };
+
       autoUpgrade = {
         enable = lib.mkOption {
           type = lib.types.bool;
@@ -173,33 +219,14 @@ in {
         }
       ];
 
-      services.envfs = {
-        enable = true;
-        # Brew sanitizes PATH to /usr/bin:/bin:/usr/sbin:/sbin before execing brew.sh,
-        # so expose its required POSIX utilities in envfs's fallback path without
-        # replacing NixOS's managed sh, env, or setuid-wrapped system tools.
-        # Indirect through /etc/homebrew/compat so package updates take effect on
-        # nixos-rebuild switch without remounting /usr/bin.
-        extraFallbackPathCommands = ''
-          for source in ${compatibilityCommands}/bin/*; do
-            name="$(basename "$source")"
-            case "$name" in
-              chfn|chsh|env|login|mount|newgrp|sh|su|umount) continue ;;
-            esac
-            if [ ! -e "$out/$name" ] && [ ! -L "$out/$name" ]; then
-              ln -s "/etc/homebrew/compat/$name" "$out/$name"
-            fi
-          done
-        '';
-      };
+      # Provide dynamic /usr/bin and /bin resolution for installed Homebrew scripts
+      # running outside brew's FHS wrapper.
+      services.envfs.enable = true;
 
       environment = {
-        etc = {
-          "homebrew/brew.env".text =
-            lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "${name}=${value}") brewEnv)
-            + "\n";
-          "homebrew/compat".source = "${compatibilityCommands}/bin";
-        };
+        etc."homebrew/brew.env".text =
+          lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "${name}=${value}") brewEnv)
+          + "\n";
 
         sessionVariables = {
           HOMEBREW_PREFIX = brewPrefix;
@@ -207,6 +234,8 @@ in {
           HOMEBREW_REPOSITORY = "${brewPrefix}/Homebrew";
           XKB_CONFIG_ROOT = "/usr/share/X11/xkb";
         };
+
+        systemPackages = [homebrewBrew];
 
         # Append Homebrew after NixOS and /run/wrappers/bin so brew formulae do not
         # shadow system packages or setuid wrappers.
@@ -331,7 +360,6 @@ in {
               Type = "exec";
               User = brewUser;
               Group = brewGroup;
-              Environment = ["NONINTERACTIVE=1"];
               ExecStart = lib.getExe homebrewBundle;
             };
           };
@@ -346,7 +374,6 @@ in {
               Type = "oneshot";
               User = brewUser;
               Group = brewGroup;
-              Environment = ["NONINTERACTIVE=1"];
               ExecStart = lib.getExe homebrewUpgrade;
             };
           };
