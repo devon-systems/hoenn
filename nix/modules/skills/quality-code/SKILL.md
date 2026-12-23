@@ -5,33 +5,31 @@ description: Use when implementing code changes or reviewing code. Do not use fo
 
 # Quality code
 
-Write code a maintainer can read, change, and replace with no context from this conversation.
+Write code a maintainer can read, change, and replace with no context from this conversation. Run the repository's formatter, linter, typechecker, and narrowest relevant tests first, then apply the checks below to what static tools do not catch.
 
 ## Scope and workflow
 
-- **Follow precedence.** User requirements and repo instructions outrank local conventions, which outrank this skill. Depart from an unclear, coupled, or unsafe local pattern only with an explanation.
-- **Stay focused.** Never restyle unrelated code. Inspect callers and tests before changing shared behavior, update every dependent file, and reuse existing types and contracts. Fix an adjacent bug and report it, or ask first if it expands scope.
-- **Ask before contract changes.** Ask before altering product behavior, public contracts, data handling, or scope. Never turn a one-off example, debug hack, or rejected chat preference into permanent code.
-- **Verify changes.** Run the narrowest relevant check and never claim checks you did not run.
+- **Precedence:** User requirements outrank repository instructions, which outrank local conventions, which outrank this skill. If you depart from an unsafe or coupled local pattern, explain why.
+- **Diff discipline:** Touch only files required by the task; never restyle unrelated code. Before changing shared behavior, inspect all callers and tests and update every dependent file. Reuse existing types and contracts.
+- **Contract gate:** Ask before changing product behavior, public contracts, wire and storage formats, or scope. Never commit debug hacks, one-off examples, or rejected chat preferences.
+- **Honest verification:** Never claim checks you did not run.
 
-## Naming, functions, and comments
+## Naming, signatures, and flow
 
-- **Avoid abbreviations and LeetCode shortcuts.** Write pronounceable full words: `customerAddress`, `currentNode`, `previousValue`, and `generationTimestamp`, not `custAddr`, `curr`, `prev`, and `genTs`. Accept established idioms such as `ctx`, `cfg`, `req`, and `err` when their meaning is obvious.
-- **Avoid single-letter names.** Reserve them for universal idioms such as `i` and `j` for loop indices or `T` for a generic type parameter.
-- **Name for intent and side effects.** Name booleans as states or questions, collections as plurals, functions by action, and constants for domain rules, with units like `timeoutMs`. Queries never write or mutate state.
-- **Keep signatures small.** Aim for 0 to 2 parameters. At 4 or more, use a named options struct or split the operation, without wrapping only to hit a count.
-- **Keep flow flat.** Give each function one responsibility and one level of abstraction. Prefer named steps and early returns over dense expressions or deep nesting. Extract helpers for clarity or reuse, never for one trivial line. Treat size and nesting as warning signs, not quotas.
-- **Comment why, not what.** Document non-obvious invariants, constraints, compatibility rules, or design decisions. Never narrate syntax, restate names, keep chat history, or leave commented-out or temporary code.
+- **Names:** Write pronounceable full words (`customerAddress`, `currentNode`, `generationTimestamp`). Allow single-letter names only for loop indices (`i`, `j`, `k`) and generic type parameters (`T`, `K`, `V`). Allow short abbreviations only from `ctx`, `cfg`, `req`, `res`, `err`, `id`, `db`, `fs`, or existing repository idioms.
+- **Units and purity:** Suffix every numeric duration, size, and rate with units (`timeoutMs`, `maxBytes`). Name booleans as states or questions, collections as plurals, and functions by action. Queries (`is*`, `has*`, `get*`, `find*`, `list*`, `check*`) must perform zero state writes.
+- **Parameters:** Keep signatures to 0 to 3 parameters. At 4 or more, group into a named options struct or split the operation.
+- **Nesting:** At 3 or more nesting levels, flatten with early returns or extract a named helper. Extract helpers only for clarity on non-trivial steps or reuse; never wrap a single trivial line.
+- **Comments:** Comment only non-obvious invariants, constraints, compatibility rules, or design decisions. Delete comments that narrate syntax, restate identifiers, repeat chat history, or hold commented-out code.
 
-## Boundaries, state, and load
+## Boundaries, state, and errors
 
-- **Make states explicit.** Avoid implicit state machines and make invalid states unrepresentable. Validate at boundaries, release resources, and avoid surprising defaults.
-- **Own shared state.** Give mutable or shared state one owner for writes, lifetime, synchronization, and cleanup. Other code uses its contract.
-- **Justify abstractions.** Add an abstraction only for multiple plausible implementations, independent change reasons, or simpler callers. Count a verified fake, not a mock-only interface. Never abstract an imagined future.
-- **Handle real load.** Bound input, concurrency, retries, timeouts, failure, cancellation, cleanup, and partial results at the boundary with limits, pagination, streaming, batching, or backpressure.
-- **Keep logic pure.** Make parsing, calculation, and policy take values and return values or typed errors with no I/O. Inject clocks, randomness, ID generators, and services instead of reading globals. Pair inverse operations like parse and format behind one contract, with real equality and deterministic ordering.
-- **Fail atomically.** Give actionable errors a typed kind, not a message string. Validate before mutating so failures leave state unchanged, and make retries idempotent.
-- **Parse untrusted input safely.** Decode untrusted data into typed values or typed errors and never panic. Separate wire and storage types from domain types, and keep decoders for older versions.
+- **Explicit states:** If 2 or more booleans or optional fields encode mutually exclusive states (such as `paid` and `failed`), replace them with a tagged union, enum, or per-state type so invalid states are unrepresentable.
+- **Single state owner:** Every mutable shared resource has one owner for writes, lifetime, synchronization, and cleanup; callers use its contract.
+- **Justified abstractions:** Add an interface, trait, or indirection only when 2 or more real implementations or callers exist today (counting a contract-tested fake, not a mock-only interface or an imagined future).
+- **Pure core, thin shell:** If a function mixes I/O with branching business logic, split out pure logic that takes values and returns values or typed errors. Inject clocks, randomness, ID generators, and external services instead of reading globals. Pair inverse operations (such as parse and format) behind one contract with deterministic ordering.
+- **Bounded boundaries:** Every external call, query, stream, or batch at a boundary must define an explicit limit or page size, a timeout or cancellation path, and resource cleanup.
+- **Atomic errors and untrusted input:** Validate before mutating so failures leave state unchanged and retries are idempotent. Return typed error kinds or codes for actionable failures, never bare strings. Decode untrusted input into typed values or typed errors without panicking, separate wire and storage types from domain types, and keep decoders for older versions.
 
 ## Examples
 
