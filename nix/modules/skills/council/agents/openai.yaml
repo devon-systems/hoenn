@@ -1,0 +1,4 @@
+interface:
+  display_name: "Council"
+  short_description: "Run a parallel multi-model review and fix vetted issues"
+  default_prompt: "Use $council to run a parallel multi-model review, verify findings, and fix vetted issues."
