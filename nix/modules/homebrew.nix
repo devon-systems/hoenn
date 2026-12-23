@@ -31,7 +31,13 @@ in {
     brewReal = "${brewPrefix}/libexec/brew";
     brewUser = cfg.user;
     brewGroup = (config.users.users.${brewUser} or {}).group or "users";
-    hasBundle = cfg.taps != [] || cfg.brews != [] || cfg.casks != [];
+
+    brewService = type: program: {
+      Type = type;
+      User = brewUser;
+      Group = brewGroup;
+      ExecStart = lib.getExe program;
+    };
 
     brewEnv =
       cleanupEnv
@@ -106,14 +112,12 @@ in {
       '';
     };
 
-    brewfile = pkgs.writeText "Brewfile" (
-      lib.concatStringsSep "\n" (
-        map (tap: "tap ${builtins.toJSON tap}") cfg.taps
-        ++ map (brew: "brew ${builtins.toJSON brew}") cfg.brews
-        ++ map (cask: "cask ${builtins.toJSON cask}") cfg.casks
-      )
-      + "\n"
-    );
+    brewfileLines =
+      map (tap: "tap ${builtins.toJSON tap}") cfg.taps
+      ++ map (brew: "brew ${builtins.toJSON brew}") cfg.brews
+      ++ map (cask: "cask ${builtins.toJSON cask}") cfg.casks;
+    hasBundle = brewfileLines != [];
+    brewfile = pkgs.writeText "Brewfile" (lib.concatStringsSep "\n" brewfileLines + "\n");
 
     homebrewBootstrap = pkgs.writeShellApplication {
       name = "homebrew-bootstrap";
@@ -343,12 +347,7 @@ in {
             wants = ["network-online.target"];
             wantedBy = ["multi-user.target"];
             unitConfig.ConditionPathExists = "!${brewReal}";
-            serviceConfig = {
-              Type = "oneshot";
-              User = brewUser;
-              Group = brewGroup;
-              ExecStart = lib.getExe homebrewBootstrap;
-            };
+            serviceConfig = brewService "oneshot" homebrewBootstrap;
           };
         }
         // lib.optionalAttrs hasBundle {
@@ -359,12 +358,7 @@ in {
             wantedBy = ["multi-user.target"];
             restartTriggers = [brewfile];
             unitConfig.ConditionPathExists = "${brewReal}";
-            serviceConfig = {
-              Type = "exec";
-              User = brewUser;
-              Group = brewGroup;
-              ExecStart = lib.getExe homebrewBundle;
-            };
+            serviceConfig = brewService "exec" homebrewBundle;
           };
         }
         // lib.optionalAttrs cfg.autoUpgrade.enable {
@@ -373,12 +367,7 @@ in {
             after = ["network-online.target" "homebrew-bootstrap.service"];
             wants = ["network-online.target"];
             unitConfig.ConditionPathExists = "${brewReal}";
-            serviceConfig = {
-              Type = "oneshot";
-              User = brewUser;
-              Group = brewGroup;
-              ExecStart = lib.getExe homebrewUpgrade;
-            };
+            serviceConfig = brewService "oneshot" homebrewUpgrade;
           };
         };
 

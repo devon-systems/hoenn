@@ -40,16 +40,11 @@ in {
 
           set -l homebrew_prefix "$HOMEBREW_PREFIX"
           if test -z "$homebrew_prefix"
-            if test -x /home/linuxbrew/.linuxbrew/bin/brew
-              set homebrew_prefix /home/linuxbrew/.linuxbrew
-            else if test -x /opt/homebrew/bin/brew
-              set homebrew_prefix /opt/homebrew
-            else if test -x /usr/local/bin/brew
-              set homebrew_prefix /usr/local
-            end
-
-            if test -n "$homebrew_prefix"
+            for candidate in /home/linuxbrew/.linuxbrew /opt/homebrew /usr/local
+              test -x "$candidate/bin/brew"; or continue
+              set homebrew_prefix "$candidate"
               eval ($homebrew_prefix/bin/brew shellenv)
+              break
             end
           end
 
