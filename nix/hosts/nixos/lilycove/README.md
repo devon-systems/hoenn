@@ -23,6 +23,4 @@ ASUS 1.0 Zenbook 14 UM3405GA running NixOS.
 
 ## Network setup
 
-Lilycove is a peer in [wg-hoenn](https://github.com/devon-systems/wg-hoenn)'s
-`network.nix`. Sunnyshore generates its hub peer and `lilycove.hoenn` record
-from that inventory.
+Lilycove is a peer in [wg-hoenn](https://github.com/devon-systems/wg-hoenn)'s `network.nix`. Sunnyshore generates its hub peer and `lilycove.hoenn` record from that inventory.

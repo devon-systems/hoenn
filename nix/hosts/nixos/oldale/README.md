@@ -1,8 +1,6 @@
 # Oldale
 
-NixOS development VM on [Petalburg](../petalburg/README.md), managed with NixOS,
-Determinate Nix, and Home Manager's shared `aly` profile. T3 Code manages its
-own background service, configured manually.
+NixOS development VM on [Petalburg](../petalburg/README.md), managed with NixOS, Determinate Nix, and Home Manager's shared `aly` profile. T3 Code manages its own background service, configured manually.
 
 | Component    | Configuration                                      |
 | ------------ | -------------------------------------------------- |
@@ -12,5 +10,4 @@ own background service, configured manually.
 | Access       | Tailscale SSH as `aly`; T3 at `http://oldale:3773` |
 | Flake output | `nixosConfigurations.oldale`                       |
 
-See the [development VM runbook](../../../../docs/development-vms.md) for setup
-and operations.
+See the [development VM runbook](../../../../docs/development-vms.md) for setup and operations.

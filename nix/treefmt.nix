@@ -16,7 +16,18 @@
         alejandra.enable = true;
         deadnix.enable = true;
         opa.enable = isLinux;
-        prettier.enable = true;
+        prettier = {
+          enable = true;
+          settings.overrides = [
+            {
+              files = ["*.md" "*.mdx"];
+              options = {
+                printWidth = 1000;
+                proseWrap = "never";
+              };
+            }
+          ];
+        };
         ruff-check.enable = true;
         ruff-format.enable = true;
         shellcheck.enable = true;
