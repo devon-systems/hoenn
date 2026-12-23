@@ -53,6 +53,7 @@ jobs:
       oldale: ${{ steps.plan.outputs.oldale || 'false' }}
       petalburg: ${{ steps.plan.outputs.petalburg || 'false' }}
       rustboro: ${{ steps.plan.outputs.rustboro || 'false' }}
+      slateport: ${{ steps.plan.outputs.slateport || 'false' }}
       verdanturf: ${{ steps.plan.outputs.verdanturf || 'false' }}
     steps:
       - name: Checkout
@@ -194,6 +195,28 @@ jobs:
         run: >-
           nix build --no-update-lock-file --print-out-paths
           .#nixosConfigurations.lilycove.config.system.build.toplevel
+
+  build-slateport:
+    name: Build slateport
+    needs: plan
+    if: needs.plan.outputs.slateport == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Setup Nix
+        uses: devon-systems/.github/actions/setup-nix@8932f4901feb8810198e89a8f561c052025ad18b
+        with:
+          cachix-name: alyraffauf
+          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      - name: Build NixOS host
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          .#nixosConfigurations.slateport.config.system.build.toplevel
 
   build-lavaridge:
     name: Build lavaridge

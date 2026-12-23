@@ -16,6 +16,7 @@ keys:
   - &user_aly_oldale age1ewu4rzfgcfqxpzxws5x8qfdx4nq5yeusrr8n4grm8vdkjrgwxckshcgmut
   - &user_aly_petalburg age162sx8kppp90mjxw88eqs78hgnpkddf8k9kgtksmmexzvcdxknpkspmkgaf
   - &user_aly_rustboro age1y8sd6dtzcyjt0jqftp0k09xhexa8889n30dwlgkg9zxc8zh9lyqshl8y40
+  - &user_aly_slateport age1lkdnqkvw88afaf0099dkeqqvflg92rtaf575y4gzrzvrf0n3re2q4ac6v4
   - &user_aly_verdanturf age1zl4dad3jwhff9f8smv9l2g78g2fpa7huye9354y9vvhrw03vs47skqhue3
   # === host keys (root@<host>) ===
   - &host_dewford age1wpzj4repxl2va9k8dlwq8dwwt2rpngw940tqcuxtnw8ae2j3338qac25au
@@ -27,6 +28,7 @@ keys:
   - &host_oldale age1zjnpnk0nd9fjwnwcxs7up8qxtqcdvpykhacmf9v6uqug8dq86cmscn23zv
   - &host_petalburg age1g20str5ef8922ggeqxqj46x2zfws04w2529mzl5776kd8jl4y56s5yx83w
   - &host_rustboro age1jw50thrh75zv6jencq5y9rqly0wvn4ck5q9zwyj8actg8h9kjq6qwvk7d8
+  - &host_slateport age16scj6p2lzjaj7egz68yp0xj3w5g7c2lqy4mz93a3lqfdmecducush8cf2j
   - &host_verdanturf age1stu2yfc2lvl7vep499lwehwlgm7328u64m7z5sddvekfre95xguqj267kr
   - &flux_k8s age1e835ka44gxxfj4zd6wgklnsxxxevny8269gaz5acgvkw3w407dqqyspdky
 
@@ -43,6 +45,7 @@ creation_rules:
           - *user_aly_oldale
           - *user_aly_petalburg
           - *user_aly_rustboro
+          - *user_aly_slateport
           - *user_aly_verdanturf
           - *host_dewford
           - *host_fallarbor
@@ -53,6 +56,7 @@ creation_rules:
           - *host_oldale
           - *host_petalburg
           - *host_rustboro
+          - *host_slateport
           - *host_verdanturf
   - path_regex: ^k8s/secrets/.*\.ya?ml$
     encrypted_regex: ^(data|stringData)$
@@ -67,6 +71,7 @@ creation_rules:
           - *user_aly_oldale
           - *user_aly_petalburg
           - *user_aly_rustboro
+          - *user_aly_slateport
           - *user_aly_verdanturf
           - *host_dewford
           - *host_fallarbor
@@ -77,5 +82,6 @@ creation_rules:
           - *host_oldale
           - *host_petalburg
           - *host_rustboro
+          - *host_slateport
           - *host_verdanturf
           - *flux_k8s

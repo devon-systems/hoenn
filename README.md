@@ -12,6 +12,7 @@ See also [Johto](https://github.com/devon-systems/johto) for the homelab, [Sinno
 | [`lilycove`](nix/hosts/nixos/lilycove/README.md)          | NixOS                   | `nixosConfigurations.lilycove`    |
 | [`mauville`](nix/hosts/nixos/mauville/README.md)          | NixOS                   | `nixosConfigurations.mauville`    |
 | [`petalburg`](nix/hosts/nixos/petalburg/README.md)        | NixOS                   | `nixosConfigurations.petalburg`   |
+| [`slateport`](nix/hosts/nixos/slateport/README.md)        | NixOS                   | `nixosConfigurations.slateport`   |
 | [`rustboro`](nix/hosts/system-manager/rustboro/README.md) | Ubuntu (system-manager) | `systemConfigs.rustboro`          |
 | [`fallarbor`](nix/hosts/darwin/fallarbor/README.md)       | nix-darwin              | `darwinConfigurations.fallarbor`  |
 | [`fortree`](nix/hosts/darwin/fortree/README.md)           | nix-darwin              | `darwinConfigurations.fortree`    |
