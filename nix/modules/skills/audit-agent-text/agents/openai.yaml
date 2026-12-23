@@ -1,0 +1,6 @@
+interface:
+  display_name: "Audit Agent Text"
+  short_description: "Audit agent docs and skills and run blinded ablation evals"
+  default_prompt: "Use $audit-agent-text to audit the agent-facing markdown and skills in this repository."
+policy:
+  allow_implicit_invocation: false

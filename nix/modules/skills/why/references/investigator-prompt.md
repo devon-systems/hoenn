@@ -18,8 +18,7 @@ Work like a **careful, cautious, and precise investigator**. Surface evidence an
 
 **Key symbols:** {SYMBOLS}
 
-**Initial commits touching this code (most recent first):**
-{COMMIT_LIST}
+**Initial commits touching this code (most recent first):** {COMMIT_LIST}
 
 **PR numbers extracted from commit messages:** {PR_NUMBERS}
 
@@ -56,7 +55,7 @@ Return your findings in this structure. The synthesizer reads it directly.
 
 ### Source
 
-Which source you investigated (source control, issue / ticket tracker, long-form documents, real-time team chat, infrastructure observability, error / exception tracking, product analytics warehouse, code comments, etc.).
+Which source you investigated (source control, Linear, Slack, or code comments).
 
 ### What I Searched
 

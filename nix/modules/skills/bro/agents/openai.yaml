@@ -1,0 +1,6 @@
+interface:
+  display_name: "Bro"
+  short_description: "Restate the last message in plain human language"
+  default_prompt: "Use $bro to restate your last message plainly without jargon."
+policy:
+  allow_implicit_invocation: false
