@@ -1,0 +1,6 @@
+interface:
+  display_name: "Proptest"
+  short_description: "Model-based property testing, mutation checks, and root-cause fixes"
+  default_prompt: "Use $proptest to build property-testing coverage for this target, verify mutation adequacy, and deliver verified fixes."
+policy:
+  allow_implicit_invocation: false

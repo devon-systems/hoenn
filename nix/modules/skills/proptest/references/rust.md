@@ -1,0 +1,21 @@
+# Rust property-testing harness (`proptest`)
+
+Apply these Rust-specific patterns alongside the specification, generator, and effect-reification principles in [`SKILL.md`](../SKILL.md).
+
+**Fast leaf loops (`0.5–3s`).** Place discovery properties inside the narrowest leaf crate (`cargo test -p <leaf> --lib <law_name>`) or a minimal pocket test target rather than linking workspace-wide integration binaries on every edit (verifying Cargo actually links and runs nested `tests/subdir/*.rs` targets). Add `proptest = "1"` under `[dev-dependencies]` in the disposable discovery snapshot—keeping the suite intact across mutation challenging and patch hammering while omitting temporary `[dev-dependencies]` from standalone unit-test patches in repositories that do not retain `proptest`—and isolate `CARGO_TARGET_DIR` per snapshot (sharing `CARGO_HOME` rather than a live `target/` directory). Iterate generator compilation at `PROPTEST_CASES=64` (setting `PROPTEST_DISABLE_FAILURE_PERSISTENCE=1` or `failure_persistence: None` in `ProptestConfig` during `Red` calibration and mutation runs so `proptest-regressions/` files do not dirty scratch trees), widen to `PROPTEST_CASES=1000..10000` once initial runs commute, and redirect verbose runner output to `/tmp/proptest-<leaf>-<law_name>.log`.
+
+**Index-driven generators, shrink-local co-generation, and raw-wire emitters.**
+
+- _Stateful `Vec<Op>` traces:_ define an explicit `#[derive(Debug, Clone)] enum Op` over uninterpreted finite sorts (`Key(0..4)`, `Atom(0..4)`) and select live handles via `proptest::sample::Index` (`idx.index(live.len())`) rather than step-by-step `prop_flat_map` or `prop_assume!` chains; draw Groce swarm masks (`prop::bits::u8::sampled(3..6, 0..8)`) alongside full-vocabulary traces, ordering struct/tuple fields so `Vec<Op>` shrinks before leaf values.
+- _Dependent `(Container, Query)` pairs:_ in `proptest`, `prop_flat_map` resets right-hand shrinking whenever the left-hand container shrinks; co-generate `(Container, Vec<proptest::sample::Index>)` (or a small `SelectorRecipe` struct) and project the concrete valid, wildcard, or boundary query deterministically from `&Container`.
+- _Avoiding `serde_json::Map` wire quotients:_ `serde_json::Map` is a deduplicating `BTreeMap` that emits only canonical UTF-8 JSON; when testing parsers, validators, or deserializers (`#[serde(deny_unknown_fields)]`), pair structured values with a raw `Vec<(Key, RawJsonFragment)>` string builder to cover duplicate keys, non-canonical escapes, `-0`, and float-overflow literals (`1e400`).
+
+**Per-trial `TempDir` isolation.** `proptest!` executes hundreds of trials and shrink steps inside one process: construct `tempfile::TempDir::new()` _inside_ the `proptest!` closure—never in a shared `OnceLock` or outer `#[test]` body—and invoke child `std::process::Command` calls with `.env_clear()`, explicit `.env(...)` bindings, and `.current_dir(&work)`.
+
+**Standard CI build matrix (`--release`, `Miri` Tree Borrows, concurrency schedules).**
+
+- **Release parity:** Always run regression tests and candidate patches under `cargo test --release`, where wrapping `Z_2^w` arithmetic, `debug_assert!` elision, and LLVM optimizations can diverge from debug builds.
+- **`unsafe` aliasing and provenance (`Miri` Tree Borrows):** On pure-Rust modules using `unsafe`, `Pin`, raw pointers, or custom collections, run `MIRIFLAGS="-Zmiri-tree-borrows -Zmiri-symbolic-alignment-check -Zmiri-preemption-rate=0.05" PROPTEST_DISABLE_FAILURE_PERSISTENCE=1 PROPTEST_CASES=16 cargo +nightly miri test -p <leaf> <law_name> > /tmp/miri-<leaf>-<law_name>.log 2>&1` (adding `-Zmiri-strict-provenance` when the crate avoids `expose_provenance`, and `-Zmiri-disable-isolation` when `TempDir` touches the host filesystem; subprocesses and C `-sys` FFI bindings require native test runs rather than `Miri`).
+- **Concurrency schedules:** On lock-free queues, caches, or atomics, pair sequential `proptest` suites with `loom` or `shuttle` schedule exploration over `2–3` threads and `0..3` keys.
+
+**Clean `#[test]` extraction.** Once `proptest` shrinks to a `1`-minimal sequence, write a dependency-free `#[test]` function at the established contract boundary with literal values (`sut`, `expected`) and `assert_eq!`, leaving temporary `proptest-regressions/` files and discovery helpers out of the final patch.
