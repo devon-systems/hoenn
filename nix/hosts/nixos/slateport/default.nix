@@ -75,6 +75,9 @@
       t3codeCli
       aly
       comin
+      alloy
+      smartctl
+      filesystemMetrics
       nh
       nix
       sudo
