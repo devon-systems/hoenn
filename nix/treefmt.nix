@@ -58,7 +58,6 @@
       };
 
       settings.excludes = [
-        "dashboard/**"
         "k8s/charts/*/templates/**"
         "secrets/**"
         "k8s/flux-system/gotk-components.yaml"

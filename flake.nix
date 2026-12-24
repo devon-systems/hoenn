@@ -8,6 +8,10 @@
       inputs.flake-parts.follows = "flake-parts";
       inputs.nix-darwin.follows = "nix-darwin";
     };
+    hoenn-dashboard = {
+      url = "github:devon-systems/hoenn-dashboard";
+      flake = false;
+    };
     import-tree.url = "github:denful/import-tree";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";

@@ -706,6 +706,22 @@
         "type": "github"
       }
     },
+    "hoenn-dashboard": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798150120,
+        "narHash": "sha256-wnB+DsCUDr6958aJ/37ZClLRXR0BsNroXImzQ+BFLLg=",
+        "owner": "devon-systems",
+        "repo": "hoenn-dashboard",
+        "rev": "b4b20399676ba3e34602ad86e3ddcbb9189bb514",
+        "type": "github"
+      },
+      "original": {
+        "owner": "devon-systems",
+        "repo": "hoenn-dashboard",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -1367,6 +1383,7 @@
         "eevee": "eevee",
         "flake-parts": "flake-parts_2",
         "helium-browser": "helium-browser",
+        "hoenn-dashboard": "hoenn-dashboard",
         "home-manager": "home-manager_2",
         "import-tree": "import-tree",
         "lanzaboote": "lanzaboote",
