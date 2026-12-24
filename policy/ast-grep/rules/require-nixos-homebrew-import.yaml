@@ -1,0 +1,26 @@
+id: require-nixos-homebrew-import
+language: nix
+severity: error
+message: Modules configuring hoenn.homebrew must import self.nixosModules.homebrew.
+files:
+  - nix/modules/**/*.nix
+ignores:
+  - nix/modules/homebrew.nix
+rule:
+  kind: binding
+  all:
+    - has:
+        field: attrpath
+        regex: (^|\.)hoenn\.homebrew(\.|$)
+    - not:
+        has:
+          field: attrpath
+          regex: ^options\.
+    - inside:
+        kind: source_code
+        stopBy: end
+        not:
+          has:
+            kind: select_expression
+            regex: ^self\.nixosModules\.homebrew$
+            stopBy: end

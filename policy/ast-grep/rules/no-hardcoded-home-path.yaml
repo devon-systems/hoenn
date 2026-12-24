@@ -1,0 +1,13 @@
+id: no-hardcoded-home-path
+language: nix
+severity: error
+message: Use config.home.homeDirectory instead of hardcoding /Users/aly or /home/aly.
+files:
+  - nix/modules/**/*.nix
+  - nix/hosts/**/*.nix
+ignores:
+  - nix/modules/aly.nix
+  - nix/hosts/home-manager/*/default.nix
+rule:
+  kind: string_fragment
+  regex: (^|[^a-zA-Z0-9_/])/(Users|home)/aly(/|$|[^a-zA-Z0-9_-])

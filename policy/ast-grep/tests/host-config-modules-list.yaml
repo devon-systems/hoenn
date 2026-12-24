@@ -1,0 +1,25 @@
+id: host-config-modules-list
+valid:
+  - |
+    {inputs, self, ...}: {
+      flake.nixosModules.example = {
+        networking.hostName = "example";
+        home-manager.users.aly.imports = with self.homeModules; [fish];
+      };
+      flake.nixosConfigurations.example = inputs.nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = with self.nixosModules; [fish example];
+      };
+    }
+invalid:
+  - |
+    {inputs, self, ...}: {
+      flake.nixosModules.example = {
+        networking.hostName = "example";
+        imports = with self.nixosModules; [fish];
+      };
+      flake.nixosConfigurations.example = inputs.nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [self.nixosModules.example];
+      };
+    }

@@ -1,0 +1,14 @@
+id: require-nixos-homebrew-import
+valid:
+  - |
+    {self, ...}: {
+      flake.nixosModules.example = {
+        imports = [self.nixosModules.homebrew];
+        hoenn.homebrew.brews = ["jq"];
+      };
+    }
+invalid:
+  - |
+    {
+      flake.nixosModules.example.hoenn.homebrew.brews = ["jq"];
+    }

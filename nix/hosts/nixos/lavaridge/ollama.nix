@@ -3,8 +3,8 @@ _: {
     services.ollama = {
       enable = true;
       package = pkgs.ollama-rocm;
+      # The firewall trusts tailscale0 and hoenn, keeping Ollama off the LAN.
       host = "0.0.0.0";
-      openFirewall = true;
       loadModels = ["embeddinggemma-2"];
 
       environmentVariables = {

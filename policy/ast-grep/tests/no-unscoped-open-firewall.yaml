@@ -1,0 +1,32 @@
+id: no-unscoped-open-firewall
+valid:
+  - |
+    {
+      networking.firewall.interfaces.cni0.allowedTCPPorts = [3020];
+    }
+  - |
+    {
+      networking.firewall.interfaces.incusbr0 = {
+        allowedTCPPorts = [53];
+        allowedUDPPorts = [53 67];
+      };
+    }
+  - |
+    {
+      services.ollama.openFirewall = false;
+    }
+invalid:
+  - |
+    {
+      services.ollama.openFirewall = true;
+    }
+  - |
+    {
+      networking.firewall.allowedTCPPorts = [2049];
+    }
+  - |
+    {
+      networking.firewall = {
+        allowedUDPPorts = [2049];
+      };
+    }

@@ -1,0 +1,38 @@
+id: no-unscoped-open-firewall
+language: nix
+severity: error
+message: Do not open ports globally with openFirewall = true or unscoped networking.firewall.allowed*Ports; trust tailscale0/hoenn or scope ports to networking.firewall.interfaces.<iface>.
+files:
+  - nix/modules/**/*.nix
+  - nix/hosts/**/*.nix
+ignores:
+  - nix/modules/tailscale/default.nix
+  - nix/modules/wireguard-hoenn/lan.nix
+  - nix/hosts/nixos/mauville/homebridge.nix
+rule:
+  any:
+    - kind: binding
+      all:
+        - has:
+            field: attrpath
+            regex: (^|\.)openFirewall$
+        - has:
+            field: expression
+            kind: variable_expression
+            regex: ^true$
+    - kind: binding
+      all:
+        - has:
+            field: attrpath
+            regex: (^|\.)allowed(TCP|UDP)(Ports|PortRanges)$
+        - not:
+            has:
+              field: attrpath
+              regex: (^|\.)interfaces\.
+        - not:
+            inside:
+              kind: binding
+              stopBy: end
+              has:
+                field: attrpath
+                regex: (^|\.)interfaces(\.|$)

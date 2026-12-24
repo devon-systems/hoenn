@@ -1,0 +1,22 @@
+id: host-config-modules-list
+language: nix
+severity: error
+message: List host system modules in flake.nixosConfigurations.<host>.modules or flake.darwinConfigurations.<host>.modules, not inside flake.{nixos,darwin}Modules.<host>.imports.
+files:
+  - nix/hosts/nixos/*/default.nix
+  - nix/hosts/darwin/*/default.nix
+rule:
+  kind: binding
+  all:
+    - has:
+        field: attrpath
+        regex: ^imports$
+    - inside:
+        kind: binding_set
+        inside:
+          kind: attrset_expression
+          inside:
+            kind: binding
+            has:
+              field: attrpath
+              regex: ^flake\.(nixosModules|darwinModules)\.[^.]+$

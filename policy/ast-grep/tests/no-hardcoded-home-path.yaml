@@ -1,0 +1,20 @@
+id: no-hardcoded-home-path
+valid:
+  - |
+    {config, ...}: {
+      cacheDir = "${config.home.homeDirectory}/Library/Caches";
+    }
+  - |
+    {
+      # Silverblue / Bazzite checks /var/home/aly explicitly.
+      shellInit = "test $PWD = /var/home/aly";
+    }
+invalid:
+  - |
+    {
+      homeDir = "/Users/aly";
+    }
+  - |
+    {
+      cacheDir = "/home/aly/.cache/tool";
+    }
