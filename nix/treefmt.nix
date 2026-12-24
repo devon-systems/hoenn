@@ -11,7 +11,6 @@
         pythonIncludes = [
           "*.py"
           "nix/modules/skills/algo-qa/scripts/check-lean"
-          "nix/modules/skills/babysit-pr/scripts/pr-wait"
         ];
       in {
         ruff-check = {
