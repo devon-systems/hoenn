@@ -1,4 +1,6 @@
 {inputs, ...}: let
+  cominPackage = pkgs: pkgs.comin or inputs.comin.packages.${pkgs.stdenv.hostPlatform.system}.comin;
+
   cominSettings = {
     enable = true;
     exporter.listen_address = "127.0.0.1";
@@ -14,9 +16,13 @@
   };
 in {
   flake = {
-    nixosModules.comin = {lib, ...}: {
+    nixosModules.comin = {
+      lib,
+      pkgs,
+      ...
+    }: {
       imports = [inputs.comin.nixosModules.comin];
-      services.comin = cominSettings;
+      services.comin = cominSettings // {package = lib.mkDefault (cominPackage pkgs);};
 
       systemd.services.comin = {
         environment.NIX_CONFIG = lib.mkDefault "eval-cores = 0";
@@ -56,7 +62,7 @@ in {
       services.comin =
         cominSettings
         // {
-          package = (pkgs.comin or inputs.comin.packages.${pkgs.stdenv.hostPlatform.system}.comin).overrideAttrs (previous: {
+          package = (cominPackage pkgs).overrideAttrs (previous: {
             patches = (previous.patches or []) ++ [./_darwin-lifecycle.patch];
             doCheck = true;
             checkPhase = ''
