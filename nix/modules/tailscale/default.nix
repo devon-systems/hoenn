@@ -11,7 +11,7 @@
         ];
 
         # Resolve short hostnames for Tailscale SSH.
-        search = ["narwhal-snapper.ts.net"];
+        search = [self.lib.tailnetDomain];
       };
 
       services.tailscale.enable = true;

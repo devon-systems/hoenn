@@ -1,4 +1,11 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: let
+  lemonadeCatalog = self.lib.lemonade;
+  inherit (lemonadeCatalog) models;
+in {
   flake.nixosModules.lavaridge = {
     lib,
     pkgs,
@@ -18,8 +25,8 @@
     gufoPkg = pkgs.callPackage ./_gufo.nix {};
     gufoLemondShim = gufoPkg.mkLemondShim {
       servedModelNames = [
-        "Qwen4-35B-A3B-Gufo"
-        "user.Qwen4-35B-A3B-Gufo"
+        lemonadeCatalog.defaultModel
+        models.${lemonadeCatalog.defaultModel}.recipeKey
         "Qwen4-35B-A3B"
       ];
     };
@@ -57,11 +64,11 @@
         # The firewall only trusts Tailscale and Hoenn WireGuard, so this
         # stays off the LAN while other Hoenn hosts can reach the API.
         host = "0.0.0.0";
-        port = 13305;
+        inherit (lemonadeCatalog) port;
 
         models = [
           "Muse-Glimmer-30B-GGUF"
-          "user.Qwen3.8-27B-DFlash-GGUF"
+          models."Qwen3.8-27B-DFlash-GGUF".recipeKey
         ];
         customModels = {
           "Qwen3.8-27B-DFlash-GGUF" = {
@@ -73,7 +80,7 @@
             recipe = "llamacpp";
             labels = ["chat" "reasoning" "vision" "tool-calling" "dflash"];
             recipe_options = {
-              ctx_size = 262144;
+              ctx_size = models."Qwen3.8-27B-DFlash-GGUF".contextSize;
               llamacpp_args = "--batch-size 4096 --ubatch-size 2048 --cache-type-k q8_0 --cache-type-v q8_0 --spec-draft-n-max 5";
             };
           };
@@ -88,7 +95,7 @@
             labels = ["chat" "reasoning" "vision" "tool-calling" "mtp"];
             size = 34.6;
             recipe_options = {
-              ctx_size = 262144;
+              ctx_size = models."Qwen4-35B-A3B-Gufo".contextSize;
               llamacpp_backend = "vulkan";
             };
           };
@@ -115,21 +122,21 @@
         # false above disables pressure polling. Reload is transparent — a
         # request that arrives mid-eviction interrupts it and is served.
         recipeOptions = {
-          "builtin.Muse-Glimmer-30B-GGUF" = {
+          ${models."Muse-Glimmer-30B-GGUF".recipeKey} = {
             auto_evict = true;
             evict_idle_timeout = 3600;
-            ctx_size = 131072;
+            ctx_size = models."Muse-Glimmer-30B-GGUF".contextSize;
             llamacpp_args = "--batch-size 4096 --ubatch-size 2048 --cache-type-k q8_0 --cache-type-v q8_0 --spec-draft-n-max 3";
           };
-          "user.Qwen3.8-27B-DFlash-GGUF" = {
+          ${models."Qwen3.8-27B-DFlash-GGUF".recipeKey} = {
             auto_evict = true;
             evict_idle_timeout = 3600;
           };
-          "user.Qwen3.8-Flash-Next-Strata" = {
+          ${models."Qwen3.8-Flash-Next-Strata".recipeKey} = {
             auto_evict = true;
             evict_idle_timeout = 3600;
           };
-          "user.Qwen4-35B-A3B-Gufo" = {
+          ${models."Qwen4-35B-A3B-Gufo".recipeKey} = {
             auto_evict = true;
             evict_idle_timeout = 3600;
           };
@@ -156,7 +163,7 @@
           "--conversation-cache-min-free-mib"
           "8192"
         ];
-        contextSize = 65536;
+        contextSize = models."Qwen3.8-Flash-Next-Strata".contextSize;
         # 17700 budgets slightly more bytes than the full IQ1 expert set.
         # 14700 measured 20480 resident experts with healthy free RAM.
         expertCache = 17700;

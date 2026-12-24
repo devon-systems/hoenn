@@ -3,11 +3,6 @@
   self,
   ...
 }: {
-  flake.nixosConfigurations.lavaridge = inputs.nixpkgs.lib.nixosSystem {
-    system = "x86_64-linux";
-    modules = [self.nixosModules.lavaridge];
-  };
-
   flake.nixosModules.lavaridge = {
     networking.hostName = "lavaridge";
     # Keep build/check toolchains warm longer on the 2 TB primary workstation.
@@ -65,8 +60,11 @@
       vscode
       zedEditor
     ];
+  };
 
-    imports = with self.nixosModules; [
+  flake.nixosConfigurations.lavaridge = inputs.nixpkgs.lib.nixosSystem {
+    system = "x86_64-linux";
+    modules = with self.nixosModules; [
       inputs.determinate.nixosModules.default
       nixpkgs
       authorizedKeys
@@ -112,6 +110,7 @@
       observabilityCanary
       syncthing
       wireguardHoenn
+      wireguardHoennLan
       graphicalBoot
       trackpoint
       qmk
@@ -123,6 +122,7 @@
       printing
       upower
       linger
+      lavaridge
     ];
   };
 

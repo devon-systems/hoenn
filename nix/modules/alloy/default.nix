@@ -41,7 +41,7 @@ in {
       configuration = pkgs.writeText "config.alloy" (alloyConfig {
         hostName = config.networking.hostName;
         isLinux = false;
-        server = "mauville.narwhal-snapper.ts.net";
+        server = self.lib.tailnetHost "mauville";
         cominPort =
           if config.services.comin.enable or false
           then config.services.comin.exporter.port

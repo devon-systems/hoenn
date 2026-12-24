@@ -1,4 +1,8 @@
-{self, ...}: {
+{
+  lib,
+  self,
+  ...
+}: {
   flake.homeModules.opencode = {config, ...}: {
     imports = [
       self.homeModules.bun
@@ -22,7 +26,7 @@
         name = "Kanto";
         package = "@opencode/ai/providers/openai-compatible";
         settings = {
-          baseURL = "https://openwebui.narwhal-snapper.ts.net/api";
+          baseURL = "https://${self.lib.tailnetHost "openwebui"}/api";
           apiKey = "{file:${config.sops.secrets.openwebui.path}}";
         };
 
@@ -50,28 +54,16 @@
         name = "Lavaridge";
         package = "@opencode/ai/providers/openai-compatible";
         settings = {
-          baseURL = "http://lavaridge.narwhal-snapper.ts.net:13305/api/v1";
+          baseURL = self.lib.lemonade.baseUrl;
           # Lemonade over Tailscale takes no key; the provider still sends one.
           apiKey = "unused";
         };
-        models = {
-          "Qwen4-35B-A3B-Gufo" = {
-            name = "Qwen 4 35B A3B (Gufo)";
-            limit.context = 262144;
-          };
-          "Qwen3.8-Flash-Next-Strata" = {
-            name = "Qwen 3.8 Flash Next (Strata)";
-            limit.context = 65536;
-          };
-          "Qwen3.8-27B-DFlash-GGUF" = {
-            name = "Qwen 3.8 27B DFlash (Lemonade)";
-            limit.context = 262144;
-          };
-          "Muse-Glimmer-30B-GGUF" = {
-            name = "Muse Glimmer 30B (Lemonade)";
-            limit.context = 131072;
-          };
-        };
+        models =
+          lib.mapAttrs (_: model: {
+            name = model.displayName;
+            limit.context = model.contextSize;
+          })
+          self.lib.lemonade.models;
       };
     };
   };

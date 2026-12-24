@@ -64,7 +64,7 @@
             ""
             "!tg auth git-credential"
           ];
-          "https://forgejo.narwhal-snapper.ts.net".username = "alyraffauf";
+          "https://${self.lib.tailnetHost "forgejo"}".username = "alyraffauf";
         };
 
         alias = {

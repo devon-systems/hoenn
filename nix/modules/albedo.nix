@@ -3,9 +3,7 @@
   self,
   ...
 }: {
-  flake.homeModules.albedo = let
-    lavaridgeUrl = "http://lavaridge.narwhal-snapper.ts.net:13305/api/v1";
-  in {
+  flake.homeModules.albedo = {
     imports = [
       inputs.albedo.homeModules.default
       self.homeModules.mcp
@@ -23,10 +21,10 @@
         # and the other Lemonade models from /api/v1/models automatically.
         config.providers.lavaridge = {
           extension = "openai";
-          baseUrl = lavaridgeUrl;
+          baseUrl = self.lib.lemonade.baseUrl;
           # Clear any stale pin from the old creds.json activation workaround.
           accountId = null;
-          model = "Qwen4-35B-A3B-Gufo";
+          model = self.lib.lemonade.defaultModel;
           protocol = "chat_completions";
         };
 

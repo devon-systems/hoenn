@@ -2,8 +2,43 @@
   lib,
   self,
   ...
-}: {
+}: let
+  tailnetDomain = "narwhal-snapper.ts.net";
+  tailnetHost = host: "${host}.${tailnetDomain}";
+  lemonadePort = 13305;
+  lemonadeModels = {
+    "Qwen4-35B-A3B-Gufo" = {
+      displayName = "Qwen 4 35B A3B (Gufo)";
+      contextSize = 262144;
+      recipeKey = "user.Qwen4-35B-A3B-Gufo";
+    };
+    "Qwen3.8-Flash-Next-Strata" = {
+      displayName = "Qwen 3.8 Flash Next (Strata)";
+      contextSize = 65536;
+      recipeKey = "user.Qwen3.8-Flash-Next-Strata";
+    };
+    "Qwen3.8-27B-DFlash-GGUF" = {
+      displayName = "Qwen 3.8 27B DFlash (Lemonade)";
+      contextSize = 262144;
+      recipeKey = "user.Qwen3.8-27B-DFlash-GGUF";
+    };
+    "Muse-Glimmer-30B-GGUF" = {
+      displayName = "Muse Glimmer 30B (Lemonade)";
+      contextSize = 131072;
+      recipeKey = "builtin.Muse-Glimmer-30B-GGUF";
+    };
+  };
+in {
   flake.lib = {
+    inherit tailnetDomain tailnetHost;
+
+    lemonade = {
+      port = lemonadePort;
+      baseUrl = "http://${tailnetHost "lavaridge"}:${toString lemonadePort}/api/v1";
+      defaultModel = "Qwen4-35B-A3B-Gufo";
+      models = lemonadeModels;
+    };
+
     # Hash a single repository file into the Nix store so unrelated repo edits
     # do not invalidate host derivations.
     repoFile = path:

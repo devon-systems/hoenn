@@ -3,7 +3,7 @@
   self,
   ...
 }: let
-  domain = "narwhal-snapper.ts.net";
+  domain = self.lib.tailnetDomain;
   builders = [
     {
       name = "lavaridge";

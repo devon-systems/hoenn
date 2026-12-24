@@ -91,6 +91,7 @@
       observabilityCanary
       syncthing
       wireguardHoenn
+      wireguardHoennLan
       linger
       petalburg
     ];
