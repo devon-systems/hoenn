@@ -1,6 +1,4 @@
 interface:
-  display_name: "Auto"
+  display_name: "Full Send"
   short_description: "Autonomously complete a task end-to-end through final merge"
-  default_prompt: "Use $auto to complete this task, pass the merge gate, and merge the PR."
-policy:
-  allow_implicit_invocation: false
+  default_prompt: "Use $full-send to complete this task, pass the merge gate, and merge the PR."

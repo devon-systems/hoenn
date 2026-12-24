@@ -1,13 +1,11 @@
 ---
-name: auto
-description: Autonomously complete a task end-to-end, including final merge.
-disable-model-invocation: true
-user-invocable: true
+name: full-send
+description: Trigger this only when the user explicitly says 'full send'. Autonomously complete a task end-to-end, including final merge.
 ---
 
-# Auto
+# Full Send
 
-Complete the task end-to-end unattended, from current state to a merged PR.
+Complete the task end-to-end unattended, from current state to a merged PR. Only assume this autonomy when the user explicitly says "full send".
 
 ## Permissions and guardrails
 
@@ -34,13 +32,6 @@ All must be true on the latest commit:
 - No human review still requests changes.
 - The PR is open, not draft/`WIP:`, up to date with the default branch, and mergeable (`BEHIND` or `DIRTY` means rebase and re-verify).
 
-## WIP on pushback
-
-If the PR is open and the user pushes back in any way (disagrees, asks for changes, or questions the diff), mark it WIP before investigating or editing:
-
-1. If already merged or closed, stop and report immediately. Otherwise convert to draft (`gh pr ready --undo`), prefix the title with `WIP:`, and confirm auto-merge and merge queue are off.
-2. Keep draft and `WIP:` while iterating or handing back unresolved. Once fixed and pushed, remove `WIP:`, run `gh pr ready`, and resume `babysit-pr`.
-
 ## Handoff and blockers
 
-Report the PR link, merge commit (or PR state if blocked), proof, review outcome, decisions made, and risks. If blocked (cannot prove the change, merge gate cannot pass, ambiguous goal, obsolete PR, or out-of-scope action such as production or data deletion), stop watching the PR and ask the user with the question tool, including the PR link, blocker, and options (recommendation first). Decide everything else yourself and list those calls in the final report.
+Report the PR link, merge commit (or PR state if blocked), proof, review outcome, decisions made, and risks. If blocked (cannot prove the change, merge gate cannot pass, ambiguous goal, obsolete PR, or out-of-scope action such as production or data deletion), stop watching the PR and ask the user with the question tool, including the PR link, blocker, and options (recommendation first). Decide everything else yourself and list those calls in the final report. Settle your thread when done.
