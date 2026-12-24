@@ -14,6 +14,7 @@ All hosts live on `narwhal-snapper.ts.net` and resolve over Tailscale by short n
 | `fallarbor`  | desktop | macOS  | M4 10c, 16G     | Always on       | Mac mini, `aarch64-darwin` Nix builder                     |
 | `dewford`    | vm      | NixOS  | 4 vCPU, 8G      | With hypervisor | Incus dev VM on `petalburg`                                |
 | `oldale`     | vm      | NixOS  | 4 vCPU, 8G      | With hypervisor | Incus dev VM on `petalburg`                                |
+| `slateport`  | devbox  | NixOS  | 4c/8t, 16G      | Always on       | Headless Framework T3 Code devbox                          |
 | `fortree`    | laptop  | macOS  | M5 Pro 18c, 24G | Intermittent    | Sleeps when closed                                         |
 | `verdanturf` | laptop  | macOS  | A18 Pro 6c, 8G  | Intermittent    | Sleeps when closed                                         |
 | `lilycove`   | laptop  | NixOS  | 10c/20t, 16G    | Intermittent    | Sleeps when closed                                         |
