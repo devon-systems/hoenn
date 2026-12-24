@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 64" shape-rendering="crispEdges">
+<defs>
+ <g id="cloud"><path fill="#fff" d="M0 9h4V6h5V3h4V1h8v2h4v4h6v2h4v2H0z"/><path fill="#d6f9ff" d="M4 11h26v2H4zM9 9h8V7h4v4H9z"/></g>
+ <g id="pine"><path fill="#185573" d="M4 15v-3H0V7h1V4h2V1h2V0h2v2h2v3h1v3h1v4H7v3z"/><path fill="#15896d" d="M1 11V7h1V5h2V2h3v3h2v3h1v3z"/><path fill="#58c85c" d="M1 8h2V4h1V2h3v2h1v3H6v2H1z"/><path fill="#bcf273" d="M3 5h1V2h2v2H5v2H3z"/></g>
+ <g id="grove"><use xlink:href="#pine" y="2"/><use xlink:href="#pine" x="8"/><use xlink:href="#pine" x="15" y="3"/><use xlink:href="#pine" x="5" y="5"/></g>
+ <g id="wave"><path fill="#95f5ee" d="M0 1h5V0h3v1h4v1H0z"/></g>
+ <g id="bird"><path fill="#34668b" d="M0 0h3v1h2V0h3v1H6v1H5v1H3V2H2V1H0z"/></g>
+</defs>
+<path fill="#86dcfc" d="M0 0h480v64H0z"/><path fill="#abecff" d="M0 14h480v50H0z"/><path fill="#cff8ff" d="M0 26h480v38H0z"/>
+<use xlink:href="#cloud" x="9" y="17"/><use xlink:href="#cloud" x="173" y="7"/><use xlink:href="#cloud" x="233" y="21"/><use xlink:href="#cloud" x="313" y="4"/><use xlink:href="#cloud" x="436" y="10"/>
+<path fill="#73bdd9" d="M0 35h200l19-6 15 6 28-8 10 3 13-5 10 3 27-16h10l14 9 9-3 21 12 18-6 19 7 21-5 11 4 22-8 13 3v19H0z"/>
+<path fill="#5294bc" d="M287 36l35-24h10l-5 6 11 10-7-1 9 9zm124 0 22-10 7 7 28-11-9 14z"/>
+<path fill="#e8fdff" d="M307 22l15-10h10l11 7-9-2-3 3-6-3-8 5 1-4z"/>
+<path fill="#44babb" d="M0 39l35-6 12 4h160l20-4 15 3 22-4 11 3 16-5 11 3 15-6 15 5 13-4 24 5 55-4 19 6 37-5v12H0z"/>
+<path fill="#23aeeb" d="M0 39h480v25H0z"/><path fill="#58d9ee" d="M0 39h480v6H0zM0 51h480v4H0z"/>
+<path fill="#92f7f2" d="M277 44h172v2h12v4h-7v3h-23v3H311v-2h-19v-3h-20v-4h5z"/>
+<path fill="#ffdd88" d="M282 43h162v2h9v4h-11v2h-17v2H319v-2h-22v-2h-17v-4h2z"/>
+<path fill="#278c78" d="M293 39h140v3h11v5h-14v2H314v-2h-24v-4h3z"/>
+<path fill="#8cda59" d="M294 39h140v2h7v4h-19v2H316v-2h-23z"/>
+<use xlink:href="#grove" x="296" y="25"/><use xlink:href="#grove" x="315" y="21"/><use xlink:href="#grove" x="380" y="22"/><use xlink:href="#grove" x="403" y="24"/>
+<path fill="#ffedab" d="M358 40h9v6h5v5h6v2h-14v-5h-6z"/>
+<g transform="translate(339 16)">
+<path fill="#344667" d="M0 15V9h3V6h3V3h4V1h24v2h4v3h3v3h3v6h-2v12H2V15z"/>
+<path fill="#fff6d5" d="M4 15h36v10H4z"/><path fill="#ff5751" d="M2 13v-3h3V7h3V4h4V3h20v2h4v3h3v3h3v2z"/>
+<path fill="#ffac6a" d="M10 5h22v2H9v2H6V7h4z"/><path fill="#be394f" d="M2 12h40v2H2zM4 22h36v2H4z"/>
+<path fill="#345675" d="M6 16h8v6H6zm24 0h8v6h-8zm-13 1h10v10H17zM17 6h2V4h6v2h2v7h-2v2h-6v-2h-2z"/>
+<path fill="#8beafa" d="M7 17h6v3H7zm24 0h6v3h-6zm-12 2h2v6h-2zm4 0h2v6h-2z"/>
+<path fill="#fff" d="M19 7h1V6h4v1h1v2h-6zm0 4h6v1h-1v1h-4v-1h-1zM21 9h2v2h-2z"/>
+</g>
+<use xlink:href="#pine" x="329" y="32"/><use xlink:href="#pine" x="387" y="31"/>
+<use xlink:href="#bird" x="264" y="10"/><use xlink:href="#bird" x="277" y="16"/><use xlink:href="#bird" x="426" y="7"/>
+<use xlink:href="#wave" x="10" y="48"/><use xlink:href="#wave" x="55" y="59"/><use xlink:href="#wave" x="130" y="44"/><use xlink:href="#wave" x="166" y="54"/><use xlink:href="#wave" x="218" y="47"/><use xlink:href="#wave" x="253" y="58"/><use xlink:href="#wave" x="305" y="58"/><use xlink:href="#wave" x="404" y="56"/><use xlink:href="#wave" x="465" y="48"/>
+</svg>

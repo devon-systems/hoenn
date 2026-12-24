@@ -1,0 +1,52 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hoenn-dashboard
+  namespace: alloy-system
+  annotations:
+    tailscale.com/proxy-group: private-ingress
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - hoenn
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hoenn-dashboard
+                port:
+                  name: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hoenn-dashboard
+  namespace: alloy-system
+spec:
+  ports:
+    - name: http
+      port: 3040
+---
+# The dashboard runs alongside Prometheus and Loki on Mauville.
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: hoenn-dashboard
+  namespace: alloy-system
+  labels:
+    kubernetes.io/service-name: hoenn-dashboard
+    endpointslice.kubernetes.io/managed-by: hoenn
+addressType: IPv4
+ports:
+  - name: http
+    protocol: TCP
+    port: 3040
+endpoints:
+  - addresses:
+      - 10.254.1.2
+    conditions:
+      ready: true

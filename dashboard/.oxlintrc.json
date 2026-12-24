@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "jsx-a11y/media-has-caption": "warn",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "react",
+            "importNames": ["useEffect"],
+            "message": "Avoid useEffect. Prefer ref callbacks, useSyncExternalStore, event handlers, or deriving state during render."
+          }
+        ]
+      }
+    ],
+    "no-restricted-properties": [
+      "error",
+      {
+        "property": "useEffect",
+        "message": "Avoid useEffect. Prefer ref callbacks, useSyncExternalStore, event handlers, or deriving state during render."
+      }
+    ]
+  },
+  "env": {
+    "builtin": true
+  }
+}

@@ -1,0 +1,376 @@
+@import "tailwindcss";
+body {
+  background: #eff6f7;
+  color: #213958;
+  font:
+    16px "Nunito Sans Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  cursor: pointer;
+}
+header {
+  background: white;
+  border-bottom: 2px solid #cedeeb;
+}
+nav,
+main {
+  width: min(1152px, 92%);
+  margin: auto;
+}
+nav,
+.brand,
+nav a,
+.legend,
+.metric,
+.meter,
+.ranges {
+  display: flex;
+  align-items: center;
+}
+nav {
+  gap: 30px;
+  height: 72px;
+  font-weight: 800;
+}
+.brand,
+h1 {
+  font-family: "Press Start 2P", monospace;
+}
+.brand {
+  gap: 14px;
+  font-size: 21px;
+  letter-spacing: -1px;
+  margin-right: 22px;
+}
+.ball {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: 3px solid;
+  border-radius: 50%;
+  background: linear-gradient(#ff5354 44%, #213958 44% 56%, white 56%);
+  box-shadow: inset -4px -3px #1a37522b;
+  transform: rotate(-20deg);
+}
+.ball:after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background: white;
+  border: 3px solid;
+  border-radius: 50%;
+}
+nav a {
+  height: 100%;
+  gap: 8px;
+  border-bottom: 4px solid transparent;
+  padding-top: 4px;
+  color: #59708b;
+}
+nav .active {
+  border-color: #03ab89;
+  color: #007961;
+}
+main {
+  display: grid;
+  gap: 20px;
+  padding: 24px 0 48px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.coast,
+.panel,
+.ranges {
+  border-radius: 12px;
+  background: white;
+  border: 2px solid #cbdce5;
+  box-shadow: 0 3px #dce9ed;
+  overflow: hidden;
+}
+.coast {
+  background: #88defc url("./coast.svg") center center/cover;
+  height: clamp(114px, 12vw, 154px);
+  display: flex;
+  align-items: center;
+  padding: 0 3%;
+  border-color: #275674;
+}
+.coast > div {
+  background: #fffcf1;
+  border: 3px solid #26496a;
+  border-radius: 9px;
+  padding: 18px 24px;
+  box-shadow:
+    inset 0 0 0 3px #bfdfe1,
+    0 4px #2749675e;
+}
+h1 {
+  font-size: clamp(15px, 1.8vw, 23px);
+  letter-spacing: -1px;
+}
+.coast p {
+  font-size: 15px;
+  font-weight: 900;
+  color: #476276;
+  margin-top: 7px;
+}
+.ranges {
+  padding: 3px;
+  border-radius: 9px;
+  gap: 2px;
+  box-shadow: none;
+}
+.ranges button {
+  font-weight: 800;
+  min-width: 48px;
+}
+.ranges [aria-pressed="true"] {
+  background: #254669;
+  color: white;
+}
+.metric {
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 0;
+  font-weight: 850;
+  color: #526781;
+  background: #f8fbfc;
+}
+.metric + .metric {
+  border-left: 1px solid #dbe5ea;
+}
+.metric[aria-pressed="true"] {
+  background: #e4faf2;
+  color: #00755d;
+  box-shadow: inset 0 -4px #09ab84;
+}
+.metric:hover {
+  background: #ebf5f7;
+}
+h2 {
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: -0.4px;
+}
+p,
+time,
+.ticks,
+.gridline,
+th {
+  color: #587089;
+  font-size: 14px;
+  font-weight: 650;
+}
+.legend {
+  gap: 7px;
+  font-weight: 800;
+  font-size: 15px;
+}
+.legend[aria-pressed="true"],
+.legend:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+.plot {
+  height: 214px;
+  margin: 28px 15px 31px 48px;
+  position: relative;
+}
+.plot svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.gridline {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed #ccdae2;
+}
+.gridline span {
+  position: absolute;
+  right: calc(100% + 11px);
+  transform: translateY(-55%);
+}
+.ticks {
+  position: absolute;
+  top: calc(100% + 10px);
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.marker {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-left: 1px solid #254669;
+  pointer-events: none;
+}
+.marker > div {
+  position: absolute;
+  top: 5%;
+  background: #213958;
+  color: white;
+  padding: 10px 14px;
+  white-space: nowrap;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.marker b {
+  float: right;
+  margin-left: 10px;
+}
+small {
+  background: #e6eff4;
+  border-radius: 5px;
+  padding: 1px 8px;
+  font-size: 14px;
+}
+table {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 750;
+  font-size: 15px;
+}
+td,
+th,
+article {
+  padding: 13px 20px;
+  border-top: 1px solid #e1ebf0;
+}
+th {
+  background: #f4f9fb;
+  padding-block: 9px;
+}
+.meter {
+  gap: 12px;
+}
+.meter span {
+  width: clamp(50px, 7vw, 100px);
+  height: 11px;
+  border-radius: 4px;
+  background: #e5edf1;
+  overflow: hidden;
+}
+.meter b {
+  height: 100%;
+  display: block;
+  border-bottom: 3px solid #142b4626;
+}
+input {
+  border: 1px solid #a3bdca;
+  border-radius: 6px;
+  padding: 6px 10px;
+  max-width: 100%;
+}
+article {
+  overflow-wrap: anywhere;
+}
+article p {
+  margin-top: 6px;
+}
+@media (max-width: 800px) {
+  nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .brand {
+    margin: 0;
+    font-size: 16px;
+  }
+  nav a svg,
+  .meter span {
+    display: none;
+  }
+  td,
+  th {
+    padding: 10px;
+  }
+  .coast {
+    background-position: 68% center;
+  }
+  .coast > div {
+    padding: 14px;
+  }
+}
+@media (max-width: 620px) {
+  nav {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-top: 12px;
+    gap: 6px;
+  }
+  .brand {
+    grid-column: span 2;
+  }
+  nav a {
+    order: 2;
+    justify-content: center;
+
+    height: 42px;
+  }
+  nav a svg {
+    display: block;
+  }
+  main {
+    padding-top: 14px;
+    gap: 14px;
+    width: 94%;
+  }
+  .coast {
+    background-position: 70% center;
+    height: 105px;
+  }
+  h1 {
+    font-size: 13px;
+    max-width: 140px;
+    line-height: 1.5;
+  }
+  .coast p {
+    display: none;
+  }
+  .ranges {
+    width: 100%;
+  }
+  .ranges button {
+    flex: 1 1 auto;
+  }
+  .metric {
+    font-size: 13px;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 0;
+  }
+  .plot {
+    height: 160px;
+    margin: 20px 4px 28px 36px;
+  }
+  .ticks,
+  .gridline {
+    font-size: 11px;
+  }
+  .legend {
+    font-size: 13px;
+  }
+  .panel td,
+  .panel th {
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+  .panel .legend {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .marker > div {
+    font-size: 11px;
+    padding: 6px;
+  }
+}
