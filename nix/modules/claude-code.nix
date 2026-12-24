@@ -20,6 +20,8 @@
           sessionUrl = false;
         };
 
+        # Six calendar months can span 184 days.
+        cleanupPeriodDays = 184;
         permissions.defaultMode = "bypassPermissions";
         sandbox.enabled = false;
       };
