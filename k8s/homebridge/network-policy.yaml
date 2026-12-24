@@ -1,0 +1,21 @@
+# Homebridge uses hostNetwork: true for LAN HomeKit discovery; keep egress
+# open for LAN accessories while documenting ingress from Tailscale only.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: homebridge
+  namespace: homebridge
+spec:
+  podSelector:
+    matchLabels:
+      app: homebridge
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: tailscale
+      ports:
+        - protocol: TCP
+          port: 8581
