@@ -5,7 +5,7 @@ description: Monitor a GitHub or Tangled pull request through review and CI. Use
 
 # Babysit PR
 
-Never write your own polling or `sleep` loop. Run at most one watcher per PR. When an event needs no action, end your turn silently and never post or say "still waiting".
+Before starting or restarting a watch, check the live PR state. Stop if the PR is merged or closed. Never write your own polling or `sleep` loop. Run at most one watcher per PR. When an event needs no action, end your turn silently and never post or say "still waiting".
 
 ## Waiting
 
@@ -13,13 +13,7 @@ Never write your own polling or `sleep` loop. Run at most one watcher per PR. Wh
 
 **In T3 Code:** Handle existing checks and comments first, then call T3 Code's built-in `watch_pull_request` (GitHub only) and end your turn. Only the thread that owns the PR watches it (never delegated child tasks). Treat a wake as news, not a merge decision. Always call `unwatch_pull_request` before stopping (ready, blocked, or asking the user). If it reports `"Stopped watching, could not read it"`, check `gh api rate_limit --jq .resources.graphql` and wait for `reset` before watching again.
 
-**Everywhere else:** Run `scripts/pr-wait` from this skill's directory (absolute path):
-
-```bash
-pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]
-```
-
-`ready` (default) waits for required checks, Greptile or Macroscope review, and no unresolved threads; `green` waits for required checks only; `any-change` exits on the first event. It prints one line per event and exits `0` when ready or merged, `1` when action is needed, and `2` on bad input. Run it with the Monitor tool (`timeout_ms: 3600000`) in Claude Code, or as one long background command elsewhere. Restart it after pushing, handling exit `1`, or resuming; do not start a second watcher if another pid already watches the PR.
+**Everywhere else:** Use `gh pr checks <pr> --required --watch` for pending required checks. If the repository designates none, inspect `gh pr checks <pr>` and verify the applicable CI jobs. Check reviews and unresolved threads separately before declaring readiness. If only reviews are pending, use the harness's review notifications when available or report what is outstanding.
 
 **Rate limits:** `gh pr create`, `gh pr view`, and `gh pr checks` use GraphQL. When GraphQL is exhausted, use REST: `gh api repos/<owner>/<repo>/pulls/<n>` for PR state and `gh api repos/<owner>/<repo>/commits/<sha>/check-runs` for checks.
 
@@ -33,7 +27,7 @@ Prefer the `tangled` MCP tools when available; otherwise use the `tg` CLI with `
 
 ## Reviews
 
-Act only on checks and comments newer than the latest push. Verify every finding against the source before changing code. Fix real bugs in the intended case and CI failures (distinguishing repository failures from infrastructure flakes). Advisory bots (such as CodeRabbit or Copilot) do not block merges.
+Check CI on the current head and revisit unresolved threads after each push. Verify every finding against the source before changing code. Fix real bugs in the intended case and CI failures (distinguishing repository failures from infrastructure flakes). Wait for a bot review only when the user or repository requires it.
 
 Keep the PR scoped to the user's goal. Decline unneeded tests, irrelevant edge-case guards, extra compatibility layers, or small optimizations with a written reason and list them as follow-ups. Prefer fixes that delete or narrow code.
 
@@ -41,6 +35,8 @@ When dismissing feedback, reply with a written reason and resolve the thread on 
 
 ## Base branch and merging
 
-Rebase when `main` or `master` changes require it (`pr-wait` reports `BEHIND`, `DIRTY`, and overlapping base commits; T3 Code's `watch_pull_request` reports conflicts only, so check `BEHIND` yourself). If an overlapping PR makes this one obsolete, stop watching, report it, and ask before closing unless closure was explicitly authorized.
+Rebase only to resolve a conflict, satisfy an enforced branch update requirement, or fix a demonstrated integration problem. Base movement, a behind count, or changes to the same files alone are insufficient. After a necessary rebase, push, submit a new patch round on Tangled, and verify the new head.
 
-Stop when the merge gate passes on the latest head. Merge only when explicitly requested (on Tangled, use `merge_pull_request` or `tg pr merge`); otherwise report that the PR is ready. Right before merging, run `git fetch` and confirm the PR is not `BEHIND` or `DIRTY` and that no base commits after the last green run touch its files. If they do, rebase, push (and submit a new patch round on Tangled), and wait for green again.
+If another PR makes this one obsolete, stop watching, report it, and ask before closing unless closure was explicitly authorized.
+
+Confirm on the host that the PR is open, out of draft, mergeable, and free of unresolved review threads. Required checks and approvals must pass on the current head. Unless the user explicitly requested a merge, report readiness and stop. When authorized, recheck the head and these conditions immediately before merging. On Tangled, use `merge_pull_request` or `tg pr merge`.
