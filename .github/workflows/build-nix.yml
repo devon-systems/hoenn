@@ -278,3 +278,40 @@ jobs:
             targets+=(.#darwinConfigurations.verdanturf.config.system.build.toplevel)
           fi
           nix build --no-update-lock-file --print-out-paths "${targets[@]}"
+
+  build-home:
+    name: Build standalone Home Manager configs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check relevant paths
+        id: paths
+        uses: devon-systems/.github/actions/ci-paths@8932f4901feb8810198e89a8f561c052025ad18b
+        with:
+          paths: |
+            flake.nix
+            flake.lock
+            nix/hosts/home-manager/
+            nix/modules/
+            secrets/
+            keys/
+            .github/workflows/build-nix.yml
+          label: standalone Home Manager build
+          skip-reason: no Home Manager, module, secret, key, or workflow changes
+          force: ${{ inputs.force || false }}
+      - name: Setup Nix
+        if: steps.paths.outputs.run == 'true'
+        uses: devon-systems/.github/actions/setup-nix@8932f4901feb8810198e89a8f561c052025ad18b
+        with:
+          cachix-name: alyraffauf
+          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      - name: Build standalone Home Manager activation package
+        if: steps.paths.outputs.run == 'true'
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          '.#homeConfigurations."aly@lilycove".activationPackage'

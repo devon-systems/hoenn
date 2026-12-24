@@ -7,9 +7,21 @@
     isLinux = lib.hasSuffix "-linux" system;
   in {
     treefmt.config = {
-      settings.formatter = {
-        ruff-check.options = ["--config" "${inputs.dvnpkgs.lib.hygiene.ruffConfig}"];
-        ruff-format.options = ["--config" "${inputs.dvnpkgs.lib.hygiene.ruffConfig}"];
+      settings.formatter = let
+        pythonIncludes = [
+          "*.py"
+          "nix/modules/skills/algo-qa/scripts/check-lean"
+          "nix/modules/skills/babysit-pr/scripts/pr-wait"
+        ];
+      in {
+        ruff-check = {
+          includes = pythonIncludes;
+          options = ["--config" "${inputs.dvnpkgs.lib.hygiene.ruffConfig}"];
+        };
+        ruff-format = {
+          includes = pythonIncludes;
+          options = ["--config" "${inputs.dvnpkgs.lib.hygiene.ruffConfig}"];
+        };
       };
       programs = {
         actionlint.enable = true;

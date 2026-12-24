@@ -63,7 +63,8 @@ open Lean
           if allowed.contains ax then
             usedAxioms := usedAxioms.insert ax
           else
-            errors := errors.push s!"{{displayName}}: disallowed axiom {{Lean.privateToUserName ax}}"
+            let axName := Lean.privateToUserName ax
+            errors := errors.push s!"{{displayName}}: disallowed axiom {{axName}}"
   if !errors.isEmpty then
     throwError (String.intercalate "\\n" errors.toList)
   let axiomList := usedAxioms.toList.map toString |>.mergeSort (· < ·)
@@ -184,9 +185,7 @@ def load_sources(paths: list[Path]) -> list[LeanSource]:
 def rewrite_compile_diagnostics(output: str, target_path: Path, label: str) -> str:
     """Replace temporary target paths in Lean compiler output with the source label."""
     return (
-        output.replace(str(target_path), label)
-        .replace(target_path.name, label)
-        .strip()
+        output.replace(str(target_path), label).replace(target_path.name, label).strip()
     )
 
 

@@ -10,7 +10,8 @@
   util-linux,
   rocmPackages,
   python3,
-  writeTextFile,
+  replaceVars,
+  runCommand,
 }: let
   version = "0.40.0";
 
@@ -86,62 +87,19 @@
   mkLemondShim = {
     servedModelNames ? [],
     extraArgs ? ["-j" "1" "--speculative" "mtp"],
-  }:
-    writeTextFile {
-      name = "gufo-lemond-shim";
-      executable = true;
-      destination = "/bin/llama-server";
-      text = ''
-        #!${python3}/bin/python3
-        import argparse
-        import json
-        import os
-        import sys
-
-        GUFO = ${builtins.toJSON "${gufo}/bin/gufo"}
-        SERVED_MODEL_NAMES = json.loads(${builtins.toJSON (builtins.toJSON servedModelNames)})
-        EXTRA_ARGS = json.loads(${builtins.toJSON (builtins.toJSON extraArgs)})
-
-
-        def main():
-            p = argparse.ArgumentParser(allow_abbrev=False)
-            p.add_argument("-m", "--model", required=True)
-            p.add_argument("--mmproj")
-            p.add_argument("-c", "--ctx-size", type=int)
-            p.add_argument("--host", default="127.0.0.1")
-            p.add_argument("-p", "--port", required=True)
-            args, _unknown = p.parse_known_args()
-
-            cmd = [
-                GUFO,
-                "serve",
-                "llm",
-                "-m",
-                args.model,
-                "-i",
-                args.host,
-                "-p",
-                str(args.port),
-            ]
-            if args.mmproj:
-                cmd += ["--mmproj", args.mmproj]
-            if args.ctx_size and args.ctx_size > 0:
-                cmd += ["-c", str(args.ctx_size)]
-            names = list(SERVED_MODEL_NAMES)
-            basename = os.path.basename(args.model)
-            if basename and basename not in names:
-                names.append(basename)
-            for name in names:
-                cmd += ["--served-model-name", name]
-            cmd += EXTRA_ARGS
-
-            env = {k: v for k, v in os.environ.items() if k != "LD_LIBRARY_PATH"}
-            os.execve(GUFO, cmd, env)
-
-
-        main()
-      '';
+  }: let
+    shimScript = replaceVars ./_gufo-lemond-shim.py {
+      inherit python3;
+      gufo = "${gufo}/bin/gufo";
+      servedModelNames = builtins.toJSON servedModelNames;
+      extraArgs = builtins.toJSON extraArgs;
     };
+  in
+    runCommand "gufo-lemond-shim" {} ''
+      mkdir -p "$out/bin"
+      cp ${shimScript} "$out/bin/llama-server"
+      chmod +x "$out/bin/llama-server"
+    '';
 in {
   inherit gufo mkLemondShim;
 }

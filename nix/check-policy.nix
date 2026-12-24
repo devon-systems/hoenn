@@ -27,9 +27,14 @@
         (lib.fileset.fileFilter (file: file.hasExt "nix") ./.)
       ];
     };
-    scriptsSource = lib.fileset.toSource {
+    pythonSource = lib.fileset.toSource {
       root = ../.;
-      fileset = ../scripts;
+      fileset = lib.fileset.unions [
+        ../scripts
+        ./hosts/nixos/lavaridge/_gufo-lemond-shim.py
+        ./modules/skills/algo-qa/scripts/check-lean
+        ./modules/skills/babysit-pr/scripts/pr-wait
+      ];
     };
   in {
     checks = {
@@ -68,7 +73,13 @@
 
       python-quality = inputs.dvnpkgs.lib.hygiene.mkPythonCheck {
         inherit lib pkgs;
-        src = scriptsSource;
+        src = pythonSource;
+        paths = [
+          "scripts"
+          "nix/hosts/nixos/lavaridge/_gufo-lemond-shim.py"
+          "nix/modules/skills/algo-qa/scripts/check-lean"
+          "nix/modules/skills/babysit-pr/scripts/pr-wait"
+        ];
         python = pkgs.python3.withPackages (python: [python.pyyaml python.yamllint]);
       };
 
