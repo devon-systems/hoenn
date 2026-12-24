@@ -15,6 +15,26 @@
     "helixLists": { "$ref": "#/definitions/nonEmptyStrings" },
     "accounts": { "$ref": "#/definitions/nonEmptyStrings" },
     "posts": { "$ref": "#/definitions/nonEmptyStrings" },
+    "postLists": {
+      "type": "object",
+      "propertyNames": { "pattern": "^\\S(?:.*\\S)?$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["posts"],
+        "properties": {
+          "posts": {
+            "allOf": [
+              { "$ref": "#/definitions/nonEmptyStrings" },
+              { "minItems": 1 }
+            ]
+          },
+          "list": {
+            "type": "string",
+            "pattern": "^at://did:[^/]+/app\\.bsky\\.graph\\.list/[^/]+$"
+          }
+        }
+      }
+    },
     "threshold": { "$ref": "#/definitions/threshold" },
     "clusters": {
       "type": "object",

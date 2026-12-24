@@ -1,8 +1,8 @@
 {{- if and .Values.metrics.enabled (eq (int .Values.metrics.port) (int .Values.health.port)) }}
 {{- fail "health.port and metrics.port must differ when metrics are enabled" }}
 {{- end }}
-{{- if and (empty .Values.pds) (empty .Values.helixAccounts) (empty .Values.accounts) (empty .Values.clusters) (empty .Values.posts) }}
-{{- fail "configure at least one of pds, helixAccounts, accounts, clusters, or posts" }}
+{{- if and (empty .Values.pds) (empty .Values.helixAccounts) (empty .Values.accounts) (empty .Values.clusters) (empty .Values.posts) (empty .Values.postLists) }}
+{{- fail "configure at least one of pds, helixAccounts, accounts, clusters, posts, or postLists" }}
 {{- end }}
 {{- if and .Values.accounts (hasKey .Values.clusters "default") }}
 {{- fail "accounts and clusters.default both configure the default cluster" }}
@@ -134,6 +134,9 @@ spec:
             {{- end }}
             {{- range .Values.posts }}
             - {{ printf "--post=%v" . | quote }}
+            {{- end }}
+            {{- with .Values.postLists }}
+            - {{ printf "--post-lists=%s" (mustToJson .) | quote }}
             {{- end }}
           env:
             {{- with .Values.readObserverURL }}

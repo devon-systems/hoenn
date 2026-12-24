@@ -269,33 +269,37 @@ spec:
       # uruzrune.northsky.social
       - did:plc:xrrj5gmohj35n5crykhiz7vc
       - did:plc:trodhj6cl3w7heveoxai74kz
-    posts:
-      # https://bsky.app/profile/transnews.network/post/3n2ou3neu5c2h
-      - at://did:plc:gm2gj4v7isgrlsww3ya7hpy2/app.bsky.feed.post/3n2ou3neu5c2h
-      # https://bsky.app/profile/transnews.network/post/3n2mn47tqtk2e
-      - at://did:plc:gm2gj4v7isgrlsww3ya7hpy2/app.bsky.feed.post/3n2mn47tqtk2e
-      # https://bsky.app/profile/mady.cat/post/3n2z7oowtsc2w
-      - at://did:plc:3qydk2zg25crp4yalkdvbzc4/app.bsky.feed.post/3n2z7oowtsc2w
-      # https://bsky.app/profile/mady.cat/post/3n33ksyv5sk2x
-      - at://did:plc:3qydk2zg25crp4yalkdvbzc4/app.bsky.feed.post/3n33ksyv5sk2x
-      # https://parfait.social/did:plc:z26yzeduq24ma5ym7uer3i5w/post/3n3au24ia5k22
-      - at://did:plc:z26yzeduq24ma5ym7uer3i5w/app.bsky.feed.post/3n3au24ia5k22
-      # scumbelievable.bsky.social
-      - at://did:plc:yv4g3qpmt6god5zaiqwsu3uq/app.bsky.feed.post/3n3cegc6t6k2m
-      # https://bsky.app/profile/mady.cat/post/3n54k2v4a4s26
-      - at://did:plc:3qydk2zg25crp4yalkdvbzc4/app.bsky.feed.post/3n54k2v4a4s26
-      # https://bsky.app/profile/bella.meangirls.online/post/3n537i23nj22p
-      - at://did:plc:bucg2dsfr66ecm7kc3bmepwv/app.bsky.feed.post/3n537i23nj22p
-      # https://bsky.app/profile/bella.meangirls.online/post/3n53e4aqf6s2p
-      - at://did:plc:bucg2dsfr66ecm7kc3bmepwv/app.bsky.feed.post/3n53e4aqf6s2p
-      # https://bsky.app/profile/pancakesyndrome.xyz/post/3n53ed33bbc27
-      - at://did:plc:spkgkrtpyokoc2ujdxzrzian/app.bsky.feed.post/3n53ed33bbc27
-      # https://bsky.app/profile/thembo.bsky.social/post/3n5cb5w234k2e
-      - at://did:plc:z26yzeduq24ma5ym7uer3i5w/app.bsky.feed.post/3n5cb5w234k2e
-      # https://bsky.app/profile/vio.northsky.social/post/3n53cio52gs2k
-      - at://did:plc:4b4drrs5boap5oieqlvaetzs/app.bsky.feed.post/3n53cio52gs2k
+    postLists:
+      reactions:
+        # Gentle Willow (adopted from transnews.network/3n2mn47tqtk2e)
+        list: at://did:plc:zntngpowgd6rorjt3haywj36/app.bsky.graph.list/255rssuvqxgdi
+        posts:
+          # https://bsky.app/profile/transnews.network/post/3n2ou3neu5c2h
+          - at://did:plc:gm2gj4v7isgrlsww3ya7hpy2/app.bsky.feed.post/3n2ou3neu5c2h
+          # https://bsky.app/profile/transnews.network/post/3n2mn47tqtk2e
+          - at://did:plc:gm2gj4v7isgrlsww3ya7hpy2/app.bsky.feed.post/3n2mn47tqtk2e
+          # https://bsky.app/profile/mady.cat/post/3n2z7oowtsc2w
+          - at://did:plc:3qydk2zg25crp4yalkdvbzc4/app.bsky.feed.post/3n2z7oowtsc2w
+          # https://bsky.app/profile/mady.cat/post/3n33ksyv5sk2x
+          - at://did:plc:3qydk2zg25crp4yalkdvbzc4/app.bsky.feed.post/3n33ksyv5sk2x
+          # https://parfait.social/did:plc:z26yzeduq24ma5ym7uer3i5w/post/3n3au24ia5k22
+          - at://did:plc:z26yzeduq24ma5ym7uer3i5w/app.bsky.feed.post/3n3au24ia5k22
+          # scumbelievable.bsky.social
+          - at://did:plc:yv4g3qpmt6god5zaiqwsu3uq/app.bsky.feed.post/3n3cegc6t6k2m
+          # https://bsky.app/profile/mady.cat/post/3n54k2v4a4s26
+          - at://did:plc:3qydk2zg25crp4yalkdvbzc4/app.bsky.feed.post/3n54k2v4a4s26
+          # https://bsky.app/profile/bella.meangirls.online/post/3n537i23nj22p
+          - at://did:plc:bucg2dsfr66ecm7kc3bmepwv/app.bsky.feed.post/3n537i23nj22p
+          # https://bsky.app/profile/bella.meangirls.online/post/3n53e4aqf6s2p
+          - at://did:plc:bucg2dsfr66ecm7kc3bmepwv/app.bsky.feed.post/3n53e4aqf6s2p
+          # https://bsky.app/profile/pancakesyndrome.xyz/post/3n53ed33bbc27
+          - at://did:plc:spkgkrtpyokoc2ujdxzrzian/app.bsky.feed.post/3n53ed33bbc27
+          # https://bsky.app/profile/thembo.bsky.social/post/3n5cb5w234k2e
+          - at://did:plc:z26yzeduq24ma5ym7uer3i5w/app.bsky.feed.post/3n5cb5w234k2e
+          # https://bsky.app/profile/vio.northsky.social/post/3n53cio52gs2k
+          - at://did:plc:4b4drrs5boap5oieqlvaetzs/app.bsky.feed.post/3n53cio52gs2k
     image:
-      tag: sha-5ad7e7dc97360240856d5ce2a4460baed04f2778@sha256:2086f3922338421b388ee2492e3e9e6f0eb5956ec2423e8e64ddc5b1be01fbc7
+      tag: sha-d6b3d44a466707cde72f088d7a61c4b95a1d7aaa@sha256:d1ef4f1cc75031bfc4d6c2645a59cfa10e8421517e7a9165349ee45eb5f95bcc
       pullPolicy: IfNotPresent
     persistence:
       existingClaim: terrarium-ssd

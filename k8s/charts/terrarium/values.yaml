@@ -20,6 +20,7 @@ accounts: []
 threshold: 2
 clusters: {}
 posts: []
+postLists: {}
 
 writeInterval: 6s
 rescanInterval: 24h
