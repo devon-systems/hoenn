@@ -80,7 +80,7 @@
       lanzaboote
       avahi
       fwupd
-      networkmanager
+      wifi
       btrfsScrub
       tuned
       swap
