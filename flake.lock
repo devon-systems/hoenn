@@ -21,11 +21,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798083425,
-        "narHash": "sha256-AHGJHbyzZGJ1S6XPY0ov9vfnqRTBtUrO85Q3wb1WbnQ=",
+        "lastModified": 1798088656,
+        "narHash": "sha256-gRHDk+va8hqocls/UUEALqy2Zx5sH9vkWnSQKqk6bt0=",
         "ref": "main",
-        "rev": "9e76343db16db5bb3370abc39e0479b955318333",
-        "revCount": 5003,
+        "rev": "c523bdcfde0a64c93113f51c776c7786f6158204",
+        "revCount": 5004,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
@@ -795,11 +795,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798085719,
-        "narHash": "sha256-EZue5SshhAZNd5WrJDjG0c2wSQ/O3p7nD5n2ahsLGwY=",
+        "lastModified": 1798086822,
+        "narHash": "sha256-GbVe1L+kBYQgGomXvZ2tgt9i3SZsPpVt1Yzh1A1Vtxk=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "cf83308a96bc28f57991b09304ac9ad9737db494",
+        "rev": "28f2804242f1398d03584562510cc6874f93b188",
         "type": "github"
       },
       "original": {
@@ -877,11 +877,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798080790,
-        "narHash": "sha256-nOjPL0NfO836BxpDrlDf9V6fc4E1xY+V0VRdloi/gY8=",
+        "lastModified": 1798087614,
+        "narHash": "sha256-8Wr9GxYa8qw1hUvZrAhEn4ajCYqEgOszpx+JADcBlWE=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "03328712e1367c47ebbc7658960ccce8d7b12457",
+        "rev": "193967a6b7ee10901e53b71eb3a8570f7519bfed",
         "type": "github"
       },
       "original": {
