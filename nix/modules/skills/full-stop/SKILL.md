@@ -18,7 +18,7 @@ Complete the task end-to-end until the PR is ready to merge. Merge only if the u
 1. **Finish the change:** Create a branch if on the default branch. Make the smallest change that solves the goal.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks, or running the app for UI/runtime work). Delete temporary repro tests unless they clear the repo's testing bar.
 3. **Council review:** Run `council` against the branch diff. Fix verified blocking and worthwhile findings, then re-verify before opening the PR.
-4. **Open the PR:** Resolve any conflcits with the default branch, then open the PR with `file-pr`.
+4. **Open the PR:** Resolve any conflicts with the default branch, then open the PR with `file-pr`.
 5. **Babysit to ready:** Monitor CI and reviews with `babysit-pr`. Prove any fixes before pushing.
 6. **Merge or stop at the gate:** Confirm on live GitHub that the PR is open, up to date with the base branch, mergeable, not draft/`WIP:`, required checks are green, and reviews are resolved. If the user explicitly asked you to merge, run the pre-merge check in `babysit-pr` and merge. Otherwise, confirm auto-merge is off and hand off.
 

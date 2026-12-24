@@ -1,0 +1,6 @@
+interface:
+  display_name: "Auto"
+  short_description: "Autonomously complete a task end-to-end through final merge"
+  default_prompt: "Use $auto to complete this task, pass the merge gate, and merge the PR."
+policy:
+  allow_implicit_invocation: false
