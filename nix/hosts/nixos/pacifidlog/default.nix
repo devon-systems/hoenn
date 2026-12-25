@@ -92,6 +92,8 @@
       aly
       comin
       smartctl
+      alloy
+      filesystemMetrics
       nh
       nix
       sudo
