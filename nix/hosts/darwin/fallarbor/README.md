@@ -23,6 +23,16 @@ Mac mini Mac16,10 running nix-darwin.
 
 ## Monitoring
 
-Homebrew provides macmon. Its user LaunchAgent serves metrics on the Hoenn WireGuard address while Aly is logged in. Mauville scrapes it every 15 seconds.
+Homebrew runs node_exporter as Aly’s login service. Mauville scrapes it every 15 seconds over Hoenn WireGuard. Use the default Darwin collectors and limit filesystem metrics to the APFS Data volume.
 
-To recreate the agent as Aly, run `/opt/homebrew/bin/macmon serve --install --agent --host 10.254.1.11 --port 9101`. After a Homebrew upgrade, check `curl -fsS http://10.254.1.11:9101/metrics` from Mauville. If requests connect but time out, check macOS Firewall permissions for the new macmon binary.
+On a new installation, configure the listener before starting the service.
+
+```sh
+cat > /opt/homebrew/etc/node_exporter.args <<'ARGS'
+--web.listen-address=10.254.1.11:9100
+--collector.filesystem.mount-points-include=^/System/Volumes/Data$
+ARGS
+/opt/homebrew/bin/brew services start node_exporter
+```
+
+Verify with `curl -fsS http://10.254.1.11:9100/metrics` from Mauville. If requests connect but time out after an upgrade, check the macOS firewall entry for the new node_exporter binary.

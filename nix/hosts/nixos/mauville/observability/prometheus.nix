@@ -25,11 +25,11 @@
             ];
         }) [
         {
-          job_name = "macmon";
+          job_name = "node";
           scrape_interval = "15s";
           static_configs = [
             {
-              targets = ["${inputs.wg-hoenn.lib.network.nodes.fallarbor.address}:9101"];
+              targets = ["${inputs.wg-hoenn.lib.network.nodes.fallarbor.address}:9100"];
               labels = {
                 instance = "fallarbor";
                 host = "fallarbor";
