@@ -30,12 +30,25 @@ _: {
                   mountOptions = ["compress=zstd" "noatime"];
                   mountpoint = "/home";
                 };
-
-                "@nix" = {
-                  mountOptions = ["compress=zstd" "noatime"];
-                  mountpoint = "/nix";
-                };
               };
+            };
+          };
+        };
+      };
+    };
+
+    disko.devices.disk.nix = {
+      device = "/dev/disk/by-id/nvme-eui.002538ba11b65479";
+      type = "disk";
+      content = {
+        type = "gpt";
+        partitions.store = {
+          size = "100%";
+          content = {
+            type = "btrfs";
+            subvolumes."@nix" = {
+              mountOptions = ["compress=zstd" "noatime"];
+              mountpoint = "/nix";
             };
           };
         };
