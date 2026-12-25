@@ -39,6 +39,11 @@
           ];
         }
         {
+          job_name = "t3";
+          scrape_interval = "30s";
+          static_configs = [{targets = ["127.0.0.1:3041"];}];
+        }
+        {
           job_name = "prometheus";
           static_configs = [
             {

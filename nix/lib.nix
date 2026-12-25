@@ -31,6 +31,8 @@
 in {
   flake.lib = {
     inherit tailnetDomain tailnetHost;
+    t3MetricsAddress = "100.108.7.110";
+    t3MetricsUrl = "http://${self.lib.t3MetricsAddress}:4318/v1/metrics";
 
     lemonade = {
       port = lemonadePort;

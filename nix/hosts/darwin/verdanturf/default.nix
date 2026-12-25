@@ -13,6 +13,7 @@
     };
     system.stateVersion = 6;
     home-manager.users.aly.imports = with self.homeModules; [
+      t3Metrics
       antigravityCli
       astral
       bun

@@ -12,7 +12,7 @@
       };
       inherit (pkgs.stdenv.hostPlatform) system;
     in {
-      imports = [self.homeModules.appherder];
+      imports = [self.homeModules.appherder self.homeModules.t3Metrics];
 
       programs.appherder = lib.mkIf (builtins.hasAttr system appImageArch) {
         enable = true;
@@ -27,6 +27,7 @@
           };
 
           env.T3CODE_HOME = "${config.home.homeDirectory}/.t3-desktop";
+          env.T3CODE_OTLP_METRICS_URL = self.lib.t3MetricsUrl;
         };
       };
     };
