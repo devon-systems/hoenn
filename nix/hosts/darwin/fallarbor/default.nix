@@ -14,6 +14,7 @@
     # Keep GC aggressive on Fallarbor's 233 GiB SSD.
     hoenn.nix.gcMaxAge = "3d";
     system.stateVersion = 6;
+    homebrew.brews = ["macmon"];
     home-manager.users.aly.imports = with self.homeModules; [
       albedo
       antigravityCli

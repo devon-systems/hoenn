@@ -1,4 +1,4 @@
-_: {
+{inputs, ...}: {
   flake.nixosModules.mauville = {
     services.prometheus = {
       enable = true;
@@ -24,6 +24,20 @@ _: {
               }
             ];
         }) [
+        {
+          job_name = "macmon";
+          scrape_interval = "15s";
+          static_configs = [
+            {
+              targets = ["${inputs.wg-hoenn.lib.network.nodes.fallarbor.address}:9101"];
+              labels = {
+                instance = "fallarbor";
+                host = "fallarbor";
+                os = "darwin";
+              };
+            }
+          ];
+        }
         {
           job_name = "prometheus";
           static_configs = [
