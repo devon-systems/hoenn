@@ -14,6 +14,7 @@ keys:
   - &user_aly_lilycove age19amuznd92l4vmsxcju20nc6n6z34x87mpxgm662s8nyrkfv4fu9sx0njkk
   - &user_aly_mauville age1876lthmlfq2aq6nm6z2qyu0ed4aa5ss68xvnlw5cqxcdtzslaqrqzgcmlm
   - &user_aly_oldale age1ewu4rzfgcfqxpzxws5x8qfdx4nq5yeusrr8n4grm8vdkjrgwxckshcgmut
+  - &user_aly_pacifidlog age1vz0n5svclgxlumv3k32gvgyr3y5n3hgehx6zdh7udu7vgtyq0qnqdd5kpw
   - &user_aly_petalburg age162sx8kppp90mjxw88eqs78hgnpkddf8k9kgtksmmexzvcdxknpkspmkgaf
   - &user_aly_rustboro age1y8sd6dtzcyjt0jqftp0k09xhexa8889n30dwlgkg9zxc8zh9lyqshl8y40
   - &user_aly_slateport age1lkdnqkvw88afaf0099dkeqqvflg92rtaf575y4gzrzvrf0n3re2q4ac6v4
@@ -26,6 +27,7 @@ keys:
   - &host_lilycove age198t96f37r00m5krzav7s7mh77kjnagnuc0pxaukpvk7ehqtv2ckq4gg7r4
   - &host_mauville age1su5lre6favcv6gdc50yh7ecv33qgfp0tm6klunpuasa3q79kmqtsykaq0d
   - &host_oldale age1zjnpnk0nd9fjwnwcxs7up8qxtqcdvpykhacmf9v6uqug8dq86cmscn23zv
+  - &host_pacifidlog age1jcvpu7w0xx5px0qn8wr4urk3ycrlxnxgdmmvwc0zezg4c3shaa3s8aru2q
   - &host_petalburg age1g20str5ef8922ggeqxqj46x2zfws04w2529mzl5776kd8jl4y56s5yx83w
   - &host_rustboro age1jw50thrh75zv6jencq5y9rqly0wvn4ck5q9zwyj8actg8h9kjq6qwvk7d8
   - &host_slateport age16scj6p2lzjaj7egz68yp0xj3w5g7c2lqy4mz93a3lqfdmecducush8cf2j
@@ -43,6 +45,7 @@ creation_rules:
           - *user_aly_lilycove
           - *user_aly_mauville
           - *user_aly_oldale
+          - *user_aly_pacifidlog
           - *user_aly_petalburg
           - *user_aly_rustboro
           - *user_aly_slateport
@@ -54,6 +57,7 @@ creation_rules:
           - *host_lilycove
           - *host_mauville
           - *host_oldale
+          - *host_pacifidlog
           - *host_petalburg
           - *host_rustboro
           - *host_slateport
@@ -69,6 +73,7 @@ creation_rules:
           - *user_aly_lilycove
           - *user_aly_mauville
           - *user_aly_oldale
+          - *user_aly_pacifidlog
           - *user_aly_petalburg
           - *user_aly_rustboro
           - *user_aly_slateport
@@ -80,6 +85,7 @@ creation_rules:
           - *host_lilycove
           - *host_mauville
           - *host_oldale
+          - *host_pacifidlog
           - *host_petalburg
           - *host_rustboro
           - *host_slateport

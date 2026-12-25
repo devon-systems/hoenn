@@ -11,6 +11,7 @@ See also [Johto](https://github.com/devon-systems/johto) for the homelab, [Sinno
 | [`lavaridge`](nix/hosts/nixos/lavaridge/README.md)        | NixOS                   | `nixosConfigurations.lavaridge`   |
 | [`lilycove`](nix/hosts/nixos/lilycove/README.md)          | NixOS                   | `nixosConfigurations.lilycove`    |
 | [`mauville`](nix/hosts/nixos/mauville/README.md)          | NixOS                   | `nixosConfigurations.mauville`    |
+| [`pacifidlog`](nix/hosts/nixos/pacifidlog/README.md)      | NixOS                   | `nixosConfigurations.pacifidlog`  |
 | [`petalburg`](nix/hosts/nixos/petalburg/README.md)        | NixOS                   | `nixosConfigurations.petalburg`   |
 | [`slateport`](nix/hosts/nixos/slateport/README.md)        | NixOS                   | `nixosConfigurations.slateport`   |
 | [`rustboro`](nix/hosts/system-manager/rustboro/README.md) | Ubuntu (system-manager) | `systemConfigs.rustboro`          |
