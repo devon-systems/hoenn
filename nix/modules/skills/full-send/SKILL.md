@@ -30,7 +30,7 @@ All must be true on the latest commit:
 - Proof covers every change in the diff.
 - Required checks are green and review bots finished (each finding fixed or dismissed with a reason; ignore bot "needs human review" stamps if confident).
 - No human review still requests changes.
-- The PR is open, not draft/`WIP:`, up to date with the default branch, and mergeable (`BEHIND` or `DIRTY` means rebase and re-verify).
+- The PR is open, not draft/`WIP:`, and mergeable. Rebase and re-verify only for a `DIRTY` conflict, an enforced branch-update requirement, or a demonstrated integration problem; do not rebase merely because the branch is `BEHIND`.
 
 ## Handoff and blockers
 
