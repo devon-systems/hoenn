@@ -824,6 +824,26 @@
         "type": "github"
       }
     },
+    "mbx": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798296264,
+        "narHash": "sha256-VzfYZOnB/5VbEZZo1KYLF2TA8TQl7/rcxVv74/kK6uQ=",
+        "owner": "jdx",
+        "repo": "mr-boxington",
+        "rev": "7ad74bbb953b2016f7a133db11fc8ca17b8fb22c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jdx",
+        "repo": "mr-boxington",
+        "type": "github"
+      }
+    },
     "mnw": {
       "locked": {
         "lastModified": 1784154424,
@@ -1388,6 +1408,7 @@
         "import-tree": "import-tree",
         "lanzaboote": "lanzaboote",
         "llm-agents": "llm-agents",
+        "mbx": "mbx",
         "nix-amd-ai": "nix-amd-ai",
         "nix-darwin": "nix-darwin",
         "nix-flatpak": "nix-flatpak",

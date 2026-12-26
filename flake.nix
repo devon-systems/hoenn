@@ -12,6 +12,10 @@
       url = "github:devon-systems/hoenn-dashboard";
       flake = false;
     };
+    mbx = {
+      url = "github:jdx/mr-boxington";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     import-tree.url = "github:denful/import-tree";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
