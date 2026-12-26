@@ -9,6 +9,10 @@ in {
     darwinModules.fish = module "hoenn.darwinModules.fish";
 
     homeModules.fish = {
+      config,
+      lib,
+      ...
+    }: {
       programs.fish = {
         enable = true;
 
@@ -77,6 +81,11 @@ in {
             "$HOME/.bun/bin"
             test -d "$path_dir"; and fish_add_path --path --prepend --move "$path_dir"
           end
+
+          # Keep Home Manager shims ahead of binaries from the user profile.
+          ${lib.optionalString (config.home.sessionPath != []) ''
+            fish_add_path --path --prepend --move ${lib.escapeShellArgs config.home.sessionPath}
+          ''}
 
           if test "$PWD" = "/var/home/aly"
             builtin cd "$HOME"
