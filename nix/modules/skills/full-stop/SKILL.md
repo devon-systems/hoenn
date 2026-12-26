@@ -20,7 +20,7 @@ Complete the task end-to-end until the PR is ready to merge. Merge only if the u
 3. **Council review:** Run `council` against the branch diff. Fix verified blocking and worthwhile findings, then re-verify before opening the PR.
 4. **Open the PR:** Resolve any conflicts with the default branch, then open the PR with `file-pr`.
 5. **Babysit to ready:** Monitor CI and reviews with `babysit-pr`. Prove any fixes before pushing.
-6. **Merge or stop at the gate:** Confirm on live GitHub that the PR is open, up to date with the base branch, mergeable, not draft/`WIP:`, required checks are green, and reviews are resolved. If the user explicitly asked you to merge, run the pre-merge check in `babysit-pr` and merge. Otherwise, confirm auto-merge is off and hand off.
+6. **Merge or stop at the gate:** Confirm on live GitHub that the PR is open, mergeable, not draft/`WIP:`, required checks are green, and reviews are resolved (rebase only for a `DIRTY` conflict, an enforced branch-update requirement, or a demonstrated integration problem, not merely because the branch is `BEHIND`). If the user explicitly asked you to merge, run the pre-merge check in `babysit-pr` and merge. Otherwise, confirm auto-merge is off and hand off.
 
 ## WIP on pushback
 
