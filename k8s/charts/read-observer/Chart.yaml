@@ -1,6 +1,0 @@
-apiVersion: v2
-name: read-observer
-description: Measure repeated public verification reads across Terrarium daemons
-type: application
-version: 0.1.0
-appVersion: latest

@@ -6,8 +6,6 @@ import re
 import sys
 from pathlib import Path
 
-import yaml
-
 REDACT_BLOCK_PATTERN = re.compile(
     r'loki\.process\s+"redact"\s*\{(.*?)\n\}',
     re.DOTALL,
@@ -36,11 +34,10 @@ def check_parity(
     *,
     k8s_alloy_path: Path,
     host_alloy_path: Path,
-    terrarium_release_path: Path,
     prometheus_url: str,
     loki_url: str,
 ) -> list[str]:
-    """Return a list of parity violations across Alloy and Terrarium configs."""
+    """Return a list of parity violations across Alloy configs."""
     errors: list[str] = []
     k8s_alloy = k8s_alloy_path.read_text(encoding="utf-8")
     host_alloy = host_alloy_path.read_text(encoding="utf-8")
@@ -67,14 +64,6 @@ def check_parity(
             f"{host_alloy_path}"
         )
 
-    release = yaml.safe_load(terrarium_release_path.read_text(encoding="utf-8"))
-    actual_prom = (release or {}).get("spec", {}).get("values", {}).get("prometheus")
-    if actual_prom != prometheus_url:
-        errors.append(
-            f"{terrarium_release_path}: spec.values.prometheus is {actual_prom!r}, "
-            f"expected {prometheus_url!r}"
-        )
-
     return errors
 
 
@@ -83,7 +72,6 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--k8s-alloy", type=Path, required=True)
     parser.add_argument("--host-alloy", type=Path, required=True)
-    parser.add_argument("--terrarium-release", type=Path, required=True)
     parser.add_argument("--prometheus-url", required=True)
     parser.add_argument("--loki-url", required=True)
     args = parser.parse_args(argv)
@@ -92,11 +80,10 @@ def main(argv: list[str]) -> int:
         errors = check_parity(
             k8s_alloy_path=args.k8s_alloy,
             host_alloy_path=args.host_alloy,
-            terrarium_release_path=args.terrarium_release,
             prometheus_url=args.prometheus_url,
             loki_url=args.loki_url,
         )
-    except (OSError, ValueError, yaml.YAMLError) as error:
+    except (OSError, ValueError) as error:
         print(f"monitoring-parity: {error}", file=sys.stderr)
         return 1
 

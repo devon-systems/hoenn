@@ -1,5 +1,0 @@
-apiVersion: v2
-name: dashboard
-description: Explore Terrarium verification and cluster membership
-version: 0.1.0
-type: application

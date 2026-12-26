@@ -5,6 +5,5 @@ resources:
   - tailscale.yaml
   - alloy-system.yaml
   - capensis.yaml
-  - helix.yaml
   - cordata.yaml
   - thimble.yaml

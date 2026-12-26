@@ -25,12 +25,11 @@
       // lib.optionalAttrs isLinux {
         monitoring-parity =
           pkgs.runCommand "monitoring-parity" {
-            nativeBuildInputs = [(pkgs.python3.withPackages (python: [python.pyyaml]))];
+            nativeBuildInputs = [pkgs.python3];
           } ''
             python3 ${self.lib.repoFile "scripts/check-monitoring-parity.py"} \
               --k8s-alloy ${self.lib.repoFile "k8s/alloy/config.alloy"} \
               --host-alloy ${hostAlloyConfig} \
-              --terrarium-release ${self.lib.repoFile "k8s/terrarium/release.yaml"} \
               --prometheus-url ${lib.escapeShellArg "http://${mauvilleAddress}:${toString prometheusPort}"} \
               --loki-url ${lib.escapeShellArg "http://${mauvilleAddress}:${toString lokiPort}"}
             touch "$out"

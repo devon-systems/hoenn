@@ -98,18 +98,6 @@ Configuration, pairing state, and plugins persist on `homebridge-data`. Mauville
 
 The Nest thermostat uses the `homebridge-nest-accfactory` plugin and its child bridge. For a migrated Nest account, configure the plugin's Google connection with the IssueToken request URL and the full Cookie request header from a Google sign-in. Keep those credentials in the Homebridge UI configuration. Pair the plugin's child bridge in Apple Home as well as the main bridge.
 
-## Configure Capensis and Helix
-
-Capensis runs on Mauville and maintains a moderation list for users on `pds.wsocial.network`. `aly.codes` owns the list. Capensis excludes the owner and accounts the owner follows. Subscribe to the list in Bluesky to enable its moderation actions.
-
-Helix runs on Mauville and maintains the followers list for `bella.meangirls.online`, also owned by `aly.codes`. Its target uses the account's DID so handle changes do not redirect the list to another account. Helix also excludes the owner and accounts the owner follows.
-
-Flux installs the Terrarium charts copied into `k8s/charts/`. Keep the chart revision recorded there and each container's `sha-<commit>` tag aligned when upgrading.
-
-Rotate the account's app password with `just sops-edit k8s/secrets/capensis.sops.yaml`, then validate, commit, and push. Helix uses `k8s/secrets/helix.sops.yaml` with the same account password. The password is the Secret's `stringData.app-password` field. The container reads it at startup, so request a workload restart after Flux applies a password rotation.
-
-The separate `capensis-capensis` and `helix-helix` local-path volumes store each application's SQLite database, list bindings, and stream cursor. Both charts retain their volume on uninstall and use one replica with `Recreate` rollouts. Before upgrading the database schema, take an application-consistent backup using SQLite's online backup command or stop Capensis before copying the database. Restore the matching backup when rolling back a schema upgrade.
-
 ## Configure Thimble
 
 Thimble runs on Mauville and reviews Tangled pull requests in repositories owned by `aly.codes` when `aly.codes` mentions `thimble.aly.social`. Edit `k8s/thimble/config.toml` to change its configuration. Kustomize includes a content hash in the ConfigMap name so configuration changes roll the pod.

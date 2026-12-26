@@ -50,15 +50,6 @@ spec:
     - to:
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: helix
-      ports:
-        - protocol: TCP
-          port: 8080
-        - protocol: TCP
-          port: 9090
-    - to:
-        - namespaceSelector:
-            matchLabels:
               kubernetes.io/metadata.name: thimble
       ports:
         - protocol: TCP

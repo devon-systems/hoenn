@@ -43,7 +43,7 @@ in {
     systemd.services.restic-backups-k3s.after = ["k3s.service"];
 
     services.restic.backups.k3s-local-path = {
-      paths = ["/var/lib/rancher/k3s/storage" "/mnt/Storage/terrarium"];
+      paths = ["/var/lib/rancher/k3s/storage"];
       repository = "rclone:b2:aly-backups/hoenn/mauville/k3s-local-path";
       extraBackupArgs = ["--cleanup-cache"];
       initialize = true;
@@ -57,8 +57,6 @@ in {
         RandomizedDelaySec = "3h";
       };
     };
-
-    systemd.services.restic-backups-k3s-local-path.unitConfig.RequiresMountsFor = ["/mnt/Storage"];
 
     # Keep volume backups valid before the first local-path PVC is created.
     systemd.tmpfiles.rules = ["d /var/lib/rancher/k3s/storage 0755 root root -"];
