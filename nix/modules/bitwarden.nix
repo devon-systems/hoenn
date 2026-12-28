@@ -1,6 +1,6 @@
 {self, ...}: {
   flake.darwinModules.bitwarden = {
-    imports = [self.darwinModules.mas];
-    homebrew.masApps.Bitwarden = 1352778147;
+    imports = [self.darwinModules.homebrew];
+    homebrew.casks = ["bitwarden"];
   };
 }
