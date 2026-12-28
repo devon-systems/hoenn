@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hoenn-dashboard
+  namespace: dashboard
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: hoenn-dashboard
+  template:
+    metadata:
+      labels:
+        app: hoenn-dashboard
+      annotations:
+        security.aly.codes/exception-host-network: Preserve Tailscale peer IPs for accounting and loopback access to Prometheus and Loki.
+        security.aly.codes/exception-host-path: Reuse Mauville's existing SQLite database and WAL in the former systemd state directory.
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      nodeSelector:
+        kubernetes.io/hostname: mauville
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: dashboard
+          image: ghcr.io/devon-systems/hoenn-dashboard:sha-bfd388b3ddfbe7d2288f2b7823c514efe98bb371@sha256:929d6838f4996e5efea55c1c0f70d5fe6eb9822f32277863ed4e33a46c4f60d9
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          env:
+            - name: BIND_ADDRESS
+              value: "10.254.1.2"
+            - name: STATE_DIRECTORY
+              value: /data
+            - name: AGENT_BIND
+              value: "100.108.7.110"
+            - name: AGENT_HOSTS
+              value: >-
+                {
+                  "100.118.168.114": "lavaridge",
+                  "100.111.14.74": "dewford",
+                  "100.108.7.110": "mauville",
+                  "100.99.254.69": "fortree",
+                  "100.99.113.3": "slateport",
+                  "100.89.24.97": "fallarbor",
+                  "100.66.38.68": "mossdeep",
+                  "100.96.32.116": "oldale",
+                  "100.79.203.118": "pacifidlog",
+                  "100.101.20.12": "petalburg",
+                  "100.65.62.85": "verdanturf",
+                  "100.120.155.104": "lilycove"
+                }
+          readinessProbe:
+            httpGet:
+              path: /
+              host: 10.254.1.2
+              port: 3040
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              memory: 512Mi
+          volumeMounts:
+            - name: state
+              mountPath: /data
+      volumes:
+        - name: state
+          hostPath:
+            path: /var/lib/private/hoenn-dashboard
+            type: Directory

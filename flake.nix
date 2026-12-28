@@ -8,6 +8,7 @@
       inputs.flake-parts.follows = "flake-parts";
       inputs.nix-darwin.follows = "nix-darwin";
     };
+    # Host-side accounting collector only. Flux pins the dashboard image.
     hoenn-dashboard = {
       url = "github:devon-systems/hoenn-dashboard";
       flake = false;

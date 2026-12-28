@@ -3,35 +3,10 @@
   self,
   ...
 }: let
-  # Bind ingestion to the tailnet. Attribute reports by peer IP, not a client label.
-  hosts = {
-    "100.118.168.114" = "lavaridge";
-    "100.111.14.74" = "dewford";
-    "${address}" = "mauville";
-    "100.99.254.69" = "fortree";
-    "100.99.113.3" = "slateport";
-    "100.89.24.97" = "fallarbor";
-    "100.66.38.68" = "mossdeep";
-    "100.96.32.116" = "oldale";
-    "100.79.203.118" = "pacifidlog";
-    "100.101.20.12" = "petalburg";
-    "100.65.62.85" = "verdanturf";
-    "100.120.155.104" = "lilycove";
-  };
   address = self.lib.t3MetricsAddress;
   endpoint = "http://${address}:4318";
 in {
   flake = {
-    nixosModules.mauville = {
-      systemd.services.hoenn-dashboard = {
-        after = ["tailscaled.service"];
-        environment = {
-          AGENT_HOSTS = builtins.toJSON hosts;
-          AGENT_BIND = address;
-        };
-        serviceConfig.StateDirectory = "hoenn-dashboard";
-      };
-    };
     homeModules.t3Metrics = {
       pkgs,
       lib,

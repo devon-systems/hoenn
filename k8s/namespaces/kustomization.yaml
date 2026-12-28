@@ -7,3 +7,4 @@ resources:
   - capensis.yaml
   - cordata.yaml
   - thimble.yaml
+  - dashboard.yaml
