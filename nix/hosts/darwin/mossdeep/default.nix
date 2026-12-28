@@ -101,4 +101,10 @@
       mossdeep
     ];
   };
+
+  blzrd.nodes.mossdeep = {
+    output = self.darwinConfigurations.mossdeep.config.system.build.toplevel;
+    type = "darwin";
+    user = "aly";
+  };
 }
