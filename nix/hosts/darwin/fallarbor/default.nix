@@ -57,12 +57,7 @@
       chatgpt
       ghostty
       grokBot
-      orca
-      slack
-      switchyard
       t3code
-      vesktop
-      vscode
       zedEditor
       himalaya
     ];
@@ -80,25 +75,18 @@
       sops
       chatgpt
       ghostty
-      helium
       openlogi
-      signalDesktop
-      slack
       t3code
-      vesktop
-      vscode
       zedEditor
       zen
       macosDefaults
       homebrew
       mas
       firewall
-      bitwarden
       mCli
       navibeat
       podman
       fish
-      fonts
       aly
       homeManager
       syncthing
