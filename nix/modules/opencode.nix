@@ -79,6 +79,20 @@
       };
 
       models = {
+        "Mistral-5-Nano-Gufo" = {
+          name = "Mistral 5 Nano (Gufo)";
+          limit.context = 262144;
+          capabilities = {
+            tools = true;
+            input = ["text" "image"];
+            output = ["text"];
+            reasoning = {
+              supported = true;
+              toggle = true;
+              effort = ["low" "high" "max"];
+            };
+          };
+        };
         "Qwen3.8-Flash-Next-Halogen" = {
           name = "Qwen 3.8 Flash Next (Halogen)";
           limit.context = 262144;
