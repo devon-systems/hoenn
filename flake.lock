@@ -728,11 +728,11 @@
     "hoenn-dashboard": {
       "flake": false,
       "locked": {
-        "lastModified": 1798332241,
-        "narHash": "sha256-dlHdykvMXmHVqFG8kINcFH00wJN8SGoEDTvAlvSNwTk=",
+        "lastModified": 1798485577,
+        "narHash": "sha256-bc96ynSvIbOYZYttdqSaCtbQ+Bh99eyxNWOZjiUFXfM=",
         "owner": "devon-systems",
         "repo": "hoenn-dashboard",
-        "rev": "5c746bd077b6f7d312face1826ff80fb836415c1",
+        "rev": "939fbfe461ceb72b7bc29bd3479e098393625710",
         "type": "github"
       },
       "original": {
