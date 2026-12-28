@@ -23,7 +23,7 @@
           read -r peer last <<< "$handshake"
           [ "$peer" = "${network.nodes.${network.hub}.publicKey}" ] || exit 0
           if [ "$last" = 0 ]; then
-            last=$(stat -f %m "$name")
+            last=$(/usr/bin/stat -f %m "$name")
           fi
           if [ $(($(date +%s) - last)) -ge 300 ]; then
             "$wg" set "$interface" listen-port 0
