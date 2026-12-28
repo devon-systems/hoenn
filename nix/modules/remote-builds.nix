@@ -13,6 +13,13 @@
       supportedFeatures = ["benchmark" "big-parallel" "kvm" "nixos-test"];
     }
     {
+      name = "mossdeep";
+      systems = ["aarch64-darwin"];
+      maxJobs = 4;
+      speedFactor = 2;
+      supportedFeatures = ["benchmark" "big-parallel"];
+    }
+    {
       name = "fallarbor";
       systems = ["aarch64-darwin"];
       maxJobs = 2;
@@ -23,21 +30,19 @@
 
   remoteBuilders = hostName: builtins.filter (builder: builder.name != hostName) builders;
 
-  # Only verdanturf offloads aarch64-darwin builds to fallarbor; fortree builds
-  # Darwin locally and only offloads x86_64-linux builds to lavaridge.
+  # Only Verdanturf offloads native Darwin builds.
   darwinRemoteBuilders = hostName:
-    builtins.filter (
-      builder:
-        builder.name
-        != hostName
-        && (builder.name != "fallarbor" || hostName == "verdanturf")
-    )
-    builders;
+    builtins.filter
+    (builder: hostName == "verdanturf" || !(builtins.elem "aarch64-darwin" builder.systems))
+    (remoteBuilders hostName);
+
+  # Mossdeep's SSH pin is separate from the SOPS recipients in keys/.
+  builderKeys.mossdeep = "nix/hosts/darwin/mossdeep/ssh_host_ed25519_key.pub";
 
   mkKnownHosts = remote:
     builtins.listToAttrs (map (builder: {
         name = "${builder.name}.${domain}";
-        value.publicKeyFile = self.lib.repoFile "keys/root_${builder.name}.pub";
+        value.publicKeyFile = self.lib.repoFile (builderKeys.${builder.name} or "keys/root_${builder.name}.pub");
       })
       remote);
 

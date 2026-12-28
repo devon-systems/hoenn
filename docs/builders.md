@@ -1,18 +1,19 @@
 # Remote builders
 
-Connect as `aly` through Tailscale SSH to build on either desktop. Tailscale SSH is enabled on both desktops.
+Connect as `aly` through Tailscale SSH to build on the desktops.
 
 | Builder   | Platform         | Jobs per client |
 | --------- | ---------------- | --------------- |
 | Lavaridge | `x86_64-linux`   | 12              |
+| Mossdeep  | `aarch64-darwin` | 4               |
 | Fallarbor | `aarch64-darwin` | 2               |
 
 `nix/modules/remote-builds.nix` owns both NixOS and Darwin builder declarations:
 
-- NixOS clients (`lilycove`, `mauville`, `dewford`, `oldale`) use both builders; `lavaridge` uses `fallarbor`. `petalburg` builds locally without remote builders.
-- Darwin clients write `/etc/nix/machines` and `/etc/ssh/ssh_known_hosts` via `darwinModules.remoteBuilds`. `verdanturf` uses both builders; `fortree`, `mossdeep`, and `fallarbor` use `lavaridge` only.
+- NixOS hosts with `remoteBuilds` use all three builders except themselves. Petalburg builds locally.
+- Verdanturf uses all three builders. Fortree, Mossdeep, and Fallarbor build Darwin outputs locally and offload Linux builds to Lavaridge.
 
-Local builds remain enabled. Job limits apply separately to each client. These are native builds on a remote machine, so request an output for the builder's platform.
+Local builds remain enabled. Job limits apply separately to each client. Nix gives Mossdeep twice Fallarbor's scheduling weight for native Darwin builds.
 
 ## Determinate Nix Macs
 
@@ -24,7 +25,7 @@ In `/etc/nix/nix.custom.conf`, remove any manual `builders =` line so `/etc/nix/
 builders-use-substitutes = true
 ```
 
-Keep Fallarbor's existing `extra-trusted-users = aly` setting for trusted remote builds. Preserve each Mac's existing cache and trust settings and leave `/etc/nix/nix.conf` under Determinate's control.
+On Mossdeep and Fallarbor, set `extra-trusted-users = aly` for trusted remote builds and run `sudo tailscale set --ssh` for unattended access. Preserve each Mac's existing cache and trust settings and leave `/etc/nix/nix.conf` under Determinate's control.
 
 ## Verify access
 
@@ -32,12 +33,14 @@ Nix connects from the local daemon as root. Check access from that account, even
 
 ```sh
 sudo ssh aly@lavaridge.narwhal-snapper.ts.net true
+sudo ssh aly@mossdeep.narwhal-snapper.ts.net true
 sudo ssh aly@fallarbor.narwhal-snapper.ts.net true
 sudo nix store info --store ssh-ng://aly@lavaridge.narwhal-snapper.ts.net
+sudo nix store info --store ssh-ng://aly@mossdeep.narwhal-snapper.ts.net
 sudo nix store info --store ssh-ng://aly@fallarbor.narwhal-snapper.ts.net
 ```
 
-Both NixOS and Darwin clients trust the builders' host keys from `keys/root_<builder>.pub`. Tailscale SSH policy must allow unattended access as `aly`; an interactive approval requirement can block builds.
+Both NixOS and Darwin clients trust the builders' host keys from `keys/root_<builder>.pub` for Lavaridge and Fallarbor. Mossdeep’s pin lives in `nix/hosts/darwin/mossdeep/ssh_host_ed25519_key.pub` until SOPS enrollment. Tailscale SSH policy must allow unattended access as `aly`; an interactive approval requirement can block builds.
 
 Inspect the settings read by a fresh root CLI. This does not query the running daemon:
 
