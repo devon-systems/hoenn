@@ -13,6 +13,7 @@
       knownNetworkServices = ["Ethernet"];
     };
     system.stateVersion = 6;
+    homebrew.brews = ["node_exporter"];
     home-manager.users.aly.imports = with self.homeModules; [
       antigravityCli
       astral

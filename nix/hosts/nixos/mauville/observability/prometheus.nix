@@ -27,16 +27,14 @@
         {
           job_name = "node";
           scrape_interval = "15s";
-          static_configs = [
-            {
-              targets = ["${inputs.wg-hoenn.lib.network.nodes.fallarbor.address}:9100"];
-              labels = {
-                instance = "fallarbor";
-                host = "fallarbor";
-                os = "darwin";
-              };
-            }
-          ];
+          static_configs = map (host: {
+            targets = ["${inputs.wg-hoenn.lib.network.nodes.${host}.address}:9100"];
+            labels = {
+              inherit host;
+              instance = host;
+              os = "darwin";
+            };
+          }) ["fallarbor" "mossdeep"];
         }
         {
           job_name = "t3";
