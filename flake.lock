@@ -5,6 +5,7 @@
         "flake-parts": [
           "flake-parts"
         ],
+        "gleam-openapi": "gleam-openapi",
         "gomod2nix": "gomod2nix",
         "home-manager": "home-manager",
         "import-tree": [
@@ -21,11 +22,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798088656,
-        "narHash": "sha256-gRHDk+va8hqocls/UUEALqy2Zx5sH9vkWnSQKqk6bt0=",
+        "lastModified": 1798471816,
+        "narHash": "sha256-KfwV8OjOMO0ec+up403tCuoMakgocOZqFXXLCy2IRr4=",
         "ref": "main",
-        "rev": "c523bdcfde0a64c93113f51c776c7786f6158204",
-        "revCount": 5004,
+        "rev": "9cf4fd473f45a369e5f0935840cc50bdb88361eb",
+        "revCount": 5244,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
@@ -662,6 +663,24 @@
         "owner": "hercules-ci",
         "repo": "gitignore.nix",
         "type": "github"
+      }
+    },
+    "gleam-openapi": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798417196,
+        "narHash": "sha256-xj9jdVDhlRRsg+ew87+p5QtMnRy5dI24NQOvWGOQvvk=",
+        "ref": "main",
+        "rev": "172fc92d1ead129d6f631d21fd6f73b84d63335e",
+        "revCount": 10,
+        "type": "git",
+        "url": "https://tangled.org/albedo.sh/gleam-openapi"
+      },
+      "original": {
+        "ref": "main",
+        "rev": "172fc92d1ead129d6f631d21fd6f73b84d63335e",
+        "type": "git",
+        "url": "https://tangled.org/albedo.sh/gleam-openapi"
       }
     },
     "gomod2nix": {
