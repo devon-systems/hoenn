@@ -30,6 +30,16 @@
         models.${servedModelName} = {
           name = "${servedModelName} (mossdeep)";
           limit.context = contextSize;
+          capabilities = {
+            tools = true;
+            input = ["text" "image" "pdf"];
+            output = ["text"];
+            reasoning = {
+              supported = true;
+              toggle = true;
+              effort = ["none" "low" "high" "xhigh"];
+            };
+          };
         };
       };
 
