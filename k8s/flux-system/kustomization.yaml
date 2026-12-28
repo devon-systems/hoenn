@@ -10,3 +10,4 @@ resources:
   - homebridge.yaml
   - alloy.yaml
   - thimble.yaml
+  - dashboard.yaml

@@ -1,0 +1,9 @@
+# Host networking relies on the host firewall and explicit listener addresses.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: dashboard
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
