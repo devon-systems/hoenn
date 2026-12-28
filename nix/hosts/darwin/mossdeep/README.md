@@ -21,7 +21,7 @@ Mac Studio Mac17,14 running nix-darwin.
 
 <!-- END GENERATED HOST SPECS -->
 
-Mossdeep shares Fortree’s nix-darwin workstation profile and local Qwen server.
+Mossdeep runs a local Qwen server on `127.0.0.1:8080`.
 
 ## Enrollment
 

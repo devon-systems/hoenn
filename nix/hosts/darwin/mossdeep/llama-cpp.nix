@@ -1,11 +1,9 @@
 _: {
-  flake.darwinModules.llamaCpp = {
-    config,
+  flake.darwinModules.mossdeep = {
     lib,
     pkgs,
     ...
   }: let
-    inherit (config.networking) hostName;
     repo = "unsloth/Qwen4-35B-A3B-GGUF";
     revision = "3260a77d6f04ad2a5b227b1915b6a1d148140fad";
     quant = "UD-IQ2_S";
@@ -38,14 +36,14 @@ _: {
         '';
       };
 
-      # Tuned for Fortree's 24 GiB M5 Pro with desktop apps open:
+      # Initial settings for Mossdeep’s 36 GB M5 Max, copied from Fortree:
       # - UD-IQ2_S active weights + built-in MTP head: ~13.1 GiB (mmap)
       # - 128K q4_0 KV cache (10 QSA layers): ~1.0 GiB
       # - Prompt/GDN checkpoint cache capped at 2 GiB (default is 8 GiB)
       # - 10.7 GiB PLE n-gram shard streams lazily from SSD on CPU
       # Router mode keeps 0 GiB loaded at login, loads on first request, and
       # sleeps/unloads completely after 10 minutes idle.
-      modelsPreset = pkgs.writeText "${hostName}-llama-models.ini" ''
+      modelsPreset = pkgs.writeText "mossdeep-llama-models.ini" ''
         version = 1
 
         [${servedModelName}]
@@ -112,8 +110,8 @@ _: {
         };
       };
 
-      programs.opencode.settings.providers.${hostName} = {
-        name = hostName;
+      programs.opencode.settings.providers.mossdeep = {
+        name = "mossdeep";
         package = "@opencode/ai/providers/openai-compatible";
         settings = {
           baseURL = "http://${host}:${toString port}/v1";
@@ -121,7 +119,7 @@ _: {
           apiKey = "unused";
         };
         models.${servedModelName} = {
-          name = "${servedModelName} (${hostName})";
+          name = "${servedModelName} (mossdeep)";
           limit.context = contextSize;
         };
       };
