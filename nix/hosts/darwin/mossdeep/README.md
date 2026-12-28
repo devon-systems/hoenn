@@ -21,7 +21,11 @@ Mac Studio Mac17,14 running nix-darwin.
 
 <!-- END GENERATED HOST SPECS -->
 
-Mossdeep runs a local Qwen server on `127.0.0.1:8080`.
+OpenCode on Mossdeep uses `127.0.0.1:8080` directly. Other hosts use Tailscale Serve for the OpenAI-compatible API. After a fresh Tailscale enrollment, run this once on Mossdeep to persist the tailnet-only proxy.
+
+```sh
+sudo tailscale serve --bg --http=8080 --set-path=/v1 http://127.0.0.1:8080/v1
+```
 
 ## Enrollment
 

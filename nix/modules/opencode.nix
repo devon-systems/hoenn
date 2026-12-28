@@ -18,6 +18,21 @@
       enableMcpIntegration = true;
       package = null;
 
+      settings.providers.mossdeep = let
+        inherit (import ../hosts/darwin/mossdeep/_llama-api.nix) servedModelName contextSize port;
+      in {
+        name = "Mossdeep";
+        package = "@opencode/ai/providers/openai-compatible";
+        settings = {
+          baseURL = lib.mkDefault "http://${self.lib.tailnetHost "mossdeep"}:${toString port}/v1";
+          apiKey = "unused";
+        };
+        models.${servedModelName} = {
+          name = "${servedModelName} (mossdeep)";
+          limit.context = contextSize;
+        };
+      };
+
       settings.providers.lavaridge = {
         name = "Lavaridge";
         package = "@opencode/ai/providers/openai-compatible";

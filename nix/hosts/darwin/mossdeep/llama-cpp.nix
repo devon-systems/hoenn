@@ -4,13 +4,11 @@ _: {
     pkgs,
     ...
   }: let
+    inherit (import ./_llama-api.nix) servedModelName contextSize port;
     repo = "unsloth/Qwen4-35B-A3B-GGUF";
     revision = "3260a77d6f04ad2a5b227b1915b6a1d148140fad";
     quant = "UD-IQ2_S";
-    servedModelName = "Qwen4-35B-A3B";
     host = "127.0.0.1";
-    port = 8080;
-    contextSize = 131072;
     repoSlug = lib.replaceStrings ["/"] ["--"] repo;
   in {
     home-manager.users.aly = {config, ...}: let
@@ -110,19 +108,8 @@ _: {
         };
       };
 
-      programs.opencode.settings.providers.mossdeep = {
-        name = "mossdeep";
-        package = "@opencode/ai/providers/openai-compatible";
-        settings = {
-          baseURL = "http://${host}:${toString port}/v1";
-          # Local llama-server takes no key; the provider still sends one.
-          apiKey = "unused";
-        };
-        models.${servedModelName} = {
-          name = "${servedModelName} (mossdeep)";
-          limit.context = contextSize;
-        };
-      };
+      # Keep local inference available without a tailnet connection.
+      programs.opencode.settings.providers.mossdeep.settings.baseURL = "http://${host}:${toString port}/v1";
     };
   };
 }
