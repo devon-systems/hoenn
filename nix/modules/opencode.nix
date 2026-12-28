@@ -24,7 +24,7 @@
         name = "Mossdeep";
         package = "@opencode/ai/providers/openai-compatible";
         settings = {
-          baseURL = lib.mkDefault "http://${self.lib.tailnetHost "mossdeep"}:${toString port}/v1";
+          baseURL = "http://${self.lib.tailnetHost "mossdeep"}:${toString port}/v1";
           apiKey = "unused";
         };
         models.${servedModelName} = {

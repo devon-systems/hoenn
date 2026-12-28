@@ -107,9 +107,6 @@ _: {
           StandardErrorPath = "${homeDir}/Library/Logs/llama-server.log";
         };
       };
-
-      # Keep local inference available without a tailnet connection.
-      programs.opencode.settings.providers.mossdeep.settings.baseURL = "http://${host}:${toString port}/v1";
     };
   };
 }
