@@ -14,23 +14,26 @@ _: {
     home-manager.users.aly = {config, ...}: let
       homeDir = config.home.homeDirectory;
       cacheDir = "${homeDir}/Library/Caches/llama.cpp/hf";
-      modelDir = "${cacheDir}/models--${repoSlug}/snapshots/${revision}/${quant}";
-      modelPart1 = "${modelDir}/Qwen4-35B-A3B-${quant}-00001-of-00002.gguf";
-      modelPart2 = "${modelDir}/Qwen4-35B-A3B-${quant}-00002-of-00002.gguf";
+      snapshot = "${cacheDir}/models--${repoSlug}/snapshots/${revision}";
+      model = "${quant}/Qwen4-35B-A3B-${quant}-00001-of-00002.gguf";
+      projector = "mmproj-F16.gguf";
+      files = [
+        model
+        "${quant}/Qwen4-35B-A3B-${quant}-00002-of-00002.gguf"
+        projector
+      ];
 
       downloadScript = pkgs.writeShellApplication {
         name = "llama-qwen4-download";
         runtimeInputs = [pkgs.huggingface-cli];
         text = ''
-          if [ -f ${lib.escapeShellArg modelPart1} ] && [ -f ${lib.escapeShellArg modelPart2} ]; then
-            exit 0
-          fi
-
-          mkdir -p ${lib.escapeShellArg cacheDir}
-          exec hf download ${lib.escapeShellArg repo} \
-            --revision ${lib.escapeShellArg revision} \
-            --include ${lib.escapeShellArg "${quant}/*"} \
-            --cache-dir ${lib.escapeShellArg cacheDir}
+          for file in ${lib.escapeShellArgs files}; do
+            if [ ! -f ${lib.escapeShellArg snapshot}/"$file" ]; then
+              exec hf download ${lib.escapeShellArg repo} ${lib.escapeShellArgs files} \
+                --revision ${lib.escapeShellArg revision} \
+                --cache-dir ${lib.escapeShellArg cacheDir}
+            fi
+          done
         '';
       };
 
@@ -45,7 +48,8 @@ _: {
         version = 1
 
         [${servedModelName}]
-        model = ${modelPart1}
+        model = ${snapshot}/${model}
+        mmproj = ${snapshot}/${projector}
         load-on-startup = false
         sleep-idle-seconds = 600
 
@@ -55,7 +59,6 @@ _: {
         load-mode = mmap
         lazy-mode = on
         override-tensor = per_layer_token_embd=CPU
-        no-mmproj = true
 
         ; 128K context with 4-bit KV and bounded agentic checkpoint cache
         flash-attn = on
