@@ -33,12 +33,13 @@
       herdr
       htop
       sops
+      kubernetes
       lazygit
       mcp
       neovim
       nixYourShell
       npm
-      opencodeBase
+      opencode
       petal
       rbw
       ripgrep
@@ -62,6 +63,7 @@
       vicinae
       vscode
       zedEditor
+      himalaya
     ];
   };
 
@@ -97,7 +99,9 @@
       fonts
       aly
       homeManager
+      syncthing
       tailscale
+      wireguardHoenn
       mossdeep
     ];
   };

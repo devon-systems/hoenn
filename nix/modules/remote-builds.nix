@@ -36,13 +36,10 @@
     (builder: hostName == "verdanturf" || !(builtins.elem "aarch64-darwin" builder.systems))
     (remoteBuilders hostName);
 
-  # Mossdeep's SSH pin is separate from the SOPS recipients in keys/.
-  builderKeys.mossdeep = "nix/hosts/darwin/mossdeep/ssh_host_ed25519_key.pub";
-
   mkKnownHosts = remote:
     builtins.listToAttrs (map (builder: {
         name = "${builder.name}.${domain}";
-        value.publicKeyFile = self.lib.repoFile (builderKeys.${builder.name} or "keys/root_${builder.name}.pub");
+        value.publicKeyFile = self.lib.repoFile "keys/root_${builder.name}.pub";
       })
       remote);
 

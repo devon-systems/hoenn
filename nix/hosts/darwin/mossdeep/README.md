@@ -27,7 +27,6 @@ All OpenCode clients, including Mossdeep itself, use Tailscale Serve for the Ope
 sudo tailscale serve --bg --http=8080 --set-path=/v1 http://127.0.0.1:8080/v1
 ```
 
-## Enrollment
+## Networking
 
-- Add Mossdeep’s user and host SSH public keys as `keys/aly_mossdeep.pub` and `keys/root_mossdeep.pub`, then run `just sops-rekey`. Switch from `opencodeBase` to `opencode` for Kanto and add `kubernetes` and `himalaya`.
-- Register Mossdeep’s own Syncthing device and WireGuard peer and provision their secrets before enabling `syncthing` and `wireguardHoenn`.
+Mossdeep uses `10.254.1.15` on WireGuard and shares `~/Sync` through Syncthing. SOPS supplies both service identities.

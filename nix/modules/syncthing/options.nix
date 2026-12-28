@@ -111,7 +111,7 @@ _: {
           type = folderType {
             path = "~/Sync";
             id = "default";
-            devices = ["fallarbor" "fortree" "lavaridge" "lilycove" "mauville" "petalburg" "rustboro" "verdanturf"];
+            devices = ["fallarbor" "fortree" "lavaridge" "lilycove" "mauville" "mossdeep" "petalburg" "rustboro" "verdanturf"];
 
             versioning = {
               type = "trashcan";

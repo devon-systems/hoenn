@@ -40,7 +40,7 @@ sudo nix store info --store ssh-ng://aly@mossdeep.narwhal-snapper.ts.net
 sudo nix store info --store ssh-ng://aly@fallarbor.narwhal-snapper.ts.net
 ```
 
-Both NixOS and Darwin clients trust the builders' host keys from `keys/root_<builder>.pub` for Lavaridge and Fallarbor. Mossdeep’s pin lives in `nix/hosts/darwin/mossdeep/ssh_host_ed25519_key.pub` until SOPS enrollment. Tailscale SSH policy must allow unattended access as `aly`; an interactive approval requirement can block builds.
+Both NixOS and Darwin clients trust the builders' host keys from `keys/root_<builder>.pub`. Tailscale SSH policy must allow unattended access as `aly`; an interactive approval requirement can block builds.
 
 Inspect the settings read by a fresh root CLI. This does not query the running daemon:
 
