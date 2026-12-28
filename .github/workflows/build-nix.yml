@@ -50,6 +50,7 @@ jobs:
       lavaridge: ${{ steps.plan.outputs.lavaridge || 'false' }}
       lilycove: ${{ steps.plan.outputs.lilycove || 'false' }}
       mauville: ${{ steps.plan.outputs.mauville || 'false' }}
+      mossdeep: ${{ steps.plan.outputs.mossdeep || 'false' }}
       oldale: ${{ steps.plan.outputs.oldale || 'false' }}
       pacifidlog: ${{ steps.plan.outputs.pacifidlog || 'false' }}
       petalburg: ${{ steps.plan.outputs.petalburg || 'false' }}
@@ -269,6 +270,7 @@ jobs:
     if: >-
       needs.plan.outputs.fallarbor == 'true' ||
       needs.plan.outputs.fortree == 'true' ||
+      needs.plan.outputs.mossdeep == 'true' ||
       needs.plan.outputs.verdanturf == 'true'
     runs-on: macos-latest
     timeout-minutes: 60
@@ -287,6 +289,7 @@ jobs:
         env:
           BUILD_FALLARBOR: ${{ needs.plan.outputs.fallarbor }}
           BUILD_FORTREE: ${{ needs.plan.outputs.fortree }}
+          BUILD_MOSSDEEP: ${{ needs.plan.outputs.mossdeep }}
           BUILD_VERDANTURF: ${{ needs.plan.outputs.verdanturf }}
         run: |
           set -euo pipefail
@@ -296,6 +299,9 @@ jobs:
           fi
           if [[ "$BUILD_FORTREE" == "true" ]]; then
             targets+=(.#darwinConfigurations.fortree.config.system.build.toplevel)
+          fi
+          if [[ "$BUILD_MOSSDEEP" == "true" ]]; then
+            targets+=(.#darwinConfigurations.mossdeep.config.system.build.toplevel)
           fi
           if [[ "$BUILD_VERDANTURF" == "true" ]]; then
             targets+=(.#darwinConfigurations.verdanturf.config.system.build.toplevel)

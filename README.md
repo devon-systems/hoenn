@@ -17,6 +17,7 @@ See also [Johto](https://github.com/devon-systems/johto) for the homelab, [Sinno
 | [`rustboro`](nix/hosts/system-manager/rustboro/README.md) | Ubuntu (system-manager) | `systemConfigs.rustboro`          |
 | [`fallarbor`](nix/hosts/darwin/fallarbor/README.md)       | nix-darwin              | `darwinConfigurations.fallarbor`  |
 | [`fortree`](nix/hosts/darwin/fortree/README.md)           | nix-darwin              | `darwinConfigurations.fortree`    |
+| [`mossdeep`](nix/hosts/darwin/mossdeep/README.md)         | nix-darwin              | `darwinConfigurations.mossdeep`   |
 | [`verdanturf`](nix/hosts/darwin/verdanturf/README.md)     | nix-darwin              | `darwinConfigurations.verdanturf` |
 | [`dewford`](nix/hosts/nixos/dewford/README.md)            | NixOS VM                | `nixosConfigurations.dewford`     |
 | [`oldale`](nix/hosts/nixos/oldale/README.md)              | NixOS VM                | `nixosConfigurations.oldale`      |

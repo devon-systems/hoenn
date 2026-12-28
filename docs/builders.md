@@ -10,7 +10,7 @@ Connect as `aly` through Tailscale SSH to build on either desktop. Tailscale SSH
 `nix/modules/remote-builds.nix` owns both NixOS and Darwin builder declarations:
 
 - NixOS clients (`lilycove`, `mauville`, `dewford`, `oldale`) use both builders; `lavaridge` uses `fallarbor`. `petalburg` builds locally without remote builders.
-- Darwin clients write `/etc/nix/machines` and `/etc/ssh/ssh_known_hosts` via `darwinModules.remoteBuilds`. `verdanturf` uses both builders; `fortree` and `fallarbor` use `lavaridge` only.
+- Darwin clients write `/etc/nix/machines` and `/etc/ssh/ssh_known_hosts` via `darwinModules.remoteBuilds`. `verdanturf` uses both builders; `fortree`, `mossdeep`, and `fallarbor` use `lavaridge` only.
 
 Local builds remain enabled. Job limits apply separately to each client. These are native builds on a remote machine, so request an output for the builder's platform.
 
