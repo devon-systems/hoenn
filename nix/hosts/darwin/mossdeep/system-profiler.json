@@ -1,0 +1,34 @@
+{
+  "SPHardwareDataType": [
+    {
+      "machine_name": "Mac Studio",
+      "machine_model": "Mac17,14",
+      "chip_type": "Apple M5 Max",
+      "number_processors": "proc 18:6:12:0",
+      "physical_memory": "36 GB",
+      "boot_rom_version": "20457.1.29"
+    }
+  ],
+  "SPDisplaysDataType": [
+    {
+      "sppci_model": "Apple M5 Max",
+      "sppci_cores": "32",
+      "spdisplays_ndrvs": [
+        {
+          "_name": "BenQ RD280UG",
+          "spdisplays_pixelresolution": "3840 x 2560"
+        }
+      ]
+    }
+  ],
+  "SPNVMeDataType": [
+    {
+      "_items": [
+        {
+          "device_model": "APPLE SSD AP0512Z",
+          "size_in_bytes": 500277792768
+        }
+      ]
+    }
+  ]
+}
