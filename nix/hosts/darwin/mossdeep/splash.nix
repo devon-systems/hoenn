@@ -22,9 +22,9 @@
   in {
     home-manager.users.aly = {config, ...}: let
       homeDir = config.home.homeDirectory;
+      # Reuse llama-server's HF cache so the existing 26 GB GGUF snapshot is not re-downloaded.
       hfCacheDir = "${homeDir}/Library/Caches/llama.cpp/hf";
-      splashHomeDir = "${homeDir}/Library/Caches/splash";
-      kvCacheDir = "${splashHomeDir}/kv-cache";
+      kvCacheDir = "${homeDir}/Library/Caches/splash/kv-cache";
 
       targetSnapshot = "${hfCacheDir}/models--${targetSlug}/snapshots/${targetRevision}";
       model = "${quant}/Qwen4-35B-A3B-${quant}-00001-of-00002.gguf";
@@ -45,31 +45,32 @@
         name = "splash-qwen4-download";
         runtimeInputs = [pkgs.huggingface-cli];
         text = ''
-          missingTarget=0
-          for file in ${lib.escapeShellArgs targetFiles}; do
-            if [ ! -f ${lib.escapeShellArg targetSnapshot}/"$file" ]; then
-              missingTarget=1
-              break
-            fi
-          done
-          if [ "$missingTarget" -eq 1 ]; then
-            hf download ${lib.escapeShellArg targetRepo} ${lib.escapeShellArgs targetFiles} \
-              --revision ${lib.escapeShellArg targetRevision} \
-              --cache-dir ${lib.escapeShellArg hfCacheDir}
-          fi
+          ensure_snapshot() {
+            local repo="$1"
+            local revision="$2"
+            local snapshot="$3"
+            shift 3
+            for file in "$@"; do
+              if [ ! -f "$snapshot/$file" ]; then
+                hf download "$repo" "$@" \
+                  --revision "$revision" \
+                  --cache-dir ${lib.escapeShellArg hfCacheDir}
+                return
+              fi
+            done
+          }
 
-          missingDraft=0
-          for file in ${lib.escapeShellArgs draftFiles}; do
-            if [ ! -f ${lib.escapeShellArg draftSnapshot}/"$file" ]; then
-              missingDraft=1
-              break
-            fi
-          done
-          if [ "$missingDraft" -eq 1 ]; then
-            hf download ${lib.escapeShellArg draftRepo} ${lib.escapeShellArgs draftFiles} \
-              --revision ${lib.escapeShellArg draftRevision} \
-              --cache-dir ${lib.escapeShellArg hfCacheDir}
-          fi
+          ensure_snapshot \
+            ${lib.escapeShellArg targetRepo} \
+            ${lib.escapeShellArg targetRevision} \
+            ${lib.escapeShellArg targetSnapshot} \
+            ${lib.escapeShellArgs targetFiles}
+
+          ensure_snapshot \
+            ${lib.escapeShellArg draftRepo} \
+            ${lib.escapeShellArg draftRevision} \
+            ${lib.escapeShellArg draftSnapshot} \
+            ${lib.escapeShellArgs draftFiles}
         '';
       };
 
@@ -87,12 +88,12 @@
           pkgs.coreutils
         ];
         text = ''
-          export SPLASH_HOME=${lib.escapeShellArg splashHomeDir}
-          mkdir -p ${lib.escapeShellArg splashHomeDir} ${lib.escapeShellArg kvCacheDir}
+          mkdir -p ${lib.escapeShellArg kvCacheDir}
           splash-qwen4-download
           exec splash serve \
             --model local/Qwen4-35B-A3B \
             --served-model-name ${lib.escapeShellArg servedModelName} \
+            --announce-served-name \
             --model-dir ${lib.escapeShellArg "${targetSnapshot}/${model}"} \
             --mmproj ${lib.escapeShellArg "${targetSnapshot}/${projector}"} \
             --draft-model ${lib.escapeShellArg draftSnapshot} \
@@ -122,9 +123,6 @@
 
         config = {
           ProgramArguments = [(lib.getExe serveScript)];
-          EnvironmentVariables = {
-            SPLASH_HOME = splashHomeDir;
-          };
           KeepAlive = true;
           RunAtLoad = true;
           ProcessType = "Interactive";
