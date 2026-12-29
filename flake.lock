@@ -18,15 +18,14 @@
         "treefmt-nix": [
           "treefmt-nix"
         ],
-        "usage-core": "usage-core",
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798484632,
-        "narHash": "sha256-pNltxjAWKTyLa1LVRWyH9s8TzoJXqiGOFoemh2sTlkY=",
+        "lastModified": 1798532727,
+        "narHash": "sha256-x/AIae+PWQmdjuVWUugP4NZl3jKr/1AXAp71n0lqAcw=",
         "ref": "main",
-        "rev": "6017eb599cf8f446943eb7c90f174ed94536997f",
-        "revCount": 5245,
+        "rev": "604262d3bd62ccc33cc01c9083b6a07c65af0ab8",
+        "revCount": 5276,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
@@ -728,11 +727,11 @@
     "hoenn-dashboard": {
       "flake": false,
       "locked": {
-        "lastModified": 1798485577,
-        "narHash": "sha256-bc96ynSvIbOYZYttdqSaCtbQ+Bh99eyxNWOZjiUFXfM=",
+        "lastModified": 1798490100,
+        "narHash": "sha256-zu0mbBe2f68v1PdBFkWI3Mi9s6XlwLL6kohoD+4Ka+c=",
         "owner": "devon-systems",
         "repo": "hoenn-dashboard",
-        "rev": "939fbfe461ceb72b7bc29bd3479e098393625710",
+        "rev": "bfd388b3ddfbe7d2288f2b7823c514efe98bb371",
         "type": "github"
       },
       "original": {
@@ -769,11 +768,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798411770,
-        "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
+        "lastModified": 1798514847,
+        "narHash": "sha256-3JEi7V0iguDOFAt252uRymEme2RdtOt9zOkLywt3ktw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
+        "rev": "eb92f53d53ba13dfb5066c8441e845a808005fd5",
         "type": "github"
       },
       "original": {
@@ -830,11 +829,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798485089,
-        "narHash": "sha256-BsTsnFB0bbH+8i+KBM22BT6bE0XtDzTqwv2KytXBFkk=",
+        "lastModified": 1798526466,
+        "narHash": "sha256-lQQpjU4GsiFj+jsCiTn3hmOQe3ViYuB/1702+7zBO0g=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "62d69db4e44ecd9a13f10be455d20edb50cf16fc",
+        "rev": "22ff4c1823e70eab4fa84be7f6c0ad61d11d38ee",
         "type": "github"
       },
       "original": {
@@ -850,11 +849,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798483823,
-        "narHash": "sha256-nRR0cLoJ6DWCSK8PCmltx9Sgvrh+UHznGNFJrJmS53M=",
+        "lastModified": 1798525190,
+        "narHash": "sha256-NW3TJg/QlqgynN9m1Jy31c2hbridbuzBXF8iyZJTxRU=",
         "owner": "jdx",
         "repo": "mr-boxington",
-        "rev": "223583f284b042fcdd54abf0ceaee4da517f5ea8",
+        "rev": "0f1436f77c8edb141602b723b8dbe323e5b0d2a7",
         "type": "github"
       },
       "original": {
@@ -1636,24 +1635,6 @@
         "owner": "numtide",
         "repo": "treefmt-nix",
         "type": "github"
-      }
-    },
-    "usage-core": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792887416,
-        "narHash": "sha256-4F7zfg53OT8OzWcZ7IQsz8+39MW9e2PhWH9ZnbJwVTk=",
-        "ref": "main",
-        "rev": "4d3aaca676265ee8f9000508b1b15d94d4edd240",
-        "revCount": 14,
-        "type": "git",
-        "url": "https://tangled.org/ptr.pet/provide-usage"
-      },
-      "original": {
-        "ref": "main",
-        "rev": "4d3aaca676265ee8f9000508b1b15d94d4edd240",
-        "type": "git",
-        "url": "https://tangled.org/ptr.pet/provide-usage"
       }
     },
     "userborn": {
