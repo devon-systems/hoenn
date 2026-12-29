@@ -19,8 +19,6 @@ See also [Johto](https://github.com/devon-systems/johto) for the homelab, [Sinno
 | [`fortree`](nix/hosts/darwin/fortree/README.md)           | nix-darwin              | `darwinConfigurations.fortree`    |
 | [`mossdeep`](nix/hosts/darwin/mossdeep/README.md)         | nix-darwin              | `darwinConfigurations.mossdeep`   |
 | [`verdanturf`](nix/hosts/darwin/verdanturf/README.md)     | nix-darwin              | `darwinConfigurations.verdanturf` |
-| [`dewford`](nix/hosts/nixos/dewford/README.md)            | NixOS VM                | `nixosConfigurations.dewford`     |
-| [`oldale`](nix/hosts/nixos/oldale/README.md)              | NixOS VM                | `nixosConfigurations.oldale`      |
 
 Mauville is the k3s server and runs household services and backups. Internal cluster traffic uses the `hoenn` WireGuard interface. Homebridge uses Mauville's home LAN for HomeKit discovery. Mauville also collects desktop metrics and logs for Grafana on Sinnoh's Canalave host.
 
@@ -72,7 +70,7 @@ After Kubernetes changes, run `just check-k8s`. Run `just` to list the other mai
 
 Commit and push validated changes, then let Comin and Flux reconcile `master`. On Ubuntu hosts managed with `system-manager`, apply changes with `sudo system-manager switch --flake github:devon-systems/hoenn#<host>`. Run `just flux-status` to inspect the cluster through the `hoenn` context. Renovate merges routine dependency updates after the required checks pass.
 
-See [cluster operations](docs/kubernetes.md) for bootstrap, backups, Homebridge, Tailscale access, and update procedures. The [development VM runbook](docs/development-vms.md) covers NixOS Incus guests managed with Home Manager. The [observability runbook](https://github.com/devon-systems/infra/blob/master/docs/observability.md) covers metrics and logs. Desktop shortcuts are in the [Niri keyboard reference](nix/modules/niri/README.md).
+See [cluster operations](docs/kubernetes.md) for bootstrap, backups, Homebridge, Tailscale access, and update procedures. The [observability runbook](https://github.com/devon-systems/infra/blob/master/docs/observability.md) covers metrics and logs. Desktop shortcuts are in the [Niri keyboard reference](nix/modules/niri/README.md).
 
 ## Secrets
 
