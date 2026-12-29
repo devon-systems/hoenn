@@ -12,6 +12,7 @@
       localHostName = hostName;
       knownNetworkServices = ["Ethernet"];
     };
+    hoenn.nix.gcMaxAge = "3d";
     system.stateVersion = 6;
     homebrew.brews = ["node_exporter"];
     home-manager.users.aly.imports = with self.homeModules; [
