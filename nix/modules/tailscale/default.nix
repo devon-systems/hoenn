@@ -24,7 +24,7 @@ in {
               case "$state" in
                 NeedsLogin | NeedsMachineAuth | Stopped)
                   if [[ "$up_attempted" -eq 0 && -r ${lib.escapeShellArg authKeyFile} ]]; then
-                    tailscale up --auth-key ${lib.escapeShellArg "file:${authKeyFile}"} ${lib.escapeShellArgs tailscaleFlags}
+                    tailscale up --timeout=60s --auth-key ${lib.escapeShellArg "file:${authKeyFile}"} ${lib.escapeShellArgs tailscaleFlags}
                     up_attempted=1
                   fi
                   ;;
@@ -68,6 +68,11 @@ in {
           StandardErrorPath = "/var/log/hoenn-tailscale-autoconnect.error.log";
         };
       };
+
+      # Reapply Tailscale flags on switches even when the launchd plist did not change.
+      system.activationScripts.postActivation.text = lib.mkAfter ''
+        /bin/launchctl kickstart system/org.nixos.tailscale-autoconnect || true
+      '';
     };
 
     nixosModules.tailscale = {
@@ -98,8 +103,8 @@ in {
       services.tailscale = {
         authKeyFile = config.sops.secrets.tailscale-auth-key.path;
         enable = true;
-        extraSetFlags = tailscaleFlags;
-        extraUpFlags = tailscaleFlags;
+        extraSetFlags = lib.mkDefault tailscaleFlags;
+        extraUpFlags = lib.mkDefault tailscaleFlags;
         openFirewall = true;
         useRoutingFeatures = "both";
       };
