@@ -27,8 +27,6 @@ nix eval --raw ".#darwinConfigurations.${host}.config.environment.etc.\"nix/nix.
 sudo mv /etc/nix/nix.custom.conf /etc/nix/nix.custom.conf.before-nix-darwin
 ```
 
-On Mossdeep and Fallarbor, run `sudo tailscale set --ssh` for unattended access.
-
 ## Verify access
 
 Nix connects from the local daemon as root. Check access from that account, even if SSH already works as your user:

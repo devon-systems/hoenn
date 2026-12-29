@@ -1,7 +1,48 @@
-{self, ...}: {
+{self, ...}: let
+  tailscaleFlags = ["--ssh" "--accept-routes"];
+in {
   flake = {
     darwinModules.tailscale = {
+      config,
+      lib,
+      pkgs,
+      ...
+    }: let
+      authKeyFile = config.sops.secrets.tailscale-auth-key.path;
+      tailscaleAutoconnect = pkgs.writeShellApplication {
+        name = "hoenn-tailscale-autoconnect";
+        runtimeInputs = [
+          config.services.tailscale.package
+          pkgs.coreutils
+          pkgs.jq
+        ];
+        text = ''
+          state=""
+          up_attempted=0
+          for ((i = 0; i < 60; i++)); do
+            if state=$(tailscale status --json --peers=false 2>/dev/null | jq -r '.BackendState // empty') && [[ -n "$state" ]]; then
+              case "$state" in
+                NeedsLogin | NeedsMachineAuth | Stopped)
+                  if [[ "$up_attempted" -eq 0 && -r ${lib.escapeShellArg authKeyFile} ]]; then
+                    tailscale up --auth-key ${lib.escapeShellArg "file:${authKeyFile}"} ${lib.escapeShellArgs tailscaleFlags}
+                    up_attempted=1
+                  fi
+                  ;;
+                Running)
+                  tailscale set ${lib.escapeShellArgs tailscaleFlags}
+                  exit 0
+                  ;;
+              esac
+            fi
+            sleep 1
+          done
+          echo "Timed out waiting for tailscaled to reach Running state (last state: ''${state:-unknown})" >&2
+          exit 1
+        '';
+      };
+    in {
       key = "hoenn.darwinModules.tailscale.default";
+      imports = [self.darwinModules.sops];
 
       networking = {
         knownNetworkServices = [
@@ -14,7 +55,19 @@
         search = [self.lib.tailnetDomain];
       };
 
+      sops.secrets.tailscale-auth-key.sopsFile = self.lib.repoFile "secrets/tailscale.yaml";
+
       services.tailscale.enable = true;
+
+      # nix-darwin's services.tailscale only runs tailscaled; apply auth and flags explicitly.
+      launchd.daemons.tailscale-autoconnect = {
+        serviceConfig = {
+          ProgramArguments = [(lib.getExe tailscaleAutoconnect)];
+          RunAtLoad = true;
+          StandardOutPath = "/var/log/hoenn-tailscale-autoconnect.log";
+          StandardErrorPath = "/var/log/hoenn-tailscale-autoconnect.error.log";
+        };
+      };
     };
 
     nixosModules.tailscale = {
@@ -45,7 +98,8 @@
       services.tailscale = {
         authKeyFile = config.sops.secrets.tailscale-auth-key.path;
         enable = true;
-        extraUpFlags = ["--ssh" "--accept-routes"];
+        extraSetFlags = tailscaleFlags;
+        extraUpFlags = tailscaleFlags;
         openFirewall = true;
         useRoutingFeatures = "both";
       };
