@@ -17,7 +17,7 @@ Local builds remain enabled. Job limits apply separately to each client. Nix giv
 
 ## Determinate Nix Macs
 
-Determinate owns `/etc/nix/nix.conf`, while `darwinModules.nix` manages `/etc/nix/nix.custom.conf` via `determinateNix.customSettings` (including `builders-use-substitutes = true` and `extra-trusted-users = ["aly"]`). `darwinModules.remoteBuilds` manages `/etc/nix/machines` and `/etc/ssh/ssh_known_hosts` directly; leave `builders` unset so Nix reads `/etc/nix/machines` by default.
+Determinate owns `/etc/nix/nix.conf`, while `darwinModules.nix` manages `/etc/nix/nix.custom.conf` via `determinateNix.customSettings` (including `extra-trusted-users = ["aly"]`). `darwinModules.remoteBuilds` configures `determinateNix.distributedBuilds`, `determinateNix.buildMachines`, `builders-use-substitutes = true`, and `/etc/ssh/ssh_known_hosts`; leave `builders` unset so Nix reads `/etc/nix/machines` by default.
 
 Before switching a Mac that still has a hand-edited `/etc/nix/nix.custom.conf`, diff it against the generated file and move the unmanaged file aside:
 

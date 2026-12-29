@@ -1,8 +1,4 @@
-{
-  lib,
-  self,
-  ...
-}: let
+{self, ...}: let
   domain = self.lib.tailnetDomain;
   builders = [
     {
@@ -36,24 +32,20 @@
     (builder: hostName == "verdanturf" || !(builtins.elem "aarch64-darwin" builder.systems))
     (remoteBuilders hostName);
 
+  mkBuildMachines = map (builder:
+    removeAttrs builder ["name"]
+    // {
+      hostName = "${builder.name}.${domain}";
+      protocol = "ssh-ng";
+      sshUser = "aly";
+    });
+
   mkKnownHosts = remote:
     builtins.listToAttrs (map (builder: {
         name = "${builder.name}.${domain}";
         value.publicKeyFile = self.lib.repoFile "keys/root_${builder.name}.pub";
       })
       remote);
-
-  formatMachineLine = builder:
-    lib.concatStringsSep " " [
-      "ssh-ng://aly@${builder.name}.${domain}"
-      (lib.concatStringsSep "," builder.systems)
-      "-"
-      (toString builder.maxJobs)
-      (toString builder.speedFactor)
-      (lib.concatStringsSep "," builder.supportedFeatures)
-      "-"
-      "-"
-    ];
 in {
   flake = {
     nixosModules.remoteBuilds = {config, ...}: let
@@ -63,16 +55,7 @@ in {
 
       nix.distributedBuilds = true;
       nix.settings.builders-use-substitutes = true;
-
-      nix.buildMachines =
-        map (builder:
-          removeAttrs builder ["name"]
-          // {
-            hostName = "${builder.name}.${domain}";
-            protocol = "ssh-ng";
-            sshUser = "aly";
-          })
-        remote;
+      nix.buildMachines = mkBuildMachines remote;
 
       # The Nix daemon connects as root, which cannot accept host keys interactively.
       programs.ssh.knownHosts = mkKnownHosts remote;
@@ -86,10 +69,10 @@ in {
         self.darwinModules.tailscale
       ];
 
-      # Determinate manages Nix on macOS (nix.enable = false), so write
-      # /etc/nix/machines directly; Nix reads it via the default builders setting.
-      environment.etc."nix/machines" = lib.mkIf (remote != []) {
-        text = lib.concatMapStrings (builder: "${formatMachineLine builder}\n") remote;
+      determinateNix = {
+        distributedBuilds = true;
+        buildMachines = mkBuildMachines remote;
+        customSettings.builders-use-substitutes = true;
       };
 
       # The Nix daemon connects as root, which cannot accept host keys interactively.

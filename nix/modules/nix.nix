@@ -121,7 +121,6 @@ in {
               # would appear before substituters and be discarded; list them together here.
               substituters = primarySubstituters ++ extraSubstituters;
               extra-trusted-users = ["aly"];
-              builders-use-substitutes = true;
               min-free = 15 * 1024 * 1024 * 1024;
               max-free = 30 * 1024 * 1024 * 1024;
             };
