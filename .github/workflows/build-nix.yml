@@ -44,14 +44,12 @@ jobs:
     timeout-minutes: 15
     outputs:
       devshell: ${{ steps.plan.outputs.devshell || 'false' }}
-      dewford: ${{ steps.plan.outputs.dewford || 'false' }}
       fallarbor: ${{ steps.plan.outputs.fallarbor || 'false' }}
       fortree: ${{ steps.plan.outputs.fortree || 'false' }}
       lavaridge: ${{ steps.plan.outputs.lavaridge || 'false' }}
       lilycove: ${{ steps.plan.outputs.lilycove || 'false' }}
       mauville: ${{ steps.plan.outputs.mauville || 'false' }}
       mossdeep: ${{ steps.plan.outputs.mossdeep || 'false' }}
-      oldale: ${{ steps.plan.outputs.oldale || 'false' }}
       pacifidlog: ${{ steps.plan.outputs.pacifidlog || 'false' }}
       petalburg: ${{ steps.plan.outputs.petalburg || 'false' }}
       rustboro: ${{ steps.plan.outputs.rustboro || 'false' }}
@@ -98,12 +96,10 @@ jobs:
             --github-output "$GITHUB_OUTPUT" \
             --summary "$GITHUB_STEP_SUMMARY"
 
-  build-linux-vms:
-    name: Build Linux VMs, system-manager, and devShell
+  build-linux:
+    name: Build system-manager and devShell
     needs: plan
     if: >-
-      needs.plan.outputs.dewford == 'true' ||
-      needs.plan.outputs.oldale == 'true' ||
       needs.plan.outputs.rustboro == 'true' ||
       needs.plan.outputs.devshell == 'true'
     runs-on: ubuntu-latest
@@ -121,19 +117,11 @@ jobs:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Build selected Linux targets
         env:
-          BUILD_DEWFORD: ${{ needs.plan.outputs.dewford }}
-          BUILD_OLDALE: ${{ needs.plan.outputs.oldale }}
           BUILD_RUSTBORO: ${{ needs.plan.outputs.rustboro }}
           BUILD_DEVSHELL: ${{ needs.plan.outputs.devshell }}
         run: |
           set -euo pipefail
           targets=()
-          if [[ "$BUILD_DEWFORD" == "true" ]]; then
-            targets+=(.#nixosConfigurations.dewford.config.system.build.toplevel)
-          fi
-          if [[ "$BUILD_OLDALE" == "true" ]]; then
-            targets+=(.#nixosConfigurations.oldale.config.system.build.toplevel)
-          fi
           if [[ "$BUILD_RUSTBORO" == "true" ]]; then
             targets+=(.#systemConfigs.rustboro)
           fi

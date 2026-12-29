@@ -7,28 +7,24 @@ stores:
 
 keys:
   # === user keys (aly@<host>) ===
-  - &user_aly_dewford age109ksy2wmtzuarytdsrgyhm7wv65m5sgsjv7dzwf05kyduj8saexq7k4wrw
   - &user_aly_fallarbor age1qvrsjqpux5qnvwuntrd3aghzsdgq9m3mum79ktdnftwjycdrqvmq2wz9t8
   - &user_aly_fortree age19c0pnwjxa90y5g9n3a5kvsveep3yaf4pcf37yrjenlzc2z6lnsgssdpf9p
   - &user_aly_lavaridge age12kxzklacs2qf2x4daevwznj36ww6j6vwnm3y3plfhkww9ftfma7s08574m
   - &user_aly_lilycove age19amuznd92l4vmsxcju20nc6n6z34x87mpxgm662s8nyrkfv4fu9sx0njkk
   - &user_aly_mauville age1876lthmlfq2aq6nm6z2qyu0ed4aa5ss68xvnlw5cqxcdtzslaqrqzgcmlm
   - &user_aly_mossdeep age1yfcq9xp908vf7weg5dl5qr0ud2w2rtl5e2vmdh2xmk9zgk0gwfeqxfcsyt
-  - &user_aly_oldale age1ewu4rzfgcfqxpzxws5x8qfdx4nq5yeusrr8n4grm8vdkjrgwxckshcgmut
   - &user_aly_pacifidlog age1vz0n5svclgxlumv3k32gvgyr3y5n3hgehx6zdh7udu7vgtyq0qnqdd5kpw
   - &user_aly_petalburg age162sx8kppp90mjxw88eqs78hgnpkddf8k9kgtksmmexzvcdxknpkspmkgaf
   - &user_aly_rustboro age1y8sd6dtzcyjt0jqftp0k09xhexa8889n30dwlgkg9zxc8zh9lyqshl8y40
   - &user_aly_slateport age1lkdnqkvw88afaf0099dkeqqvflg92rtaf575y4gzrzvrf0n3re2q4ac6v4
   - &user_aly_verdanturf age1zl4dad3jwhff9f8smv9l2g78g2fpa7huye9354y9vvhrw03vs47skqhue3
   # === host keys (root@<host>) ===
-  - &host_dewford age1wpzj4repxl2va9k8dlwq8dwwt2rpngw940tqcuxtnw8ae2j3338qac25au
   - &host_fallarbor age169rsx5wfg3y06ww454nalqzk5y3mnun9xeympdps3tft2pmh5ekqvde8lp
   - &host_fortree age1k3y4vz7tu34pnhjjcdvp4yvw3kn8zjzd5fvdqy7xv00t43gpx3kszelpdm
   - &host_lavaridge age1c729lq6m3crk5ucy2dcrm3ej77zt44xd97ga9clj2klyum8asulsmz7zf7
   - &host_lilycove age198t96f37r00m5krzav7s7mh77kjnagnuc0pxaukpvk7ehqtv2ckq4gg7r4
   - &host_mauville age1su5lre6favcv6gdc50yh7ecv33qgfp0tm6klunpuasa3q79kmqtsykaq0d
   - &host_mossdeep age1kpuz4ume2twzryzhl3a7hj5e89qy3emsapzh5gsy8zpt9gu4tswsdchk67
-  - &host_oldale age1zjnpnk0nd9fjwnwcxs7up8qxtqcdvpykhacmf9v6uqug8dq86cmscn23zv
   - &host_pacifidlog age1jcvpu7w0xx5px0qn8wr4urk3ycrlxnxgdmmvwc0zezg4c3shaa3s8aru2q
   - &host_petalburg age1g20str5ef8922ggeqxqj46x2zfws04w2529mzl5776kd8jl4y56s5yx83w
   - &host_rustboro age1jw50thrh75zv6jencq5y9rqly0wvn4ck5q9zwyj8actg8h9kjq6qwvk7d8
@@ -40,27 +36,23 @@ creation_rules:
   - path_regex: ^secrets/.*\.ya?ml$
     key_groups:
       - age:
-          - *user_aly_dewford
           - *user_aly_fallarbor
           - *user_aly_fortree
           - *user_aly_lavaridge
           - *user_aly_lilycove
           - *user_aly_mauville
           - *user_aly_mossdeep
-          - *user_aly_oldale
           - *user_aly_pacifidlog
           - *user_aly_petalburg
           - *user_aly_rustboro
           - *user_aly_slateport
           - *user_aly_verdanturf
-          - *host_dewford
           - *host_fallarbor
           - *host_fortree
           - *host_lavaridge
           - *host_lilycove
           - *host_mauville
           - *host_mossdeep
-          - *host_oldale
           - *host_pacifidlog
           - *host_petalburg
           - *host_rustboro
@@ -70,27 +62,23 @@ creation_rules:
     encrypted_regex: ^(data|stringData)$
     key_groups:
       - age:
-          - *user_aly_dewford
           - *user_aly_fallarbor
           - *user_aly_fortree
           - *user_aly_lavaridge
           - *user_aly_lilycove
           - *user_aly_mauville
           - *user_aly_mossdeep
-          - *user_aly_oldale
           - *user_aly_pacifidlog
           - *user_aly_petalburg
           - *user_aly_rustboro
           - *user_aly_slateport
           - *user_aly_verdanturf
-          - *host_dewford
           - *host_fallarbor
           - *host_fortree
           - *host_lavaridge
           - *host_lilycove
           - *host_mauville
           - *host_mossdeep
-          - *host_oldale
           - *host_pacifidlog
           - *host_petalburg
           - *host_rustboro

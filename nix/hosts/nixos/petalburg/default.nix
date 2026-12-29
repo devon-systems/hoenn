@@ -71,8 +71,6 @@
       zswap
       tailscale
       headless
-      dewfordVm
-      oldaleVm
       docker
       nfsClient
       inputs.disko.nixosModules.disko
