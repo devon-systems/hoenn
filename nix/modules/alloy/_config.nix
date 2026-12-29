@@ -13,6 +13,9 @@
     if isLinux
     then ''
       enable_collectors = ["systemd", "powersupplyclass", "textfile"]
+      cpu {
+        info = true
+      }
       textfile {
         directory = "/var/lib/hoenn-metrics/*"
       }
