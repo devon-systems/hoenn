@@ -5,12 +5,9 @@
 }: {
   flake.nixosModules.dewford = {
     networking.hostName = "dewford";
-    # Keep Nix downloads and store retention tight on 8 GiB / 150 GiB VMs.
-    hoenn.nix = {
-      gcMaxAge = "3d";
-      downloadBufferSize = 128 * 1024 * 1024;
-      keepOutputs = false;
-    };
+    # Keep Nix store retention tight on 8 GiB / 150 GiB VMs.
+    nix.gc.options = "--delete-older-than 3d";
+    nix.settings.keep-outputs = false;
     system.stateVersion = "26.05";
     home-manager.users.aly.imports = with self.homeModules; [
       antigravityCli

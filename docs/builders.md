@@ -17,15 +17,17 @@ Local builds remain enabled. Job limits apply separately to each client. Nix giv
 
 ## Determinate Nix Macs
 
-The Macs' Nix configuration stays unmanaged (`nix.enable = false`), and `darwinModules.remoteBuilds` manages `/etc/nix/machines` and `/etc/ssh/ssh_known_hosts` directly. Determinate Nix reads `/etc/nix/machines` via Nix's default `builders = @/etc/nix/machines` setting.
+Determinate owns `/etc/nix/nix.conf`, while `darwinModules.nix` manages `/etc/nix/nix.custom.conf` via `determinateNix.customSettings` (including `builders-use-substitutes = true` and `extra-trusted-users = ["aly"]`). `darwinModules.remoteBuilds` manages `/etc/nix/machines` and `/etc/ssh/ssh_known_hosts` directly; leave `builders` unset so Nix reads `/etc/nix/machines` by default.
 
-In `/etc/nix/nix.custom.conf`, remove any manual `builders =` line so `/etc/nix/machines` takes effect, and keep:
+Before switching a Mac that still has a hand-edited `/etc/nix/nix.custom.conf`, diff it against the generated file and move the unmanaged file aside:
 
-```ini
-builders-use-substitutes = true
+```sh
+host=$(scutil --get LocalHostName)
+nix eval --raw ".#darwinConfigurations.${host}.config.environment.etc.\"nix/nix.custom.conf\".text" | diff -u /etc/nix/nix.custom.conf -
+sudo mv /etc/nix/nix.custom.conf /etc/nix/nix.custom.conf.before-nix-darwin
 ```
 
-On Mossdeep and Fallarbor, set `extra-trusted-users = aly` for trusted remote builds and run `sudo tailscale set --ssh` for unattended access. Preserve each Mac's existing cache and trust settings and leave `/etc/nix/nix.conf` under Determinate's control.
+On Mossdeep and Fallarbor, run `sudo tailscale set --ssh` for unattended access.
 
 ## Verify access
 
