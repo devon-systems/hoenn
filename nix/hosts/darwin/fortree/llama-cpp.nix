@@ -39,7 +39,7 @@ _: {
         '';
       };
 
-      # Tuned for Fortree's 24 GiB M5 Pro with desktop apps open:
+      # These settings were tuned on the previous 24 GiB Fortree with desktop apps open.
       # - UD-IQ2_S active weights + built-in MTP head: ~13.1 GiB (mmap)
       # - 128K q4_0 KV cache (10 QSA layers): ~1.0 GiB
       # - Prompt/GDN checkpoint cache capped at 2 GiB (default is 8 GiB)
