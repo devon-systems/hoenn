@@ -13,7 +13,7 @@ MacBook Pro Mac17,12 running nix-darwin.
 | Platform  | nix-darwin                       |
 | Model     | MacBook Pro Mac17,12             |
 | CPU       | Apple M5 Pro — 18 cores          |
-| Memory    | 24 GB                            |
+| Memory    | 48 GB                            |
 | Storage   | APPLE SSD AP1024Z — 931 GiB      |
 | Graphics  | Apple M5 Pro — 20 cores          |
 | Display   | MacBook Pro — 3472 × 2266 Retina |
