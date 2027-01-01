@@ -31,9 +31,37 @@
       "tg.cachix.org-1:e2ux5xNOJcVN2s4iA0+Q1Ptc50scVTx63EDRr8S6B+Q="
     ];
   };
+  # Prune direnv layout directories whose recorded .origin directory was deleted,
+  # and expire legacy layouts without .origin after 30 days.
+  mkPruneDirenvLayoutsScript = homeGlob: ''
+    for layouts in ${homeGlob}/.cache/direnv/layouts; do
+      [ ! -L "$layouts" ] && [ -d "$layouts" ] || continue
+      for entry in "$layouts"/*; do
+        [ -e "$entry" ] || [ -L "$entry" ] || continue
+        if [ ! -L "$entry" ] && [ -d "$entry" ] && [ ! -L "$entry/.origin" ] && [ -f "$entry/.origin" ]; then
+          origin=""
+          IFS= read -r origin < "$entry/.origin" || true
+          if [[ "$origin" == /* ]] && [ ! -d "$origin" ]; then
+            rm -rf -- "$entry"
+          fi
+        elif [ -n "$(find "$entry" -maxdepth 0 -mtime +30 2>/dev/null || true)" ]; then
+          rm -rf -- "$entry"
+        fi
+      done
+    done
+  '';
 in {
   flake = {
-    nixosModules.nix = {
+    nixosModules.nix = {pkgs, ...}: let
+      pruneDirenvLayouts = pkgs.writeShellApplication {
+        name = "hoenn-prune-direnv-layouts";
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.findutils
+        ];
+        text = mkPruneDirenvLayoutsScript "/home/*";
+      };
+    in {
       key = "hoenn.nixosModules.nix";
 
       nix.daemonCPUSchedPolicy = "idle";
@@ -66,7 +94,7 @@ in {
         randomizedDelaySec = "60min";
       };
 
-      systemd.tmpfiles.rules = ["e /home/*/.cache/direnv/layouts - - - 30d"];
+      systemd.services.nix-gc.serviceConfig.ExecStartPre = [(lib.getExe pruneDirenvLayouts)];
     };
 
     darwinModules.nix = {
@@ -108,11 +136,7 @@ in {
               export PATH=/nix/var/nix/profiles/default/bin:/usr/bin:/bin:/usr/sbin:/sbin
               printf '\nNix maintenance started: '
               date
-              for layouts in /Users/*/.cache/direnv/layouts; do
-                if [ -d "$layouts" ]; then
-                  find "$layouts" -mindepth 1 -maxdepth 1 -mtime +30 -exec rm -rf {} +
-                fi
-              done
+              ${mkPruneDirenvLayoutsScript "/Users/*"}
               nix-collect-garbage --delete-older-than ${lib.escapeShellArg config.hoenn.nix.gcMaxAge}
               nix-store --optimise
               printf 'Nix maintenance completed: '
