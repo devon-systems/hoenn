@@ -14,7 +14,7 @@ keys:
   - &user_aly_mauville age1876lthmlfq2aq6nm6z2qyu0ed4aa5ss68xvnlw5cqxcdtzslaqrqzgcmlm
   - &user_aly_mossdeep age1yfcq9xp908vf7weg5dl5qr0ud2w2rtl5e2vmdh2xmk9zgk0gwfeqxfcsyt
   - &user_aly_petalburg age162sx8kppp90mjxw88eqs78hgnpkddf8k9kgtksmmexzvcdxknpkspmkgaf
-  - &user_aly_rustboro age1y8sd6dtzcyjt0jqftp0k09xhexa8889n30dwlgkg9zxc8zh9lyqshl8y40
+  - &user_aly_rustboro age13jfkdlnaxfes4swfxfdpgtvvdvpfv38hpargt7cyj47jypht7cxq0vsx3l
   - &user_aly_slateport age1lkdnqkvw88afaf0099dkeqqvflg92rtaf575y4gzrzvrf0n3re2q4ac6v4
   - &user_aly_verdanturf age1zl4dad3jwhff9f8smv9l2g78g2fpa7huye9354y9vvhrw03vs47skqhue3
   # === host keys (root@<host>) ===

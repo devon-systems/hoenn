@@ -9,7 +9,6 @@
     modules =
       (with self.homeModules; [
         antigravityCli
-        appherder
         astral
         bun
         cargo
@@ -45,6 +44,7 @@
         syncthing
         tg
         tmux
+        zedEditor
         zoxide
       ])
       ++ [
@@ -57,8 +57,16 @@
           };
 
           fonts.fontconfig.enable = true;
-          targets.genericLinux.enable = true;
           systemd.user.startServices = "sd-switch";
+
+          targets.genericLinux = {
+            enable = true;
+            # Only CLI tools and native Zed config; no Nix-packaged GUI apps need GPU drivers.
+            gpu.enable = false;
+          };
+
+          # Manage Zed settings, keymaps, and MCP config for a natively installed binary.
+          programs.zed-editor.package = null;
 
           sops.secrets = {
             syncthing-cert = {
