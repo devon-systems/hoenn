@@ -5,7 +5,10 @@ _: {
       package = pkgs.ollama-rocm;
       # The firewall trusts tailscale0 and hoenn, keeping Ollama off the LAN.
       host = "0.0.0.0";
-      loadModels = ["embeddinggemma-2"];
+      loadModels = [
+        "embeddinggemma-2"
+        "inkling-2-mini"
+      ];
 
       environmentVariables = {
         OLLAMA_NO_CLOUD = "1";
