@@ -1,14 +1,11 @@
-_: let
-  module = {
-    security.sudo = {
-      enable = true;
-      wheelNeedsPassword = false;
-    };
-  };
-in {
+_: {
   flake = {
-    nixosModules.sudo = module;
-    systemModules.sudo = module;
+    nixosModules.sudo = {
+      security.sudo = {
+        enable = true;
+        wheelNeedsPassword = false;
+      };
+    };
 
     darwinModules.sudo = {
       security = {

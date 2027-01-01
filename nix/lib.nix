@@ -53,7 +53,6 @@ in {
     ciTargets = {
       nixos = lib.mapAttrs (_: cfg: cfg.config.system.build.toplevel.outPath) (self.nixosConfigurations or {});
       darwin = lib.mapAttrs (_: cfg: cfg.config.system.build.toplevel.outPath) (self.darwinConfigurations or {});
-      system-manager = lib.mapAttrs (_: cfg: cfg.outPath) (self.systemConfigs or {});
       devshell = {
         devshell = self.devShells.x86_64-linux.default.outPath;
       };

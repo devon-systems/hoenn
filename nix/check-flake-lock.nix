@@ -15,7 +15,6 @@
         "lanzaboote"
         "llm-agents"
         "nix-amd-ai"
-        "system-manager"
         "tg"
       ];
     };

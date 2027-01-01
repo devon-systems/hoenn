@@ -1,23 +1,23 @@
 # hoenn
 
-Nix configuration for personal machines and household services. Hoenn manages NixOS, nix-darwin, Home Manager, system-manager, and my k3s cluster.
+Nix configuration for personal machines and household services. Hoenn manages NixOS, nix-darwin, Home Manager, and my k3s cluster.
 
 See also [Johto](https://github.com/devon-systems/johto) for the homelab, [Sinnoh](https://github.com/devon-systems/sinnoh) for production services, and [Kanto](https://github.com/devon-systems/kanto) for shared inference.
 
 ## Architecture
 
-| Host                                                      | Platform                | Flake output                      |
-| --------------------------------------------------------- | ----------------------- | --------------------------------- |
-| [`lavaridge`](nix/hosts/nixos/lavaridge/README.md)        | NixOS                   | `nixosConfigurations.lavaridge`   |
-| [`lilycove`](nix/hosts/nixos/lilycove/README.md)          | NixOS                   | `nixosConfigurations.lilycove`    |
-| [`mauville`](nix/hosts/nixos/mauville/README.md)          | NixOS                   | `nixosConfigurations.mauville`    |
-| [`petalburg`](nix/hosts/nixos/petalburg/README.md)        | NixOS                   | `nixosConfigurations.petalburg`   |
-| [`slateport`](nix/hosts/nixos/slateport/README.md)        | NixOS                   | `nixosConfigurations.slateport`   |
-| [`rustboro`](nix/hosts/system-manager/rustboro/README.md) | Ubuntu (system-manager) | `systemConfigs.rustboro`          |
-| [`fallarbor`](nix/hosts/darwin/fallarbor/README.md)       | nix-darwin              | `darwinConfigurations.fallarbor`  |
-| [`fortree`](nix/hosts/darwin/fortree/README.md)           | nix-darwin              | `darwinConfigurations.fortree`    |
-| [`mossdeep`](nix/hosts/darwin/mossdeep/README.md)         | nix-darwin              | `darwinConfigurations.mossdeep`   |
-| [`verdanturf`](nix/hosts/darwin/verdanturf/README.md)     | nix-darwin              | `darwinConfigurations.verdanturf` |
+| Host                                                    | Platform              | Flake output                        |
+| ------------------------------------------------------- | --------------------- | ----------------------------------- |
+| [`lavaridge`](nix/hosts/nixos/lavaridge/README.md)      | NixOS                 | `nixosConfigurations.lavaridge`     |
+| [`lilycove`](nix/hosts/nixos/lilycove/README.md)        | NixOS                 | `nixosConfigurations.lilycove`      |
+| [`mauville`](nix/hosts/nixos/mauville/README.md)        | NixOS                 | `nixosConfigurations.mauville`      |
+| [`petalburg`](nix/hosts/nixos/petalburg/README.md)      | NixOS                 | `nixosConfigurations.petalburg`     |
+| [`slateport`](nix/hosts/nixos/slateport/README.md)      | NixOS                 | `nixosConfigurations.slateport`     |
+| [`rustboro`](nix/hosts/home-manager/rustboro/README.md) | Ubuntu (Home Manager) | `homeConfigurations."aly@rustboro"` |
+| [`fallarbor`](nix/hosts/darwin/fallarbor/README.md)     | nix-darwin            | `darwinConfigurations.fallarbor`    |
+| [`fortree`](nix/hosts/darwin/fortree/README.md)         | nix-darwin            | `darwinConfigurations.fortree`      |
+| [`mossdeep`](nix/hosts/darwin/mossdeep/README.md)       | nix-darwin            | `darwinConfigurations.mossdeep`     |
+| [`verdanturf`](nix/hosts/darwin/verdanturf/README.md)   | nix-darwin            | `darwinConfigurations.verdanturf`   |
 
 Mauville is the k3s server and runs household services and backups. Internal cluster traffic uses the `hoenn` WireGuard interface. Homebridge uses Mauville's home LAN for HomeKit discovery. Mauville also collects desktop metrics and logs for Grafana on Sinnoh's Canalave host.
 
@@ -42,7 +42,7 @@ scripts/              Maintenance tools
 
 `flake.nix` recursively imports the Nix files under `nix/`. Kubernetes secrets live in `k8s/secrets/`.
 
-Keep each feature's platform implementations together. For example, [`nix.nix`](nix/modules/nix.nix) exports `nixosModules.nix`, `darwinModules.nix`, and `systemModules.nix`, while [`fish.nix`](nix/modules/fish.nix) exports `nixosModules.fish`, `darwinModules.fish`, and `homeModules.fish`. Use a feature directory when a module needs extra files. Select modules directly in each host's `default.nix`.
+Keep each feature's platform implementations together. For example, [`nix.nix`](nix/modules/nix.nix) exports `nixosModules.nix` and `darwinModules.nix`, while [`fish.nix`](nix/modules/fish.nix) exports `nixosModules.fish`, `darwinModules.fish`, and `homeModules.fish`. Use a feature directory when a module needs extra files. Select modules directly in each host's `default.nix`.
 
 ## Development
 
@@ -58,7 +58,7 @@ Build every output affected by your change. For example:
 ```sh
 nix build .#nixosConfigurations.<host>.config.system.build.toplevel
 nix build .#darwinConfigurations.verdanturf.config.system.build.toplevel
-nix build .#systemConfigs.rustboro
+nix build '.#homeConfigurations."aly@rustboro".activationPackage'
 ```
 
 Shared validation and metrics helpers come from the pinned dvnpkgs input.
@@ -67,7 +67,7 @@ After Kubernetes changes, run `just check-k8s`. Run `just` to list the other mai
 
 ## Deployment
 
-Commit and push validated changes, then let Comin and Flux reconcile `master`. On Ubuntu hosts managed with `system-manager`, apply changes with `sudo system-manager switch --flake github:devon-systems/hoenn#<host>`. Run `just flux-status` to inspect the cluster through the `hoenn` context. Renovate merges routine dependency updates after the required checks pass.
+Commit and push validated changes, then let Comin and Flux reconcile `master`. On hosts managed with standalone Home Manager, apply changes with `home-manager switch --flake github:devon-systems/hoenn#aly@<host>`. Run `just flux-status` to inspect the cluster through the `hoenn` context. Renovate merges routine dependency updates after the required checks pass.
 
 See [cluster operations](docs/kubernetes.md) for bootstrap, backups, Homebridge, Tailscale access, and update procedures. The [observability runbook](https://github.com/devon-systems/infra/blob/master/docs/observability.md) covers metrics and logs. Desktop shortcuts are in the [Niri keyboard reference](nix/modules/niri/README.md).
 

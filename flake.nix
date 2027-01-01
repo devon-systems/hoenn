@@ -1,5 +1,5 @@
 {
-  description = "Personal NixOS, Darwin, Home Manager, and system-manager configurations";
+  description = "Personal NixOS, Darwin, and Home Manager configurations";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -9,25 +9,25 @@
       inputs.flake-parts.follows = "flake-parts";
       inputs.nix-darwin.follows = "nix-darwin";
     };
-    
+
     # Host-side accounting collector only. Flux pins the dashboard image.
     hoenn-dashboard = {
       url = "github:devon-systems/hoenn-dashboard";
       flake = false;
     };
-    
+
     mbx = {
       url = "github:jdx/mr-boxington";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
+
     import-tree.url = "github:denful/import-tree";
-    
+
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    
+
     albedo = {
       url = "git+https://tangled.org/okami.mom/albedo?ref=main";
       inputs.flake-parts.follows = "flake-parts";
@@ -57,7 +57,7 @@
     };
 
     determinate.url = "github:DeterminateSystems/determinate";
-    
+
     dvnpkgs = {
       url = "github:devon-systems/dvnpkgs";
       inputs.flake-parts.follows = "flake-parts";
@@ -113,8 +113,6 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    system-manager.url = "github:numtide/system-manager";
 
     petal = {
       url = "github:alyraffauf/petal";

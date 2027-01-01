@@ -51,7 +51,6 @@ jobs:
       mauville: ${{ steps.plan.outputs.mauville || 'false' }}
       mossdeep: ${{ steps.plan.outputs.mossdeep || 'false' }}
       petalburg: ${{ steps.plan.outputs.petalburg || 'false' }}
-      rustboro: ${{ steps.plan.outputs.rustboro || 'false' }}
       slateport: ${{ steps.plan.outputs.slateport || 'false' }}
       verdanturf: ${{ steps.plan.outputs.verdanturf || 'false' }}
     steps:
@@ -95,12 +94,10 @@ jobs:
             --github-output "$GITHUB_OUTPUT" \
             --summary "$GITHUB_STEP_SUMMARY"
 
-  build-linux:
-    name: Build system-manager and devShell
+  build-devshell:
+    name: Build devShell
     needs: plan
-    if: >-
-      needs.plan.outputs.rustboro == 'true' ||
-      needs.plan.outputs.devshell == 'true'
+    if: needs.plan.outputs.devshell == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -114,20 +111,10 @@ jobs:
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
-      - name: Build selected Linux targets
-        env:
-          BUILD_RUSTBORO: ${{ needs.plan.outputs.rustboro }}
-          BUILD_DEVSHELL: ${{ needs.plan.outputs.devshell }}
-        run: |
-          set -euo pipefail
-          targets=()
-          if [[ "$BUILD_RUSTBORO" == "true" ]]; then
-            targets+=(.#systemConfigs.rustboro)
-          fi
-          if [[ "$BUILD_DEVSHELL" == "true" ]]; then
-            targets+=(.#devShells.x86_64-linux.default)
-          fi
-          nix build --no-update-lock-file --print-out-paths "${targets[@]}"
+      - name: Build devShell
+        run: >-
+          nix build --no-update-lock-file --print-out-paths
+          .#devShells.x86_64-linux.default
 
   build-linux-servers:
     name: Build Linux servers
@@ -304,8 +291,9 @@ jobs:
         with:
           cachix-name: alyraffauf
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
-      - name: Build standalone Home Manager activation package
+      - name: Build standalone Home Manager activation packages
         if: steps.paths.outputs.run == 'true'
         run: >-
           nix build --no-update-lock-file --print-out-paths
           '.#homeConfigurations."aly@lilycove".activationPackage'
+          '.#homeConfigurations."aly@rustboro".activationPackage'

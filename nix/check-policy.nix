@@ -10,15 +10,17 @@
     system,
     ...
   }: let
+    standaloneHomeHosts =
+      map (key: lib.last (lib.splitString "@" key))
+      (builtins.attrNames (self.homeConfigurations or {}));
     activeHosts = lib.sort builtins.lessThan (lib.unique (
       builtins.attrNames (self.nixosConfigurations or {})
       ++ builtins.attrNames (self.darwinConfigurations or {})
-      ++ builtins.attrNames (self.systemConfigs or {})
+      ++ standaloneHomeHosts
     ));
     ciHosts = {
       nixos = lib.sort builtins.lessThan (builtins.attrNames (self.nixosConfigurations or {}));
       darwin = lib.sort builtins.lessThan (builtins.attrNames (self.darwinConfigurations or {}));
-      system-manager = lib.sort builtins.lessThan (builtins.attrNames (self.systemConfigs or {}));
     };
     astGrepSource = lib.fileset.toSource {
       root = ../.;

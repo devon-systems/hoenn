@@ -33,18 +33,6 @@
       };
     };
 
-    systemModules.aly = {
-      # Ubuntu creates the account. Preserve its password database and group IDs.
-      services.userborn.enable = false;
-      users.groups.aly = {};
-      users.users.aly = {
-        isNormalUser = true;
-        uid = 1000;
-        group = "aly";
-        home = "/home/aly";
-      };
-    };
-
     darwinModules.aly = {
       system.primaryUser = "aly";
       users.users.aly = {
