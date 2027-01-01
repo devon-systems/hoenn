@@ -6,7 +6,7 @@
   }: let
     inherit (import ./_llama-api.nix) servedModelName contextSize port;
 
-    splash = pkgs.callPackage ./_splash.nix {};
+    splash = pkgs.callPackage ../_splash.nix {};
 
     targetRepo = "unsloth/Qwen4-35B-A3B-GGUF";
     targetRevision = "3260a77d6f04ad2a5b227b1915b6a1d148140fad";
