@@ -60,9 +60,12 @@ in {
       services.tailscale.enable = true;
 
       # nix-darwin's services.tailscale only runs tailscaled; apply auth and flags explicitly.
+      # Use command so nix-darwin wraps the store binary with /bin/wait4path /nix/store.
+      # Pointing ProgramArguments directly at /nix/store fails with EX_CONFIG before /nix mounts
+      # at boot and leaves launchd in a penalty box where kickstart hangs.
       launchd.daemons.tailscale-autoconnect = {
+        command = lib.getExe tailscaleAutoconnect;
         serviceConfig = {
-          ProgramArguments = [(lib.getExe tailscaleAutoconnect)];
           RunAtLoad = true;
           StandardOutPath = "/var/log/hoenn-tailscale-autoconnect.log";
           StandardErrorPath = "/var/log/hoenn-tailscale-autoconnect.error.log";
@@ -70,8 +73,9 @@ in {
       };
 
       # Reapply Tailscale flags on switches even when the launchd plist did not change.
+      # Bound kickstart so a wedged launchd job cannot stall activation.
       system.activationScripts.postActivation.text = lib.mkAfter ''
-        /bin/launchctl kickstart system/org.nixos.tailscale-autoconnect || true
+        ${lib.getExe' pkgs.coreutils "timeout"} 10 /bin/launchctl kickstart system/org.nixos.tailscale-autoconnect || true
       '';
     };
 
