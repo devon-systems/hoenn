@@ -7,6 +7,7 @@
   inherit (lemonadeCatalog) models;
 in {
   flake.nixosModules.lavaridge = {
+    config,
     lib,
     pkgs,
     ...
@@ -249,6 +250,47 @@ in {
     nix.settings = {
       extra-substituters = ["https://nix-amd-ai.cachix.org"];
       extra-trusted-public-keys = ["nix-amd-ai.cachix.org-1:F4OU4vw/lV2oiG6SBHZ+nqjl4EFJuqI4X9A7pvaBmhQ="];
+    };
+
+    systemd.services.model-gc = let
+      modelGcConfig = pkgs.writeText "lavaridge-model-gc.json" (builtins.toJSON {
+        hub_dir = modelCache;
+        undeclared_max_age_days = 14;
+        allowed_repos = {
+          "models--unsloth--Qwen3.8-Flash-Next-GGUF" = {
+            pinned_revisions = [modelRevision];
+            allowed_subdirs = ["UD-IQ1_M"];
+          };
+          "models--unsloth--Qwen4-35B-A3B-GGUF" = {
+            pinned_revisions = [qwen4Revision];
+            allowed_subdirs = ["UD-Q4_K_XL"];
+          };
+          "models--unsloth--Qwen3.8-27B-GGUF" = {};
+          "models--ggml-org--Qwen3.8-27B-GGUF" = {};
+          "models--unsloth--Muse-Glimmer-30B-GGUF" = {};
+        };
+        ollama_port = config.services.ollama.port;
+        ollama_allowed_models = config.services.ollama.loadModels;
+      });
+    in {
+      description = "Prune superseded Hugging Face snapshots and stale undeclared models";
+      serviceConfig = {
+        Type = "oneshot";
+        User = "lemonade";
+        Nice = 10;
+        IOSchedulingClass = "idle";
+        ExecStart = "${pkgs.python3}/bin/python3 ${./_model-gc.py} --config ${modelGcConfig}";
+      };
+    };
+
+    systemd.timers.model-gc = {
+      description = "Weekly inference model cache garbage collection";
+      wantedBy = ["timers.target"];
+      timerConfig = {
+        OnCalendar = "weekly";
+        Persistent = true;
+        RandomizedDelaySec = "2h";
+      };
     };
   };
 }

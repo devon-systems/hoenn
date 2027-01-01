@@ -65,6 +65,8 @@ in {
         persistent = true;
         randomizedDelaySec = "60min";
       };
+
+      systemd.tmpfiles.rules = ["e /home/*/.cache/direnv/layouts - - - 30d"];
     };
 
     darwinModules.nix = {
@@ -106,6 +108,11 @@ in {
               export PATH=/nix/var/nix/profiles/default/bin:/usr/bin:/bin:/usr/sbin:/sbin
               printf '\nNix maintenance started: '
               date
+              for layouts in /Users/*/.cache/direnv/layouts; do
+                if [ -d "$layouts" ]; then
+                  find "$layouts" -mindepth 1 -maxdepth 1 -mtime +30 -exec rm -rf {} +
+                fi
+              done
               nix-collect-garbage --delete-older-than ${lib.escapeShellArg config.hoenn.nix.gcMaxAge}
               nix-store --optimise
               printf 'Nix maintenance completed: '
